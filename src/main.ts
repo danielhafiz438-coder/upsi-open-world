@@ -16,6 +16,17 @@ import { UI, type UIActions, type UIState } from './ui/ui';
 import { saveSession, requestPersistent, storageEstimate, type SavedSession } from './storage/storage';
 import type { LandmarkSpec } from './world/types';
 import type { Collider } from './world/buildings';
+import font400Url from './assets/fonts/Inter-400.woff2?url';
+import font700Url from './assets/fonts/Inter-700.woff2?url';
+
+// Bundled Inter via hashed URLs so the app works at the domain root or under a sub-path (e.g. GitHub Pages)
+{
+  const style = document.createElement('style');
+  style.textContent =
+    `@font-face{font-family:'Inter';src:url(${JSON.stringify(font400Url)}) format('woff2');font-weight:400;font-display:swap}` +
+    `@font-face{font-family:'Inter';src:url(${JSON.stringify(font700Url)}) format('woff2');font-weight:700;font-display:swap}`;
+  document.head.append(style);
+}
 
 const SETTINGS_KEY = 'upsi-openworld.settings.v1';
 const OFFLINE_CACHE = 'upsi-world-pack-v1';
