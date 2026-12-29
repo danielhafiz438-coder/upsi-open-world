@@ -1,0 +1,38 @@
+# MISTAKES — incidents and root causes
+
+## M1 — Landmark overrides never reached the browser
+- Problem: app booted with no landmark specs; library interior unavailable; 404 on `data/overrides/landmarks.json`.
+- Evidence: E2E `library interior (I2) loads…` failed with `inside:false`; console 404 listed in `benchmarks/e2e-report.json`.
+- Root cause: `data/overrides/landmarks.json` was never copied into `public/data/overrides/`.
+- Correction: added `scripts/build_landmarks.py` (validates + copies), ran it, rebuilt.
+- Verification: E2E now reports `inside:true, floors:5, colliders:94` and 0 console errors.
+- Prevention: every `data/` input consumed at runtime needs a copy step in the build pipeline and at least one E2E assertion on its consumer.
+
+## M2 — Interior entry teleport immediately exited
+- Problem: `enterLibrary()` placed the player at `[0, D/2 − 3]`, inside the exit zone (`z > z1 − 3.2`, `|x| < 2.4`), so the next frame moved them outside.
+- Evidence: debug evaluate showed `inside:false` ~0 ms after the call.
+- Root cause: entry point and exit trigger overlapped spatially.
+- Correction: entry moved to `[0, 6]`, exit threshold to `z1 − 1.4`; entry/exit constants documented in `interior.ts`.
+- Verification: E2E interior test passes.
+- Prevention: keep spawn points at least one room's width away from triggers; build an explicit test for entering and exiting.
+
+## M3 — First "day" screenshots were captured at night
+- Problem: screenshot luminance means 9–32/255 for desktop/mobile/tablet shots.
+- Evidence: `screenshots/ANALYSIS.txt`.
+- Root cause: tests used real-world time, which was pre-dawn in Kuala Lumpur; new browser contexts reset app state.
+- Correction: E2E sets 2026-06-21 10:00 MYT + `partly` before the screenshot set and on fresh contexts; one explicit night+thunder step kept.
+- Verification: re-analysis shows daytime shots 74–146 mean luminance; night shot stays dark (22) by design.
+- Prevention: never base screenshot tests on wall-clock time.
+
+## M4 — Fonts 404 in production CSS
+- Problem: build warning "didn't resolve at build time" for `./fonts/Inter-*.woff2`.
+- Root cause: CSS is emitted into `dist/assets/`, so relative URLs resolved to `dist/assets/fonts/`.
+- Correction: use root-absolute `/fonts/Inter-*.woff2` (served from `public/fonts`).
+- Verification: `dist/fonts` exists, build warning gone, UI renders Inter in screenshots.
+
+## M5 — Delegated subtask workers produced no files
+- Problem: two `delegate_task` children (astronomy, navigation) returned without creating `src/environment/astronomy.ts` / `src/navigation/graph.ts`.
+- Evidence: `ls` after the task tool showed no files; `delegate_task list` had no live children.
+- Root cause: unknown (subagent tool failure not surfaced to orchestrator).
+- Correction: orchestrator implemented both modules and their unit tests directly; recorded honestly in `QUALITY_GATES.md` (G02) and `PROGRESS.md`.
+- Prevention: never assume a child wrote files; verify paths and outputs before proceeding.

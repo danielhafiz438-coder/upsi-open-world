@@ -1,0 +1,16 @@
+Initial local build: UPSI Open World v0.1.0
+
+Browser-based open-world simulator of UPSI (Kampus Sultan Abdul Jalil Shah + Kampus Sultan Azlan Shah).
+
+- Real data: OpenStreetMap (701 buildings, 1800 road ways, 136 areas, 116 POIs, 22 bus stops) and
+  Terrarium elevation (28-746 m, 768x1024 grid), local-metre projection (lat0 3.670, lon0 101.498).
+- Three.js r188 engine: terrain LOD tiles, merged procedural architecture with 18 landmark overrides,
+  road ribbons, instanced vegetation and street lamps, library interior (I2, 5 floors).
+- Modes: Earth, Walk (1st/3rd person), Drive, Fly, Drone, Creator (keyframes, JSON export, PNG, WebM).
+- Environment: NOAA sun + lunar phase, Sky, clouds, rain, fog, lightning, wetness, night lights; audio.
+- Weather: Open-Meteo live with explicit cached/stale labelling + presets; simulation: traffic and
+  pedestrians on real OSM roads; navigation: A* walk/drive routes, minimap, search, teleport.
+- UI: vanilla TS design system, EN/BM i18n, settings tabs, touch joystick/buttons, responsive layout,
+  offline pack + service worker, IndexedDB sessions, Windows launchers and local static server.
+- Verified: tsc clean, unit tests 24/24, E2E 23/23 (0 console/page errors), 15 screenshots + stats.
+- Local-only per directive section 39: no remote, no push, no deploy.

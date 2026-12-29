@@ -1,0 +1,254 @@
+{
+  "startedAt": "2026-12-29T21:05:36.026Z",
+  "url": "http://127.0.0.1:4183/",
+  "steps": [
+    {
+      "name": "app boots with world data",
+      "ok": true,
+      "detail": {
+        "buildings": 701,
+        "roads": 1800,
+        "areas": 136,
+        "water": 6,
+        "pois": 116,
+        "busStops": 22
+      }
+    },
+    {
+      "name": "all buildings built with colliders",
+      "ok": true,
+      "detail": "701 colliders, 44784 tris"
+    },
+    {
+      "name": "terrain is real elevation (not flat)",
+      "ok": true,
+      "detail": "28–746 m"
+    },
+    {
+      "name": "two campuses geolocated",
+      "ok": true,
+      "detail": {
+        "ksajs": [
+          3032.803759271837,
+          -1647.5525999999904
+        ],
+        "ksas": [
+          3260.541770498903,
+          -5976.524700000017
+        ]
+      }
+    },
+    {
+      "name": "road graph built",
+      "ok": true,
+      "detail": "10209 nodes / 11217 edges"
+    },
+    {
+      "name": "frame loop running",
+      "ok": true,
+      "detail": "14,14,13,12,12,11"
+    },
+    {
+      "name": "walk mode moves with WASD",
+      "ok": true,
+      "detail": "moved 0.86 m"
+    },
+    {
+      "name": "walking stays on terrain",
+      "ok": true,
+      "detail": "y=50.52 ground=50.52"
+    },
+    {
+      "name": "drive mode accelerates",
+      "ok": true,
+      "detail": "speed 2.34 m/s"
+    },
+    {
+      "name": "free flight ascends",
+      "ok": true,
+      "detail": "y 80.5 → 86.0"
+    },
+    {
+      "name": "drone mode active",
+      "ok": true
+    },
+    {
+      "name": "search finds Perpustakaan Tuanku Bainun",
+      "ok": true,
+      "detail": "1 result(s)"
+    },
+    {
+      "name": "building info panel shows selected landmark",
+      "ok": true,
+      "detail": "Perpustakaan Tuanku Bainun"
+    },
+    {
+      "name": "teleport to Kampus Sultan Azlan Shah",
+      "ok": true,
+      "detail": "offset 0 m"
+    },
+    {
+      "name": "library interior (I2) loads and is explorable",
+      "ok": true,
+      "detail": {
+        "floor": 0,
+        "y": 0,
+        "inside": true,
+        "colliders": 94,
+        "lights": 4,
+        "floors": 5
+      }
+    },
+    {
+      "name": "custom night + thunderstorm applied",
+      "ok": true,
+      "detail": {
+        "mode": "frozen",
+        "sunEl": -28.71823989567391,
+        "night": 1,
+        "weather": "thunder",
+        "rain": 0.9,
+        "thunder": 1,
+        "fog": 0.0031349999999999998
+      }
+    },
+    {
+      "name": "creator mode records camera keyframes and exports JSON",
+      "ok": true,
+      "detail": {
+        "keys": 2,
+        "json": 595
+      }
+    },
+    {
+      "name": "session saved to IndexedDB",
+      "ok": true,
+      "detail": [
+        "e2e-session"
+      ]
+    },
+    {
+      "name": "offline pack cached in Cache Storage",
+      "ok": true,
+      "detail": {
+        "status": "Cached 10 files · 5.2 MB used",
+        "cacheCount": {
+          "names": [
+            "upsi-shell-v1",
+            "upsi-world-pack-v1"
+          ],
+          "n": 18
+        }
+      }
+    },
+    {
+      "name": "resize/orientation keeps world state and resizes canvas",
+      "ok": true,
+      "detail": {
+        "x": 3092.803759271837,
+        "z": -1607.5525999999904,
+        "canvas": [
+          495,
+          770
+        ]
+      }
+    },
+    {
+      "name": "mobile portrait shows touch controls in walk mode",
+      "ok": true,
+      "detail": {
+        "hidden": false,
+        "joy": true,
+        "mode": "walk",
+        "dpr": 2
+      }
+    },
+    {
+      "name": "mobile joystick moves the player",
+      "ok": true,
+      "detail": "moved 2.07 m"
+    },
+    {
+      "name": "mobile landscape keeps mode and layout",
+      "ok": true,
+      "detail": {
+        "w": 844,
+        "h": 390,
+        "mode": "walk"
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failures": [],
+  "world": {
+    "counts": {
+      "buildings": 701,
+      "roads": 1800,
+      "areas": 136,
+      "water": 6,
+      "pois": 116,
+      "busStops": 22
+    },
+    "buildingsRendered": 701,
+    "buildingTriangles": 44784,
+    "trees": 3404,
+    "graphNodes": 10209,
+    "graphEdges": 11217,
+    "colliders": 701,
+    "terrainMin": 28.4375,
+    "terrainMax": 746.234375,
+    "campusKSAJS": [
+      3032.803759271837,
+      -1647.5525999999904
+    ],
+    "campusKSAS": [
+      3260.541770498903,
+      -5976.524700000017
+    ],
+    "overlappingBuildings": 398,
+    "webgl": true,
+    "loadingGone": true
+  },
+  "softwareFps": {
+    "samples": [
+      14,
+      14,
+      13,
+      12,
+      12,
+      11
+    ],
+    "diag": {
+      "fps": 11,
+      "frameMs": 88.7,
+      "p95Ms": 100,
+      "drawCalls": 128,
+      "triangles": 763554,
+      "memoryMb": 63,
+      "pixelRatio": 0.55,
+      "adaptiveScale": 0.55,
+      "contextLost": false,
+      "resolution": "792x495",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  },
+  "offline": {
+    "offline": "Cached 10 files · 5.2 MB used",
+    "cacheCount": {
+      "names": [
+        "upsi-shell-v1",
+        "upsi-world-pack-v1"
+      ],
+      "n": 18
+    }
+  },
+  "finishedAt": "2026-12-29T21:07:02.878Z",
+  "summary": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0,
+    "consoleErrors": [],
+    "pageErrors": []
+  }
+}

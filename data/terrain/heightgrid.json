@@ -1,0 +1,15 @@
+{
+ "source": "AWS Open Data elevation-tiles-prod (Terrarium, Mapzen/Amazon)",
+ "license": "Public domain / Mapzen Terrain Tiles (attribution requested)",
+ "zoom": 14,
+ "width": 768,
+ "height": 1024,
+ "north": 3.7546340909109244,
+ "south": 3.666927740928711,
+ "west": 101.49169921875,
+ "east": 101.5576171875,
+ "encoding": "float32 metres, row-major, north row first, Web-Mercator pixel rows",
+ "min": 28.4375,
+ "max": 746.234375,
+ "accuracy_note": "Terrarium tiles are ~30-90 m source DEM resampled to ~9 m/px; not survey grade."
+}

@@ -1,0 +1,26 @@
+{
+  "name": "upsi-open-world",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "UPSI Open World - local browser open-world simulator of Universiti Pendidikan Sultan Idris",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "node scripts/serve.mjs --dist --port 4173",
+    "start": "node scripts/serve.mjs --dist --port 4173 --open",
+    "test": "vitest run",
+    "e2e": "node tests/e2e/run.mjs",
+    "data": "python scripts/build_world.py && python scripts/build_landmarks.py"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0",
+    "playwright": "1.55.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "vitest": "3.2.4"
+  }
+}

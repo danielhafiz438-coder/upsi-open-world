@@ -1,0 +1,28 @@
+{
+  "project": "upsi-open-world",
+  "generated": "2026-12-30",
+  "format": "dependency-directed task graph (all local)",
+  "tasks": [
+    { "id": "T01", "objective": "Verify provider/model/workspace", "owner": "orchestrator", "depends": [], "outputs": ["PROGRESS.md"], "verification": "config.yaml read + tool probes", "status": "done" },
+    { "id": "T02", "objective": "Extract OSM world data", "owner": "research", "depends": ["T01"], "outputs": ["data/osm/world.osm.json", "data/world/world.json"], "verification": "element counts (701 buildings, 1800 roads)", "status": "done" },
+    { "id": "T03", "objective": "Download Terrarium DEM and merge grid", "owner": "terrain", "depends": ["T01"], "outputs": ["data/terrain/heightgrid.f32", "heightgrid.json"], "verification": "768x1024 grid, 28.4–746.1 m", "status": "done" },
+    { "id": "T04", "objective": "Landmark overrides with confidence", "owner": "research", "depends": ["T02"], "outputs": ["data/overrides/landmarks.json"], "verification": "scripts/build_landmarks.py validation (18 entries)", "status": "done" },
+    { "id": "T05", "objective": "Astronomy module", "owner": "delegated→orchestrator", "depends": ["T01"], "outputs": ["src/environment/astronomy.ts", "tests/unit/astronomy.test.ts"], "verification": "vitest 7/7", "status": "done (delegate returned no files)" },
+    { "id": "T06", "objective": "Road graph + A* routing", "owner": "delegated→orchestrator", "depends": ["T02"], "outputs": ["src/navigation/graph.ts", "tests/unit/navigation.test.ts"], "verification": "vitest 5/5", "status": "done (delegate returned no files)" },
+    { "id": "T07", "objective": "Engine, terrain, world builder", "owner": "orchestrator", "depends": ["T02","T03"], "outputs": ["src/engine/engine.ts","src/geospatial/*","src/world/*"], "verification": "tsc --noEmit clean; E2E world checks", "status": "done" },
+    { "id": "T08", "objective": "Modes & controller", "owner": "orchestrator", "depends": ["T07"], "outputs": ["src/modes/controller.ts","src/input/input.ts"], "verification": "E2E walk/drive/fly/drone checks", "status": "done" },
+    { "id": "T09", "objective": "Environment, weather, audio", "owner": "orchestrator", "depends": ["T05"], "outputs": ["src/environment/environment.ts","weather.ts","src/audio/audio.ts"], "verification": "vitest weather 6/6; E2E night+thunder", "status": "done" },
+    { "id": "T10", "objective": "Traffic/pedestrian simulation", "owner": "orchestrator", "depends": ["T06"], "outputs": ["src/traffic/traffic.ts"], "verification": "E2E boot + visuals", "status": "done" },
+    { "id": "T11", "objective": "Library interior I2", "owner": "orchestrator", "depends": ["T07"], "outputs": ["src/world/interior.ts"], "verification": "E2E interior check (floors 5, colliders 94)", "status": "done" },
+    { "id": "T12", "objective": "UI system, i18n, settings, touch", "owner": "orchestrator", "depends": ["T08"], "outputs": ["index.html","src/ui/*"], "verification": "E2E UI/mobile/tablet checks", "status": "done" },
+    { "id": "T13", "objective": "Offline, SW, saves", "owner": "orchestrator", "depends": ["T12"], "outputs": ["public/sw.js","public/manifest.webmanifest","src/storage/storage.ts"], "verification": "E2E offline pack 10 files; IndexedDB save", "status": "done" },
+    { "id": "T14", "objective": "Launcher + docs + release package", "owner": "orchestrator", "depends": ["T12"], "outputs": ["START-UPSI-OPEN-WORLD.bat","scripts/serve.mjs","README.md","dist/"], "verification": "serve + Playwright E2E on dist", "status": "done" },
+    { "id": "T15", "objective": "Visual QA & review", "owner": "orchestrator (internal review)", "depends": ["T14"], "outputs": ["screenshots/*","screenshots/ANALYSIS.txt","docs/REVIEWS.md","QUALITY_GATES.md"], "verification": "15 screenshots, statistical analysis, 23/23 E2E", "status": "done (no independent model review)" }
+  ],
+  "blocked_or_deferred": [
+    "Real-device mobile/Safari testing (no device)",
+    "Hardware GPU benchmarks (no discrete/integrated test target)",
+    "Official campus bus route data (not available)",
+    "Survey-grade building elevations (no measurement source)"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "project": "UPSI Open World",
+  "generated_at": "2026-12-30",
+  "policy": "Every dataset or generated asset records origin, licence, retrieval date, coverage, confidence and whether it is measured, inferred or estimated.",
+  "datasets": [
+    {
+      "id": "osm-world",
+      "path": "data/osm/world.osm.json",
+      "derived": ["data/world/world.json", "public/data/world/world.json"],
+      "source": "OpenStreetMap contributors via Overpass API interpreter (mirror maps.mail.ru)",
+      "source_url": "https://www.openstreetmap.org/",
+      "retrieved": "2026-12-30",
+      "license": "ODbL 1.0 — attribution required, share-alike for derived databases",
+      "coverage": "bbox south 3.670, west 101.498, north 3.736, east 101.552 (Tanjong Malim / Proton City, Perak)",
+      "contents": { "buildings": 701, "roads": 1800, "areas": 136, "water": 6, "pois": 116, "bus_stops": 22, "raw_elements": 2951 },
+      "accuracy_limitations": "OSM footprints are community-mapped, not survey grade; positions of individual buildings can be off by metres. Building heights are usually missing (estimated from footprint size and type; flagged heightSource='estimated').",
+      "transformation": "Filtered to building/highway/landuse/natural/leisure/waterway/railway/amenity ways + key nodes; projected to local metres; collinear duplicates kept; multipolygon relations assembled best-effort from outer members.",
+      "classification": "measured (crowd-sourced survey)",
+      "confidence": "reference-supported",
+      "allowed_usage": "Any use honouring ODbL attribution and share-alike."
+    },
+    {
+      "id": "terrain-terrarium",
+      "path": "data/terrain/heightgrid.f32",
+      "meta": "data/terrain/heightgrid.json",
+      "source": "AWS Open Data Terrain Tiles (Terrarium, Mapzen/Amazon)",
+      "source_url": "https://registry.opendata.aws/terrain-tiles/",
+      "retrieved": "2026-12-30",
+      "zoom": 14,
+      "license": "Mapzen/Amazon terrain tiles — public domain / CC-BY 4.0 attribution requested",
+      "coverage": "north 3.7617, south 3.6503, west 101.4695, east 101.5798 (full z14 tile coverage containing the world)",
+      "resolution": "768 x 1024 samples, ~8.2 m per pixel",
+      "elevation_range_m": [28.4, 746.1],
+      "accuracy_limitations": "Source DEM is ~30-90 m posting resampled to ~8 m tiles; vertical error of several metres is normal, especially under vegetation and in the hills east of campus.",
+      "transformation": "Terrarium RGB decoding h = (R*256 + G + B/256) - 32768, merged to float32 grid, sampled bilinearly in Web-Mercator space at runtime.",
+      "classification": "measured (satellite-derived DEM)",
+      "confidence": "reference-supported"
+    },
+    {
+      "id": "landmark-overrides",
+      "path": "data/overrides/landmarks.json",
+      "derived": ["public/data/overrides/landmarks.json"],
+      "source": "Project-authored parameters informed by official UPSI/library pages and OSM names",
+      "retrieved": "2026-12-30",
+      "license": "Project-owned (this repository)",
+      "coverage": "18 named buildings: Perpustakaan Tuanku Bainun, Masjid Al-Mursyidin, Muzium Pendidikan Nasional, Kompleks Akademik, Bangunan E-Learning, Kompleks Malim Sarjana, Bitarasiswa, Bangunan IPSI, Kompleks Dewan Kuliah, Auditorium, Galeri Seni, Dewan Konvensyen, Bangunan Yusuf Ahmad, Pusat ICT UPSI, Anjung Pateh Gajah Muda, Masjid Jamek Ar-Rahman, Masjid Jamek Tanjung Malim, Masjid Syiekh Ismail",
+      "accuracy_limitations": "Only the library's five storeys and 13,063 m2 floor area come from an official source; all other storey counts, roof shapes, colours and features are provisional interpretations ('estimated' / 'reference-supported' as marked per entry). No measured elevations were available.",
+      "classification": "inferred / estimated (explicitly labelled)",
+      "confidence": "mixed — see per-entry 'confidence' and 'note'"
+    },
+    {
+      "id": "library-interior",
+      "path": "src/world/interior.ts (generated)",
+      "source": "Facility list from official UPSI library pages (five floors, lifts, exhibition area, bookshop, café, 24-hour reading room, discussion rooms, IT training room, research rooms, surau, viewing room)",
+      "source_url": "https://pustaka2.upsi.edu.my/edutourism/tuanku-bainun-library",
+      "retrieved": "2026-12-30",
+      "license": "Project-owned",
+      "accuracy_limitations": "Schematic I2 interior: room positions, shelf rows and dimensions are invented for exploration; it is NOT a measured floor plan and should not be used for wayfinding.",
+      "classification": "inferred (explicitly provisional)",
+      "confidence": "estimated"
+    },
+    {
+      "id": "weather-open-meteo",
+      "path": "runtime fetch",
+      "source": "Open-Meteo forecast API",
+      "source_url": "https://open-meteo.com/en/terms",
+      "license": "Open-Meteo free tier (CC-BY 4.0 data, non-commercial free API; check current terms before redistribution)",
+      "coverage": "Model data for the campus coordinates; refreshed on demand and on startup",
+      "accuracy_limitations": "Model-derived forecast, not observations and not campus sensors; cached values are shown as cached/stale and never as live.",
+      "classification": "model-derived",
+      "confidence": "estimated (labelled live/cached in UI)"
+    },
+    {
+      "id": "procedural-textures",
+      "path": "src/world/textures.ts (generated at runtime)",
+      "source": "Project-authored canvas drawing code",
+      "license": "Project-owned",
+      "accuracy_limitations": "Abstract facade/roof patterns, not photographs.",
+      "classification": "synthetic",
+      "confidence": "estimated"
+    },
+    {
+      "id": "fonts-inter",
+      "path": "public/fonts/Inter-400.woff2, Inter-700.woff2, OFL-inter.txt",
+      "source": "Inter by Rasmus Andersson (copied from the user's existing local MyTrackerBus_UPSI project assets)",
+      "license": "SIL Open Font License 1.1",
+      "retrieved": "2026-12-30",
+      "accuracy_limitations": "none",
+      "classification": "measured (authored typeface)",
+      "confidence": "verified"
+    },
+    {
+      "id": "vr-tour-360vr",
+      "path": "not stored",
+      "source": "https://360vr.my/upsi/ (mandatory reference in directive)",
+      "checked": "2026-12-30",
+      "finding": "HTTP 200, ~3 KB client-rendered shell; no panorama metadata, scene ids or 3D assets are exposed in the initial HTML and no bulk extraction was attempted.",
+      "license": "Not reused — link-only reference",
+      "classification": "reference only",
+      "confidence": "verified availability"
+    },
+    {
+      "id": "campus-coordinates",
+      "source": "Names from OSM relations/ways; location verified by OSM features and Nominatim (node 14387158858, FMSP UPSI, 3.6819398, 101.5246195)",
+      "note": "Kampus Sultan Abdul Jalil Shah ≈ (3.6849, 101.5253); Kampus Sultan Azlan Shah ≈ (3.72405, 101.52735) in Proton City.",
+      "classification": "measured (crowd-sourced)",
+      "confidence": "reference-supported"
+    }
+  ]
+}

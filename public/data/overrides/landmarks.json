@@ -1,0 +1,292 @@
+[
+ {
+  "match": "Perpustakaan Tuanku Bainun",
+  "name": "Perpustakaan Tuanku Bainun",
+  "style": "glass",
+  "levels": 5,
+  "roof": "flat",
+  "walls": "#e4e0d5",
+  "roofColor": "#b8b4aa",
+  "features": [
+   "glazing",
+   "canopy",
+   "columns",
+   "parapet"
+  ],
+  "interior": "library",
+  "confidence": "reference-supported",
+  "note": "Five-storey library, 13,063 m2 floor area (official library history). Massing follows the OSM footprint; elevation and glazing pattern are an interpretation, not a measured survey.",
+  "source": "https://pustaka2.upsi.edu.my/edutourism/tuanku-bainun-library"
+ },
+ {
+  "match": "Masjid Al-Mursyidin",
+  "name": "Masjid Al-Mursyidin",
+  "style": "mosque",
+  "levels": 1,
+  "roof": "dome",
+  "walls": "#efe8d6",
+  "roofColor": "#3d7c6a",
+  "features": [
+   "dome",
+   "minaret",
+   "arches"
+  ],
+  "confidence": "estimated",
+  "note": "Footprint and location from OSM. Prayer hall, dome and minaret are a provisional representation; no measured drawings were available.",
+  "source": "https://www.openstreetmap.org/way/541648928"
+ },
+ {
+  "match": "Muzium Pendidikan Nasional",
+  "name": "Muzium Pendidikan Nasional",
+  "style": "heritage",
+  "levels": 2,
+  "roof": "hip",
+  "walls": "#e9dfc4",
+  "roofColor": "#8a4a38",
+  "features": [
+   "arches",
+   "columns"
+  ],
+  "confidence": "estimated",
+  "note": "Heritage-style massing is an interpretation based on UPSI's SITC-era architecture; not a measured reconstruction.",
+  "source": "https://muzium.upsi.edu.my/"
+ },
+ {
+  "match": "Kompleks Akademik",
+  "name": "Kompleks Akademik",
+  "style": "modern",
+  "levels": 4,
+  "roof": "flat",
+  "walls": "#dcd8ce",
+  "roofColor": "#a7a59d",
+  "features": [
+   "glazing",
+   "canopy",
+   "parapet"
+  ],
+  "confidence": "estimated",
+  "note": "Footprint from OSM (Kampus Sultan Azlan Shah). Storey count estimated from footprint size; facade is procedural.",
+  "source": "https://www.openstreetmap.org/relation/857816806"
+ },
+ {
+  "match": "Bangunan E-Learning",
+  "name": "Bangunan E-Learning",
+  "style": "glass",
+  "levels": 5,
+  "roof": "flat",
+  "walls": "#dcdad2",
+  "roofColor": "#b3b0a6",
+  "features": [
+   "glazing",
+   "canopy"
+  ],
+  "confidence": "estimated",
+  "note": "Footprint from OSM; height and facade estimated.",
+  "source": "https://www.openstreetmap.org/way/1085053782"
+ },
+ {
+  "match": "Kompleks Malim Sarjana",
+  "name": "Kompleks Malim Sarjana",
+  "style": "modern",
+  "levels": 4,
+  "roof": "flat",
+  "walls": "#e2ddd0",
+  "roofColor": "#a9a69d",
+  "features": [
+   "glazing",
+   "canopy",
+   "columns"
+  ],
+  "confidence": "estimated",
+  "note": "Houses Faculty of Human Sciences (official campus page). Footprint from OSM; storey count and facade estimated.",
+  "source": "https://www.upsi.edu.my/kampus-kami/"
+ },
+ {
+  "match": "Bitarasiswa",
+  "name": "Bitarasiswa",
+  "style": "modern",
+  "levels": 3,
+  "roof": "flat",
+  "walls": "#e6dfd0",
+  "roofColor": "#a8a59c",
+  "features": [
+   "balconies",
+   "parapet"
+  ],
+  "confidence": "estimated",
+  "note": "Footprint from OSM; storeys and facade estimated.",
+  "source": "https://www.openstreetmap.org/way/1085053785"
+ },
+ {
+  "match": "Bangunan IPSI",
+  "name": "Bangunan IPSI",
+  "style": "modern",
+  "levels": 4,
+  "roof": "flat",
+  "walls": "#dedad0",
+  "roofColor": "#a5a39b",
+  "features": [
+   "glazing",
+   "parapet"
+  ],
+  "confidence": "estimated",
+  "note": "Footprint from OSM; storeys and facade estimated.",
+  "source": "https://www.openstreetmap.org/way/973537428"
+ },
+ {
+  "match": "Kompleks Dewan Kuliah",
+  "name": "Kompleks Dewan Kuliah",
+  "style": "modern",
+  "levels": 3,
+  "roof": "flat",
+  "walls": "#e3ded2",
+  "roofColor": "#a8a69d",
+  "features": [
+   "columns",
+   "canopy",
+   "parapet"
+  ],
+  "confidence": "estimated",
+  "note": "Lecture hall complex; footprint from OSM, provisional facade.",
+  "source": "https://www.openstreetmap.org/way/9942219033"
+ },
+ {
+  "match": "Auditorium",
+  "name": "Auditorium",
+  "style": "hall",
+  "levels": 2,
+  "roof": "flat",
+  "walls": "#e8e1d1",
+  "roofColor": "#9c9a93",
+  "features": [
+   "canopy",
+   "columns"
+  ],
+  "confidence": "estimated",
+  "note": "Footprint from OSM; provisional massing.",
+  "source": "https://www.openstreetmap.org/way/369977051"
+ },
+ {
+  "match": "Galeri Seni",
+  "name": "Galeri Seni",
+  "style": "modern",
+  "levels": 3,
+  "roof": "flat",
+  "walls": "#e5dfd2",
+  "roofColor": "#a5a29a",
+  "features": [
+   "parapet"
+  ],
+  "confidence": "estimated",
+  "note": "Footprint from OSM; provisional massing.",
+  "source": "https://www.openstreetmap.org/way/1087911540"
+ },
+ {
+  "match": "Dewan Konvensyen",
+  "name": "Dewan Konvensyen",
+  "style": "hall",
+  "levels": 2,
+  "roof": "gable",
+  "walls": "#e9e2d2",
+  "roofColor": "#7d838a",
+  "features": [
+   "canopy"
+  ],
+  "confidence": "estimated",
+  "note": "Footprint from OSM; gabled metal roof is a provisional interpretation.",
+  "source": "https://www.openstreetmap.org/way/9942219043"
+ },
+ {
+  "match": "Bangunan Yusuf Ahmad",
+  "name": "Bangunan Yusuf Ahmad",
+  "style": "heritage",
+  "levels": 3,
+  "roof": "hip",
+  "walls": "#e8dfc8",
+  "roofColor": "#8c4c3a",
+  "features": [
+   "arches",
+   "columns"
+  ],
+  "confidence": "estimated",
+  "note": "Named heritage building; footprint from OSM, provisional heritage massing.",
+  "source": "https://www.openstreetmap.org/way/369977040"
+ },
+ {
+  "match": "Pusat ICT UPSI",
+  "name": "Pusat ICT UPSI",
+  "style": "modern",
+  "levels": 3,
+  "roof": "flat",
+  "walls": "#dfdcd4",
+  "roofColor": "#a7a49b",
+  "features": [
+   "glazing"
+  ],
+  "confidence": "estimated",
+  "note": "Footprint from OSM; provisional massing.",
+  "source": "https://www.openstreetmap.org/way/857816828"
+ },
+ {
+  "match": "Anjung Pateh Gajah Muda",
+  "name": "Anjung Pateh Gajah Muda",
+  "style": "modern",
+  "levels": 2,
+  "roof": "flat",
+  "walls": "#e4dfd1",
+  "roofColor": "#a8a69d",
+  "features": [
+   "canopy",
+   "columns"
+  ],
+  "confidence": "estimated",
+  "note": "Footprint from OSM; provisional massing.",
+  "source": "https://www.openstreetmap.org/way/369977880"
+ },
+ {
+  "match": "Masjid Jamek Ar-Rahman",
+  "name": "Masjid Jamek Ar-Rahman",
+  "style": "mosque",
+  "levels": 1,
+  "roof": "dome",
+  "walls": "#f0e9d8",
+  "roofColor": "#3d7c6a",
+  "features": [
+   "dome"
+  ],
+  "confidence": "estimated",
+  "note": "Town mosque; provisional dome massing.",
+  "source": "https://www.openstreetmap.org/way/541712505"
+ },
+ {
+  "match": "Masjid Jamek Tanjung Malim",
+  "name": "Masjid Jamek Tanjung Malim",
+  "style": "mosque",
+  "levels": 1,
+  "roof": "dome",
+  "walls": "#f0e9d8",
+  "roofColor": "#3d7c6a",
+  "features": [
+   "dome",
+   "minaret"
+  ],
+  "confidence": "estimated",
+  "note": "Town mosque; provisional dome massing.",
+  "source": "https://www.openstreetmap.org/way/541667040"
+ },
+ {
+  "match": "Masjid Syiekh Ismail",
+  "name": "Masjid Syiekh Ismail",
+  "style": "mosque",
+  "levels": 1,
+  "roof": "dome",
+  "walls": "#f0e9d8",
+  "roofColor": "#3d7c6a",
+  "features": [
+   "dome"
+  ],
+  "confidence": "estimated",
+  "note": "Village mosque; provisional dome massing.",
+  "source": "https://www.openstreetmap.org/way/541712574"
+ }
+]
