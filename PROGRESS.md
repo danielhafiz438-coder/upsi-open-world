@@ -1,6 +1,10 @@
 # UPSI Open World — Progress
 
-Local-only build (directive §39). Nothing pushed, published, deployed or synced.
+Built locally under directive §39 (nothing pushed/published during the build). Later published to GitHub Pages at the owner's explicit request — see below.
+
+## 2026-12-30 — public GitHub Pages deployment (owner-authorized)
+
+At the owner's explicit request ("now cane nak online benda ni, aq nk tengok"), the §39 local-only restriction was lifted for this project: created public repo `danielhafiz438-coder/upsi-open-world` (master = source), pushed `dist/` to `gh-pages`, Pages live at https://danielhafiz438-coder.github.io/upsi-open-world/. Fonts switched to hashed asset URLs so the build works under the `/upsi-open-world/` sub-path. Live smoke test (`tests/e2e/live-smoke.mjs`): 701 buildings / 1,800 roads loaded, Inter 400+700 loaded, 0 console/page/HTTP errors, screenshot `16-live-github-pages.png`.
 
 ## 2026-12-30 — build complete (v0.1.0 local)
 

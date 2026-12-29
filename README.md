@@ -1,5 +1,8 @@
 # UPSI Open World
 
+**Live (GitHub Pages):** https://danielhafiz438-coder.github.io/upsi-open-world/
+**Source:** https://github.com/danielhafiz438-coder/upsi-open-world
+
 Browser-based open-world simulation of **Universiti Pendidikan Sultan Idris (UPSI)**, Tanjong Malim, Perak — built locally, tested locally, delivered locally.
 
 - Explore both campuses (Kampus Sultan Abdul Jalil Shah, Tanjong Malim; Kampus Sultan Azlan Shah, Proton City) plus the ~4.6 km connecting corridor and surrounding terrain.
@@ -56,6 +59,16 @@ Double-click the ground in Earth mode to walk there. Click any building in Earth
 - **Offline**: service worker shell cache + downloadable offline pack (Settings → Offline), IndexedDB sessions, save export.
 - **Creator**: camera keyframes, path playback, FOV/roll, aspect guides, PNG screenshot, camera path JSON export, WebM recording where supported.
 - **Diagnostics**: `?dev=1` or Ctrl+Shift+D shows FPS, frame time, p95, draw calls, triangles, memory, GPU, resolution, adaptive scale.
+
+## Deploying updates (GitHub Pages)
+
+The site is served from the `gh-pages` branch (build output only, `.nojekyll`), while `master` holds the source.
+
+```
+npm run build && npm run deploy
+```
+
+`npm run deploy` copies `dist/` to a temp dir and force-pushes it to `gh-pages`; Pages rebuilds in ~30–60 s. Verify with `node tests/e2e/live-smoke.mjs` (checks the live URL loads the world, fonts and has zero console errors).
 
 ## Data sources & attribution
 
