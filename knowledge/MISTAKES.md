@@ -33,6 +33,6 @@
 ## M5 — Delegated subtask workers produced no files
 - Problem: two `delegate_task` children (astronomy, navigation) returned without creating `src/environment/astronomy.ts` / `src/navigation/graph.ts`.
 - Evidence: `ls` after the task tool showed no files; `delegate_task list` had no live children.
-- Root cause: unknown (subagent tool failure not surfaced to orchestrator).
+- Root cause: now known from the gateway notification — `HTTP 400: Model beam-free isn't included in OpenCode Go`. The delegation route defaulted to child model `beam-free`, which the `opencode-go` provider rejects, so no child ever ran (4.29 s, 1 API call).
 - Correction: orchestrator implemented both modules and their unit tests directly; recorded honestly in `QUALITY_GATES.md` (G02) and `PROGRESS.md`.
 - Prevention: never assume a child wrote files; verify paths and outputs before proceeding.
