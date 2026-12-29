@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { getGPUTier } from 'detect-gpu';
 
 export type QualityPreset = 'auto' | 'low' | 'medium' | 'high' | 'ultra';
 
@@ -42,6 +43,7 @@ export class Engine {
   running = false;
   contextLost = false;
   gpu = 'unknown';
+  gpuTier: number | null = null;
   time = 0;
   resolution = '1x1';
   onFrame: ((dt: number, time: number) => void) | null = null;
@@ -85,6 +87,7 @@ export class Engine {
     if (this.resizeObs) this.resizeObs.disconnect();
     this.resizeObs = new ResizeObserver(() => this.resize());
     this.resizeObs.observe(document.documentElement);
+    void this.detectGpuTier();
     window.addEventListener('orientationchange', () => setTimeout(() => this.resize(), 120));
     window.visualViewport?.addEventListener('resize', () => this.resize());
     this.resize();
@@ -100,6 +103,28 @@ export class Engine {
     if (coarse || cores <= 4 || mem <= 3) return PRESETS.low;
     if (discrete && cores >= 8) return PRESETS.high;
     return PRESETS.medium;
+  }
+
+  /** Refine the "auto" preset with detect-gpu's benchmark tier.
+   *  Benchmark JSON files are served from public/detect-gpu/benchmarks so this works offline.
+   *  Only a real BENCHMARK result changes the preset; blocklisted/fallback/failed detection keeps
+   *  the heuristic from chooseInitial(). */
+  private async detectGpuTier() {
+    try {
+      const benchmarksURL = new URL('./detect-gpu/benchmarks', document.baseURI).href;
+      const info = await getGPUTier({
+        benchmarksURL,
+        glContext: this.renderer.getContext() as WebGL2RenderingContext,
+        desktopTiers: [0, 20, 40, 60],
+        mobileTiers: [0, 15, 30, 60],
+      });
+      if (info.type !== 'BENCHMARK') return;
+      this.gpuTier = info.tier;
+      if (this.preset !== 'auto' || window.matchMedia('(pointer: coarse)').matches) return;
+      const next: Exclude<QualityPreset, 'auto'> = info.tier >= 3 ? 'high' : info.tier >= 2 ? 'medium' : 'low';
+      this.setPreset(next);
+      this.preset = 'auto';
+    } catch { /* heuristic preset stays */ }
   }
 
   setPreset(p: QualityPreset, notify?: () => void) {

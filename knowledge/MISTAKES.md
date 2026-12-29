@@ -36,3 +36,22 @@
 - Root cause: now known from the gateway notification — `HTTP 400: Model beam-free isn't included in OpenCode Go`. The delegation route defaulted to child model `beam-free`, which the `opencode-go` provider rejects, so no child ever ran (4.29 s, 1 API call).
 - Correction: orchestrator implemented both modules and their unit tests directly; recorded honestly in `QUALITY_GATES.md` (G02) and `PROGRESS.md`.
 - Prevention: never assume a child wrote files; verify paths and outputs before proceeding.
+
+## M6 — suncalc v2 units differ from v1
+- Problem: after swapping astronomy.ts to suncalc, unit tests got azimuth 130°+ at morning and moon elevation −593°.
+- Evidence: `npx vitest run tests/unit/astronomy.test.ts` failures; direct probe returned azimuth 3767, altitude 1454 from `getPosition()`.
+- Root cause: installed `suncalc@2.1.4` (latest) returns **degrees** with azimuth clockwise from north, altitude refraction-corrected — v1 returned radians with azimuth from south/westward.
+- Correction: removed the radian→degree and +180° conversions; pass values straight through. All 8 astronomy tests pass.
+- Prevention: check the installed major version's API instead of relying on recall of a library you last read about at v1.
+
+## M7 — postprocessing peer range excludes three 0.188
+- Problem: `npm i suncalc detect-gpu postprocessing` failed `ERESOLVE`.
+- Evidence: `postprocessing@6.39.6` peers `three >= 0.168.0 < 0.188.0`; project pins `three@0.188.0`.
+- Correction: did not use `--force`; marked `pmndrs/postprocessing` REJECTED in `docs/REPOSITORY_AUDIT.md` with the exact peer range as evidence.
+- Prevention: check peerDependencies before promising a library; a rejection with a verifiable reason is a valid audit outcome.
+
+## M8 — root-absolute `/fonts/…` breaks under a GitHub Pages sub-path
+- Problem: build worked at `http://localhost:4173/` but fonts would 404 at `https://<user>.github.io/upsi-open-world/`.
+- Evidence: Vite base is `./` for the sub-path; CSS `url('/fonts/…')` stays absolute.
+- Correction: fonts moved to `src/assets/fonts` and imported with `?url` in `main.ts`, injecting `@font-face` with hashed URLs. Live smoke test shows Inter 400+700 loaded.
+- Prevention: for any deploy under a sub-path, prefer imported asset URLs over public-dir absolute paths.

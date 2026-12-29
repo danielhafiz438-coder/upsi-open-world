@@ -123,6 +123,8 @@ export class UI {
     l.classList.add('done');
     setTimeout(() => l.remove(), 500);
     $('ui').hidden = false;
+    $('status').hidden = false;
+    document.querySelector<HTMLElement>('.map-stack')?.removeAttribute('hidden');
   }
 
   showFatal(msg: string) {

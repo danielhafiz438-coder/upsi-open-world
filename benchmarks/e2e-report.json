@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-29T21:14:13.932Z",
+  "startedAt": "2026-12-29T21:35:32.563Z",
   "url": "http://127.0.0.1:4183/",
   "steps": [
     {
@@ -46,7 +46,7 @@
     {
       "name": "frame loop running",
       "ok": true,
-      "detail": "14,13,12,12,11,11"
+      "detail": "13,12,12,11,11,11"
     },
     {
       "name": "walk mode moves with WASD",
@@ -66,7 +66,7 @@
     {
       "name": "free flight ascends",
       "ok": true,
-      "detail": "y 80.5 → 86.0"
+      "detail": "y 80.5 → 83.8"
     },
     {
       "name": "drone mode active",
@@ -104,7 +104,7 @@
       "ok": true,
       "detail": {
         "mode": "frozen",
-        "sunEl": -28.71823989567391,
+        "sunEl": -28.24137768640765,
         "night": 1,
         "weather": "thunder",
         "rain": 0.9,
@@ -131,13 +131,13 @@
       "name": "offline pack cached in Cache Storage",
       "ok": true,
       "detail": {
-        "status": "Cached 10 files · 5.2 MB used",
+        "status": "Cached 10 files · 5.3 MB used",
         "cacheCount": {
           "names": [
             "upsi-shell-v1",
             "upsi-world-pack-v1"
           ],
-          "n": 18
+          "n": 19
         }
       }
     },
@@ -212,20 +212,20 @@
   },
   "softwareFps": {
     "samples": [
-      14,
       13,
       12,
       12,
+      11,
       11,
       11
     ],
     "diag": {
       "fps": 11,
-      "frameMs": 91.6,
+      "frameMs": 92.2,
       "p95Ms": 100,
-      "drawCalls": 122,
-      "triangles": 763370,
-      "memoryMb": 63,
+      "drawCalls": 137,
+      "triangles": 763754,
+      "memoryMb": 68,
       "pixelRatio": 0.55,
       "adaptiveScale": 0.55,
       "contextLost": false,
@@ -234,16 +234,16 @@
     }
   },
   "offline": {
-    "offline": "Cached 10 files · 5.2 MB used",
+    "offline": "Cached 10 files · 5.3 MB used",
     "cacheCount": {
       "names": [
         "upsi-shell-v1",
         "upsi-world-pack-v1"
       ],
-      "n": 18
+      "n": 19
     }
   },
-  "finishedAt": "2026-12-29T21:15:41.569Z",
+  "finishedAt": "2026-12-29T21:37:00.825Z",
   "summary": {
     "total": 23,
     "passed": 23,

@@ -33,7 +33,9 @@ Verification commands:
 | G22 Creator tools | PASS | E2E: 2 keyframes recorded, path JSON 595 chars, export implemented; screenshot PNG via canvas; aspect guides; WebM recording with capability detection. |
 | G23 No critical console errors | PASS | Report summary: `consoleErrors: []`, `pageErrors: []` across all pages. |
 | G24 No fake buttons/claims | PASS | Every UI control is wired to an action; weather source is labelled; simulation disclaimer in Settings; limitations section in README. |
-| G25 Security & dependency review | PASS | 1 runtime dependency (`three`), 4 dev dependencies, all pinned; served same-origin only; no secrets in code; service worker same-origin only; untrusted text escaped in DOM (`escapeHtml`). See `DEPENDENCY_REGISTRY.json`. |
+| G25 Security & dependency review | PASS | 3 runtime dependencies (`three`, `suncalc`, `detect-gpu`), 7 dev dependencies, all pinned; served same-origin only; no secrets in code; service worker same-origin only; untrusted text escaped in DOM (`escapeHtml`). See `DEPENDENCY_REGISTRY.json`. |
+| G28 §25 registry audit | PASS | All 63 repositories in the directive's GitHub resource registry checked via GitHub API (stars, licence, archived, last push): 6 CORE, 3 OPTIONAL, 36 REJECTED with reasons, 18 REFERENCE; 0 audit errors. `docs/REPOSITORY_AUDIT.md` + `research/repository-audit.json`. Three registry repos adopted in the running app (`suncalc`, `detect-gpu`, `axe-core` + existing `three`). |
+| G29 Accessibility audit | PASS | `tests/e2e/a11y.mjs` (axe-core 4.14.1, WCAG 2.0/2.1 A+AA + best-practice) on main view and Settings drawer: **0 violations**, 0 serious/critical. Fixed: viewport zoom lock removed, content wrapped in `<main>` landmark. Report: `benchmarks/a11y-report.json`. |
 | G26 Independent Goldfish review | PARTIAL | Review conducted by the orchestrator using an adversarial checklist (`docs/REVIEWS.md`) after the build; a truly separate fresh-context reviewer was not available (see G02). |
 | G27 Final browser release package | PASS | `dist/` production build + launchers + docs; verified by E2E against the built app served by `scripts/serve.mjs`. |
 

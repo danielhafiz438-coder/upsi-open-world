@@ -2,6 +2,15 @@
 
 Built locally under directive §39 (nothing pushed/published during the build). Later published to GitHub Pages at the owner's explicit request — see below.
 
+## 2026-12-30 — §25 registry re-audit and adoption of registry repositories
+
+Owner asked to re-read the master prompt and actually use the given repositories. Re-read §25 (verified URL, maintenance, licence, dependency tree, API compatibility, classify CORE/OPTIONAL/REFERENCE/REJECTED, pin versions, document why).
+- Audited all 63 repositories through the GitHub API (`scripts/audit_repos.py` → `research/repository-audit.json`, `docs/REPOSITORY_AUDIT.md`): 63/63 resolved, 0 errors (directive URL `isaacmason/recast-navigation-js` is 404; live repo is `isaac-mason/recast-navigation-js`).
+- **Adopted at runtime:** `suncalc` 2.1.4 replaces the hand-rolled solar/lunar math in `src/environment/astronomy.ts` (8 unit tests pass unchanged); `detect-gpu` 5.0.70 refines the "auto" preset in `src/engine/engine.ts`, benchmarks served locally (`public/detect-gpu/benchmarks`, 16 JSON) so it works offline.
+- **Adopted in verification:** `axe-core` 4.14.1 → `tests/e2e/a11y.mjs`; fixed the two moderate findings (removed `maximum-scale=1`, wrapped scene/status/minimap in `<main>`, panels moved out) → 0 violations in main and settings views.
+- **Rejected with evidence:** `postprocessing` 6.39.6 fails `npm i` ERESOLVE — peer `three >=0.168.0 <0.188.0` vs pinned three 0.188.0 (not forced).
+- Re-verified after changes: `tsc` clean, vitest 24/24, E2E 23/23 (0 console/page errors), a11y 0 violations.
+
 ## 2026-12-30 — public GitHub Pages deployment (owner-authorized)
 
 At the owner's explicit request ("now cane nak online benda ni, aq nk tengok"), the §39 local-only restriction was lifted for this project: created public repo `danielhafiz438-coder/upsi-open-world` (master = source), pushed `dist/` to `gh-pages`, Pages live at https://danielhafiz438-coder.github.io/upsi-open-world/. Fonts switched to hashed asset URLs so the build works under the `/upsi-open-world/` sub-path. Live smoke test (`tests/e2e/live-smoke.mjs`): 701 buildings / 1,800 roads loaded, Inter 400+700 loaded, 0 console/page/HTTP errors, screenshot `16-live-github-pages.png`.

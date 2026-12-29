@@ -90,6 +90,26 @@ Full provenance, confidence and limitations: `DATA_PROVENANCE.json` and the "Lim
 - Real-device testing (actual Android/iOS phones, Safari/WebKit, integrated-GPU desktop) was not possible in this environment; verification used headless Chromium (SwiftShader software WebGL) at 15 viewport sizes plus code-level checks. See `benchmarks/e2e-report.json`.
 - Automated screenshots were verified with deterministic pixel/geometry statistics, not human visual inspection.
 
+## Dependencies & verification
+
+Adopted from the directive's §25 registry (see `docs/REPOSITORY_AUDIT.md`, all 63 repositories audited):
+
+| Package | Version | Role |
+| --- | --- | --- |
+| `three` | 0.188.0 | renderer |
+| `suncalc` | 2.1.4 | sun/moon position, sunrise/sunset, moon phase (`src/environment/astronomy.ts`) |
+| `detect-gpu` | 5.0.70 | GPU-tier refinement of the "auto" preset (`src/engine/engine.ts`; local benchmarks) |
+
+Dev: `typescript`, `vite`, `vitest`, `playwright`, `axe-core`.
+
+```
+npx tsc --noEmit            # type check
+npx vitest run              # 24 unit tests
+node tests/e2e/run.mjs      # 23 browser checks (local server on 4183)
+node tests/e2e/a11y.mjs     # axe-core WCAG 2.1 AA audit against a running build
+node tests/e2e/live-smoke.mjs  # smoke test the live GitHub Pages URL
+```
+
 ## Docs
 
-`ARCHITECTURE.md` · `PROGRESS.md` · `QUALITY_GATES.md` · `TASK_REGISTRY.json` · `DEPENDENCY_REGISTRY.json` · `DATA_PROVENANCE.json` · `knowledge/LESSONS.md` · `docs/USER_GUIDE.md` · `docs/REVIEWS.md` · `docs/AGENT_RULES.md` · `docs/ATTRIBUTION.md` · `research/sources.md`
+`ARCHITECTURE.md` · `PROGRESS.md` · `QUALITY_GATES.md` · `TASK_REGISTRY.json` · `DEPENDENCY_REGISTRY.json` · `docs/REPOSITORY_AUDIT.md` · `DATA_PROVENANCE.json` · `knowledge/LESSONS.md` · `docs/USER_GUIDE.md` · `docs/REVIEWS.md` · `docs/AGENT_RULES.md` · `docs/ATTRIBUTION.md` · `research/sources.md` · `research/repository-audit.json`

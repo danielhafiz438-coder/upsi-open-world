@@ -1,5 +1,5 @@
 {
-  "policy": "Every dependency verified for need, licence and maintenance; pinned versions; no duplicate responsibilities.",
+  "policy": "Every dependency verified for need, licence and maintenance; pinned versions; no duplicate responsibilities. Full §25 registry audit in docs/REPOSITORY_AUDIT.md and research/repository-audit.json.",
   "runtime": [
     {
       "name": "three",
@@ -8,6 +8,22 @@
       "license": "MIT",
       "reason": "WebGL 2 renderer required by the directive; used for terrain, buildings, roads, vegetation, sky, environment and all modes.",
       "url": "https://github.com/mrdoob/three.js"
+    },
+    {
+      "name": "suncalc",
+      "version": "2.1.4",
+      "class": "CORE",
+      "license": "BSD-2-Clause",
+      "reason": "Runtime solar/lunar algorithm in src/environment/astronomy.ts (sun position, sunrise/sunset, moon position, phase, illumination). Replaced the hand-rolled NOAA/lunar-series code; unit tests (8) unchanged and pass.",
+      "url": "https://github.com/mourner/suncalc"
+    },
+    {
+      "name": "detect-gpu",
+      "version": "5.0.70",
+      "class": "CORE",
+      "license": "MIT",
+      "reason": "Refines the 'auto' graphics preset from the GPU benchmark tier in src/engine/engine.ts. Benchmark JSON served locally from public/detect-gpu/benchmarks (offline-safe); only a real BENCHMARK result changes the preset, otherwise the capability heuristic stays.",
+      "url": "https://github.com/pmndrs/detect-gpu"
     }
   ],
   "development": [
@@ -15,13 +31,16 @@
     { "name": "vite", "version": "8.4.6", "class": "CORE", "license": "MIT", "reason": "Preferred build tooling per directive; dev server and production bundle." },
     { "name": "vitest", "version": "3.2.4", "class": "CORE", "license": "MIT", "reason": "Unit tests for astronomy, navigation, projection and weather." },
     { "name": "playwright", "version": "1.55.0", "class": "CORE", "license": "Apache-2.0", "reason": "Automated browser verification across desktop/mobile/tablet viewports." },
-    { "name": "@types/three", "version": "0.188.0", "class": "CORE", "license": "MIT", "reason": "Type definitions matching three." }
+    { "name": "axe-core", "version": "4.14.1", "class": "CORE", "license": "MPL-2.0", "reason": "Accessibility audit in tests/e2e/a11y.mjs (WCAG 2.1 AA + best-practice); 0 violations after viewport/landmark fixes." },
+    { "name": "@types/three", "version": "0.188.0", "class": "CORE", "license": "MIT", "reason": "Type definitions matching three." },
+    { "name": "@types/suncalc", "version": "1.9.2", "class": "CORE", "license": "MIT", "reason": "Type definitions for suncalc." }
   ],
   "python_preprocessing": [
     { "name": "Pillow (PIL)", "version": "system", "class": "CORE", "license": "MIT-CMU", "reason": "Decoding Terrarium PNG tiles and screenshot analysis. No new install needed (already present)." },
     { "name": "urllib / json / pathlib", "version": "stdlib", "class": "CORE", "license": "PSF", "reason": "Overpass and tile downloads, world build." }
   ],
   "evaluated_but_rejected": [
+    { "name": "postprocessing (pmndrs)", "class": "REJECTED", "reason": "npm install failed ERESOLVE: postprocessing@6.39.6 (latest) peers three '>= 0.168.0 < 0.188.0' but the project pins three 0.188.0. Not forced; no compatible release exists today." },
     { "name": "rapier", "class": "REJECTED", "reason": "Analytical terrain + polygon collision and a kinematic vehicle cover all mandatory interactions; WASM bundle (~1 MB) not justified here." },
     { "name": "earcut", "class": "REJECTED", "reason": "three's bundled ShapeUtils triangulation is sufficient for footprints." },
     { "name": "dexie / idb", "class": "REJECTED", "reason": "A ~60-line IndexedDB wrapper in src/storage/storage.ts covers saves without an extra dependency." },
@@ -29,27 +48,12 @@
     { "name": "nipplejs / use-gesture / PointerLockControls-mobile", "class": "REJECTED", "reason": "Touch joystick and drag-look are ~50 lines in main.ts/input.ts." },
     { "name": "osm2geojson / OSM2World / streets-gl / geo-three / 3DTilesRendererJS", "class": "REJECTED", "reason": "Preprocessing runs offline in Python; runtime needs a fixed, compact local world, not general OSM streaming." },
     { "name": "cesium / maplibre", "class": "REJECTED", "reason": "Directive forbids them as primary engines." },
-    { "name": "suncalc (npm)", "class": "REFERENCE", "reason": "Algorithms re-implemented in src/environment/astronomy.ts (NOAA equations + lunar series) with unit tests, so no runtime dependency." },
-    { "name": "postprocessing (pmndrs)", "class": "REJECTED", "reason": "Integrated-GPU budget: tone mapping only; no post chain." },
-    { "name": "detect-gpu", "class": "REJECTED", "reason": "Simple capability heuristic (pointer type, cores, memory, unmasked GPU) avoids a large lookup table download." },
     { "name": "meshoptimizer / glTF-Transform / basis_universal", "class": "REJECTED", "reason": "World geometry is generated procedurally (~45k tris of buildings) so glTF/KTX2 pipelines add no value at this scale." },
     { "name": "sumo / Traffic-Scenario-Builder", "class": "REJECTED", "reason": "Lightweight pooled traffic simulation on real OSM polylines is enough and keeps the build offline." },
-    { "name": "osrm-backend", "class": "REJECTED", "reason": "In-browser A* graph routes in <50 ms over 10k nodes (unit tested)." }
+    { "name": "osrm-backend", "class": "REJECTED", "reason": "In-browser A* graph routes in <50 ms over 10k nodes (unit tested)." },
+    { "name": "stats-gl", "class": "REJECTED", "reason": "Diagnostics overlay already reports FPS, frame p95, draw calls, triangles, heap and GPU name." },
+    { "name": "lighthouse", "class": "OPTIONAL", "reason": "Needs a full Chrome trace per build; Playwright perf timings + diagnostics cover the loop. Revisit before public release." }
   ],
-  "reference_repositories_reviewed": [
-    "https://github.com/mrdoob/three.js",
-    "https://github.com/mourner/suncalc",
-    "https://github.com/open-meteo/open-meteo",
-    "https://github.com/mistic100/Photo-Sphere-Viewer",
-    "https://github.com/chrislaupama/threejs-game-studio",
-    "https://github.com/nicksonthc/ghibli-threejs",
-    "https://github.com/google/elephant-goldfish-model",
-    "https://github.com/obra/superpowers",
-    "https://github.com/DietrichGebert/ponytail",
-    "https://github.com/JuliusBrussee/caveman",
-    "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-    "https://github.com/heydamir/unslop",
-    "https://github.com/miqdadbadjuber/anti-slop"
-  ],
-  "notes": "No repository code was copied verbatim. Only public repository research and lawfully accessed public data were used, per the local-only override."
+  "reference_repositories_reviewed": "All 63 repositories from §25 are audited individually in docs/REPOSITORY_AUDIT.md (stars, licence, archived flag, last push, decision, reason). Audit data: research/repository-audit.json.",
+  "notes": "Adopted libraries are used at runtime (three, suncalc, detect-gpu) or in verification (vitest, playwright, axe-core); no library code was copied into src/. Public data per research/sources.md."
 }
