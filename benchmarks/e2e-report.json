@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-29T21:05:36.026Z",
+  "startedAt": "2026-12-29T21:14:13.932Z",
   "url": "http://127.0.0.1:4183/",
   "steps": [
     {
@@ -46,7 +46,7 @@
     {
       "name": "frame loop running",
       "ok": true,
-      "detail": "14,14,13,12,12,11"
+      "detail": "14,13,12,12,11,11"
     },
     {
       "name": "walk mode moves with WASD",
@@ -166,7 +166,7 @@
     {
       "name": "mobile joystick moves the player",
       "ok": true,
-      "detail": "moved 2.07 m"
+      "detail": "moved 2.38 m"
     },
     {
       "name": "mobile landscape keeps mode and layout",
@@ -213,18 +213,18 @@
   "softwareFps": {
     "samples": [
       14,
-      14,
       13,
       12,
       12,
+      11,
       11
     ],
     "diag": {
       "fps": 11,
-      "frameMs": 88.7,
+      "frameMs": 91.6,
       "p95Ms": 100,
-      "drawCalls": 128,
-      "triangles": 763554,
+      "drawCalls": 122,
+      "triangles": 763370,
       "memoryMb": 63,
       "pixelRatio": 0.55,
       "adaptiveScale": 0.55,
@@ -243,7 +243,7 @@
       "n": 18
     }
   },
-  "finishedAt": "2026-12-29T21:07:02.878Z",
+  "finishedAt": "2026-12-29T21:15:41.569Z",
   "summary": {
     "total": 23,
     "passed": 23,
