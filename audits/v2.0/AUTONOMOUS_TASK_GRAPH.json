@@ -1,0 +1,443 @@
+{
+  "schema_version": "v2.0-checkpoint-001",
+  "generated_at": "2026-12-30T05:42:13+00:00",
+  "project": "upsi-open-world",
+  "task_id": "upsi-v2-master",
+  "base_commit": "e4f4c7f3c34bd8bfb01e62093130eadd9572740d",
+  "branch": "codex/hermes-bootstrap",
+  "stage": "V2.0 checkpoint 001 (initial inventory/queue; no final PASS)",
+  "owner_authorization": {
+    "task_record": "outputs/AI-COLLABORATION/tasks/upsi-v2-master.json",
+    "task_record_status": "approved",
+    "execution_status": "dispatch-approved",
+    "authorized_version": "V2.0 only",
+    "owner_roadmap_approval": "all roadmap versions approved in order; this dispatch covers V2.0 only",
+    "scope_limits": [
+      "No major technology integration or product implementation",
+      "No builds published, no direct push",
+      "Codex authors independent review, final acceptance verdict and authorized synchronization",
+      "Source inspection only for untrusted repositories; no third-party repository code execution",
+      "Public references only; no protected assets or credentials in Git",
+      "No active probing or exploit development; defensive risks and mitigations only"
+    ]
+  },
+  "process_references": [
+    "MASTER_CONTEXT.md V2.0 + Part M (full)",
+    "PART_N.md autonomous product completion process",
+    "PART_O.md persistent autonomous production, recovery and task graph process"
+  ],
+  "resource_policy": {
+    "max_concurrent_children": 3,
+    "nesting_depth": 1,
+    "model_policy": "opencode-go / deepseek-v4.1-flash only in isolated collaboration profile",
+    "worktree_policy": "stay inside assigned worktree; audits/v2.0 outputs only; do not modify application files",
+    "checkpoint_policy": "persist resumable checkpoint at each bounded milestone; never restart completed tasks",
+    "actual_utilization_policy": "record actual child usage separately from planned batches; do not claim multi-agent execution without evidence"
+  },
+  "critical_path": [
+    "T-V2-001",
+    "T-V2-002",
+    "T-V2-003",
+    "T-V2-004",
+    "T-V2-010",
+    "T-V2-013",
+    "T-V2-014",
+    "T-V2-015"
+  ],
+  "next_incomplete_task": "T-V2-002",
+  "tasks": [
+    {
+      "id": "T-V2-001",
+      "objective": "Create bounded V2.0 checkpoint 001: complete candidate inventory, static source-usage locations, dependency-aware audit queue, initial static gap/provenance inventory.",
+      "dependencies": [],
+      "priority": 1,
+      "assigned_agent": "Hermes",
+      "estimated_resource_requirements": {"children": 0, "network": false, "notes": "static source inspection only"},
+      "acceptance_criteria": [
+        "All owner context Part F repositories (66) accounted for in matrix",
+        "All tracked project repository records (63) reconciled; owner-only candidates identified",
+        "Existing direct usage trace includes file paths and line references",
+        "Task graph covers all 30 required deliverables and states next incomplete task",
+        "Audited, planned and blocked evidence fields separated per claim",
+        "No application files changed; no final PASS written"
+      ],
+      "required_evidence": [
+        "audits/v2.0/REPOSITORY_UTILIZATION_MATRIX.json",
+        "audits/v2.0/AUTONOMOUS_TASK_GRAPH.json",
+        "audits/v2.0/STATIC_GAP_PROVENANCE_INVENTORY.json",
+        "audits/v2.0/EXECUTION_STATE.json",
+        "audits/v2.0/CHECKPOINT_REGISTRY.json",
+        "audits/v2.0/RECOVERY_LOG.md",
+        "audits/v2.0/CHECKPOINT_001_V2.0.md"
+      ],
+      "status": "complete",
+      "retry_count": 0,
+      "checkpoint": "audits/v2.0/CHECKPOINT_001_V2.0.md",
+      "blocking_conditions": [],
+      "evidence": {
+        "audited": {
+          "status": "STATIC_SOURCE_INSPECTION",
+          "items": [
+            "candidate union 66 = owner context Part F 66 + project records 63, with 3 owner-only F11 candidates and 1 URL alias (recast-navigation-js)",
+            "direct usage traced for three, suncalc, detect-gpu (runtime) and playwright, vitest, axe-core (dev/test); lockfile-only transitive packages flagged",
+            "initial gap/provenance inventory records evidence paths and limitations"
+          ]
+        },
+        "planned": {"items": ["deep source/license/security audit and geographic/VR revalidation in subsequent tasks"]},
+        "blocked": {"is_blocked": false, "items": []}
+      }
+    },
+    {
+      "id": "T-V2-002",
+      "objective": "Reconcile owner-only F11 candidates (JuliusBrussee/skills, Vanszs/AntiSlopUI, vanshverma09/Cavemen) and URL alias (isaacmason -> isaac-mason/recast-navigation-js) into the candidate registry; verify canonical availability and record license/source-inspection evidence without executing repository code.",
+      "dependencies": ["T-V2-001"],
+      "priority": 1,
+      "assigned_agent": "Hermes",
+      "estimated_resource_requirements": {"children": 0, "network": "optional read-only GitHub/API metadata", "notes": "source inspection only; record access limitation if unavailable"},
+      "acceptance_criteria": [
+        "All 66 candidates remain accounted for; 3 owner-only repos added to project reconciliation record",
+        "Canonical URL/commit/license status recorded or limitation documented",
+        "No third-party repository code executed"
+      ],
+      "required_evidence": [
+        "audits/v2.0/REPOSITORY_UTILIZATION_MATRIX.json (updated reconciliation/evidence)",
+        "audits/v2.0/REPOSITORY_DEEP_AUDIT.md (batch 0 reconciliation section)"
+      ],
+      "status": "ready",
+      "retry_count": 0,
+      "checkpoint": "after T-V2-002 update matrix reconciliation and checkpoint registry",
+      "blocking_conditions": ["If GitHub/network access unavailable, record metadata access blocker and continue with local evidence; do not invent metadata."],
+      "evidence": {"audited": {"items": []}, "planned": {"items": ["reconcile 3 owner-only F11 candidates", "verify recast alias"]}, "blocked": {"is_blocked": false, "items": []}}
+    },
+    {
+      "id": "T-V2-003",
+      "objective": "Deep-audit all 66 candidate repositories in bounded source-inspection batches: README/docs/relevant source/examples/architecture/algorithms/dependencies/install scripts/license/asset licensing/maintenance/security/Windows/mobile/performance; record reviewed commit and real vs planned contribution.",
+      "dependencies": ["T-V2-001", "T-V2-002"],
+      "priority": 1,
+      "assigned_agent": "Hermes",
+      "estimated_resource_requirements": {"children": "up to 3 concurrent per batch, 1 level", "network": "read-only source retrieval if available", "notes": "bounded batches; checkpoint after each batch; no code execution"},
+      "acceptance_criteria": [
+        "Every candidate has reviewed commit/version or documented access limitation",
+        "License, security, compatibility and known limitations recorded per candidate",
+        "Current utilization distinguished from planned utilization",
+        "Blocked classifications have genuine technical/legal/security/compatibility evidence and explicit owner visibility"
+      ],
+      "required_evidence": [
+        "audits/v2.0/REPOSITORY_DEEP_AUDIT.md",
+        "audits/v2.0/REPOSITORY_UTILIZATION_MATRIX.json (completed audited/planned/blocked fields)"
+      ],
+      "status": "queued",
+      "retry_count": 0,
+      "checkpoint": "batch checkpoints under audits/v2.0/ (to be recorded)",
+      "blocking_conditions": ["Network/source retrieval limits must be documented, not fabricated"],
+      "evidence": {"audited": {"items": []}, "planned": {"items": ["bounded source audit batches for 66 candidates"]}, "blocked": {"is_blocked": false, "items": []}}
+    },
+    {
+      "id": "T-V2-004",
+      "objective": "Compare mature solutions against existing custom modules; trace actual implementation gaps; rank integration opportunities; draft V2.0 repository utilization plan and contribution report.",
+      "dependencies": ["T-V2-003"],
+      "priority": 2,
+      "assigned_agent": "Hermes",
+      "estimated_resource_requirements": {"children": 0, "network": false},
+      "acceptance_criteria": [
+        "Requirement/module gap mapping with file evidence",
+        "Reinvention and missing-capability findings identified",
+        "Utilization plan distinguishes planned from already integrated"
+      ],
+      "required_evidence": [
+        "audits/v2.0/TECHNOLOGY_COMPARISON_MATRIX.json",
+        "audits/v2.0/EXISTING_IMPLEMENTATION_GAP_REPORT.md",
+        "audits/v2.0/REPOSITORY_UTILIZATION_PLAN.md",
+        "audits/v2.0/REPOSITORY_CONTRIBUTION_REPORT.md"
+      ],
+      "status": "queued",
+      "retry_count": 0,
+      "checkpoint": "after gap/comparison draft",
+      "blocking_conditions": ["Depends on deep-audit findings"],
+      "evidence": {"audited": {"items": []}, "planned": {"items": ["module/requirement gap analysis", "technology comparison matrix"]}, "blocked": {"is_blocked": false, "items": []}}
+    },
+    {
+      "id": "T-V2-005",
+      "objective": "Audit dependency and asset license compatibility (OSM ODbL, Terrarium/DEM license claim, Open-Meteo terms, Inter OFL chain, npm dependency licenses, third-party repo licenses).",
+      "dependencies": ["T-V2-001"],
+      "priority": 2,
+      "assigned_agent": "Hermes",
+      "estimated_resource_requirements": {"children": 0, "network": "optional license source confirmation"},
+      "acceptance_criteria": [
+        "Every runtime/dev/Python dependency and tracked dataset/asset has license evidence or explicit gap",
+        "ODbL share-alike and attribution obligations assessed",
+        "Unverified claims (e.g., Terrarium public domain/CC-BY ambiguity) flagged as gaps"
+      ],
+      "required_evidence": ["audits/v2.0/LICENSE_COMPATIBILITY_REPORT.md"],
+      "status": "ready",
+      "retry_count": 0,
+      "checkpoint": "after license report draft",
+      "blocking_conditions": [],
+      "evidence": {"audited": {"items": []}, "planned": {"items": ["license compatibility report"]}, "blocked": {"is_blocked": false, "items": []}}
+    },
+    {
+      "id": "T-V2-006",
+      "objective": "Defensive dependency and repository security audit: dependency risk review, scripts/service worker/server exposure review, secret-handling review; identify risks and mitigations without exploits or active probing.",
+      "dependencies": ["T-V2-001"],
+      "priority": 2,
+      "assigned_agent": "Hermes",
+      "estimated_resource_requirements": {"children": 0, "network": "optional advisory metadata; no active probing"},
+      "acceptance_criteria": [
+        "Findings include evidence and defensive mitigation",
+        "No exploit code or active probing included",
+        "Supply-chain/transitive lockfile observations documented"
+      ],
+      "required_evidence": ["audits/v2.0/DEPENDENCY_SECURITY_AUDIT.md"],
+      "status": "ready",
+      "retry_count": 0,
+      "checkpoint": "after security audit draft",
+      "blocking_conditions": [],
+      "evidence": {"audited": {"items": []}, "planned": {"items": ["defensive security audit"]}, "blocked": {"is_blocked": false, "items": []}}
+    },
+    {
+      "id": "T-V2-007",
+      "objective": "Revalidate both campuses, connecting corridor, Tanjong Malim context, terrain, campus boundaries, roads, building footprints and entrances against primary geographic sources; preserve baseline and produce reproducible change report.",
+      "dependencies": ["T-V2-001"],
+      "priority": 2,
+      "assigned_agent": "Hermes",
+      "estimated_resource_requirements": {"children": "up to 2 if useful", "network": "required for Overpass/OSM/elevation sources", "notes": "bounded queries; respect rate limits; record failures"},
+      "acceptance_criteria": [
+        "Dataset versions/source timestamps and query extent recorded",
+        "Baseline preserved; discrepancies categorised with uncertainty",
+        "Missing/outdated/duplicated/misaligned features identified where verifiable"
+      ],
+      "required_evidence": [
+        "audits/v2.0/GEOGRAPHIC_REVALIDATION_REPORT.md",
+        "audits/v2.0/MAP_SOURCE_REGISTRY.json",
+        "audits/v2.0/OSM_DATA_CHANGE_REPORT.json",
+        "audits/v2.0/TERRAIN_VALIDATION_REPORT.md",
+        "audits/v2.0/CAMPUS_BOUNDARY_VALIDATION.json",
+        "audits/v2.0/ROAD_CONNECTIVITY_VALIDATION.json",
+        "audits/v2.0/BUILDING_FOOTPRINT_VALIDATION.json"
+      ],
+      "status": "queued",
+      "retry_count": 0,
+      "checkpoint": "after source retrieval baseline and after validation reports",
+      "blocking_conditions": ["Network/API availability may block live retrieval; record genuine blocker and continue offline checks where possible"],
+      "evidence": {"audited": {"items": []}, "planned": {"items": ["geographic source revalidation pipeline and reports"]}, "blocked": {"is_blocked": false, "items": []}}
+    },
+    {
+      "id": "T-V2-008",
+      "objective": "Actively reinspect UPSI 360 VR tour (https://360vr.my/upsi/) through permitted browser/WebGL access; inventory accessible scenes, architecture/interiors/rights limits; connect observations to reference gaps.",
+      "dependencies": ["T-V2-001"],
+      "priority": 2,
+      "assigned_agent": "Hermes",
+      "estimated_resource_requirements": {"children": "up to 2 if useful", "network": "required", "notes": "no access-control bypass; no protected asset redistribution"},
+      "acceptance_criteria": [
+        "Visual inspection status recorded per scene with confidence and rights limitations",
+        "If rendering/access fails, diagnostic attempts and genuine blocker documented",
+        "Do not claim visual inspection from menu/metadata only"
+      ],
+      "required_evidence": [
+        "audits/v2.0/UPSI_VR_TOUR_AUDIT.md",
+        "audits/v2.0/UPSI_VR_SCENE_INVENTORY.json",
+        "audits/v2.0/INTERIOR_REFERENCE_REGISTRY.json"
+      ],
+      "status": "queued",
+      "retry_count": 0,
+      "checkpoint": "after VR accessibility diagnosis and after scene inventory",
+      "blocking_conditions": ["WebGL/browser rendering or site access may block inspection; document exact limitation"],
+      "evidence": {"audited": {"items": []}, "planned": {"items": ["permitted VR tour reinspection and scene inventory"]}, "blocked": {"is_blocked": false, "items": []}}
+    },
+    {
+      "id": "T-V2-009",
+      "objective": "Build architectural reference registry, building reconstruction backlog and initial visual comparison plan from revalidated geography and VR/reference findings (no product reconstruction in V2.0).",
+      "dependencies": ["T-V2-007", "T-V2-008"],
+      "priority": 3,
+      "assigned_agent": "Hermes",
+      "estimated_resource_requirements": {"children": 0, "network": "optional reference confirmation"},
+      "acceptance_criteria": [
+        "Priority landmarks and evidence confidence recorded",
+        "Reconstruction backlog links to reference gaps and acceptance criteria",
+        "Visual comparison report states limitations; no fabricated observations"
+      ],
+      "required_evidence": [
+        "audits/v2.0/ARCHITECTURAL_REFERENCE_REGISTRY.json",
+        "audits/v2.0/BUILDING_RECONSTRUCTION_BACKLOG.json",
+        "audits/v2.0/VISUAL_COMPARISON_REPORT.md"
+      ],
+      "status": "queued",
+      "retry_count": 0,
+      "checkpoint": "after reference registry draft",
+      "blocking_conditions": ["Depends on geographic and VR findings"],
+      "evidence": {"audited": {"items": []}, "planned": {"items": ["reference registry/backlog/visual comparison plan"]}, "blocked": {"is_blocked": false, "items": []}}
+    },
+    {
+      "id": "T-V2-010",
+      "objective": "Produce evidence-backed recommended technology stack and ranked V2.1 integration roadmap with migration and rollback strategies; no integration performed.",
+      "dependencies": ["T-V2-003", "T-V2-004", "T-V2-005", "T-V2-006", "T-V2-007", "T-V2-008"],
+      "priority": 2,
+      "assigned_agent": "Hermes",
+      "estimated_resource_requirements": {"children": 0, "network": false},
+      "acceptance_criteria": [
+        "Recommendations trace to audited gaps and license/security findings",
+        "Each integration has baseline/contract/tests/rollback plan",
+        "Alternative rejected options documented"
+      ],
+      "required_evidence": [
+        "audits/v2.0/RECOMMENDED_TECHNOLOGY_STACK.md",
+        "audits/v2.0/INTEGRATION_ROADMAP_V2.1.md",
+        "audits/v2.0/RESEARCH_SOURCE_GAP_REPORT.md"
+      ],
+      "status": "queued",
+      "retry_count": 0,
+      "checkpoint": "after recommendation draft",
+      "blocking_conditions": ["Depends on audit, license, security, geography, VR findings"],
+      "evidence": {"audited": {"items": []}, "planned": {"items": ["recommended stack and V2.1 integration roadmap"]}, "blocked": {"is_blocked": false, "items": []}}
+    },
+    {
+      "id": "T-V2-011",
+      "objective": "Produce research source gap report combining geographic source, VR tour, architectural reference and provenance gaps with explicit unknown/estimated distinctions.",
+      "dependencies": ["T-V2-007", "T-V2-008"],
+      "priority": 3,
+      "assigned_agent": "Hermes",
+      "estimated_resource_requirements": {"children": 0, "network": false},
+      "acceptance_criteria": [
+        "Each gap has source, evidence path, confidence and remediation note",
+        "No fabricated measurements or panorama dimensions"
+      ],
+      "required_evidence": ["audits/v2.0/RESEARCH_SOURCE_GAP_REPORT.md"],
+      "status": "queued",
+      "retry_count": 0,
+      "checkpoint": "after research gap report draft",
+      "blocking_conditions": ["Depends on geographic and VR findings"],
+      "evidence": {"audited": {"items": []}, "planned": {"items": ["research source gap report"]}, "blocked": {"is_blocked": false, "items": []}}
+    },
+    {
+      "id": "T-V2-012",
+      "objective": "Record Hermes multi-agent diagnostics, model-routing verification and bounded batch execution evidence for this authorized audit (including actual utilization separately from plans).",
+      "dependencies": ["T-V2-001"],
+      "priority": 2,
+      "assigned_agent": "Hermes",
+      "estimated_resource_requirements": {"children": "0-3 bounded if useful", "network": false},
+      "acceptance_criteria": [
+        "Config/routing claims backed by scoped-profile evidence or explicit limitation",
+        "Actual child batches and outputs recorded; no claim of execution without receipts",
+        "No secrets or credentials disclosed"
+      ],
+      "required_evidence": [
+        "audits/v2.0/HERMES_MULTI_AGENT_DIAGNOSTICS.md",
+        "audits/v2.0/MODEL_ROUTING_VERIFICATION.json",
+        "audits/v2.0/MULTI_AGENT_EXECUTION_EVIDENCE.json"
+      ],
+      "status": "ready",
+      "retry_count": 0,
+      "checkpoint": "after diagnostics/model-routing evidence",
+      "blocking_conditions": [],
+      "evidence": {"audited": {"items": []}, "planned": {"items": ["record scoped profile model routing and actual child usage"]}, "blocked": {"is_blocked": false, "items": []}}
+    },
+    {
+      "id": "T-V2-013",
+      "objective": "Prepare V2.0 quality gates and production final report with evidence-backed statuses only; leave independent verdict pending.",
+      "dependencies": ["T-V2-002", "T-V2-003", "T-V2-004", "T-V2-005", "T-V2-006", "T-V2-007", "T-V2-008", "T-V2-009", "T-V2-010", "T-V2-011", "T-V2-012"],
+      "priority": 3,
+      "assigned_agent": "Hermes",
+      "estimated_resource_requirements": {"children": 0, "network": false},
+      "acceptance_criteria": [
+        "Every gate status PASS/PARTIAL/FAIL/BLOCKED/NOT_APPLICABLE backed by evidence",
+        "No final PASS claimed before independent sign-off",
+        "Known limitations and remaining tasks explicit"
+      ],
+      "required_evidence": [
+        "audits/v2.0/V2.0_QUALITY_GATES.json",
+        "audits/v2.0/V2.0_FINAL_REPORT.md"
+      ],
+      "status": "queued",
+      "retry_count": 0,
+      "checkpoint": "after gates/final draft",
+      "blocking_conditions": ["Cannot claim final PASS; independent review pending"],
+      "evidence": {"audited": {"items": []}, "planned": {"items": ["draft gates and final report with pending review status"]}, "blocked": {"is_blocked": false, "items": []}}
+    },
+    {
+      "id": "T-V2-014",
+      "objective": "Codex independent review of Hermes findings, sampled source/runtime evidence, gate statuses and final acceptance verdict (Codex-owned).",
+      "dependencies": ["T-V2-013"],
+      "priority": 1,
+      "assigned_agent": "Codex (independent reviewer)",
+      "estimated_resource_requirements": {"children": "Codex-managed", "network": false},
+      "acceptance_criteria": [
+        "Independent findings challenge unsupported statuses and missing evidence",
+        "Verdict recorded separately from Hermes production claims"
+      ],
+      "required_evidence": ["audits/v2.0/INDEPENDENT_REVIEW_REPORT.md"],
+      "status": "blocked_external_agent",
+      "retry_count": 0,
+      "checkpoint": "review verdict receipt in collaboration workspace",
+      "blocking_conditions": ["Hermes cannot author final acceptance verdict; requires Codex independent review"],
+      "evidence": {"audited": {"items": []}, "planned": {"items": ["Codex review"]}, "blocked": {"is_blocked": true, "items": ["External role separation: independent review is Codex-owned"]}}
+    },
+    {
+      "id": "T-V2-015",
+      "objective": "Codex-authorized synchronization of verified V2.0 milestone to GitHub branch without deployment; remote commit identity recorded (Codex-owned).",
+      "dependencies": ["T-V2-014"],
+      "priority": 1,
+      "assigned_agent": "Codex (synchronization owner)",
+      "estimated_resource_requirements": {"children": "Codex-managed", "network": true},
+      "acceptance_criteria": [
+        "Only verified permitted files committed/pushed",
+        "No builds published; no application deployment",
+        "Remote commit hash and sync evidence recorded"
+      ],
+      "required_evidence": ["outputs/AI-COLLABORATION/evidence/github-sync.json (future update)"],
+      "status": "blocked_external_agent",
+      "retry_count": 0,
+      "checkpoint": "remote verification receipt",
+      "blocking_conditions": ["Requires independent review acceptance; Hermes must not push directly"],
+      "evidence": {"audited": {"items": []}, "planned": {"items": ["Codex-authorized sync"]}, "blocked": {"is_blocked": true, "items": ["External role separation and no direct push by Hermes"]}}
+    }
+  ],
+  "deliverable_traceability": {
+    "HERMES_MULTI_AGENT_DIAGNOSTICS.md": "T-V2-012",
+    "MODEL_ROUTING_VERIFICATION.json": "T-V2-012",
+    "MULTI_AGENT_EXECUTION_EVIDENCE.json": "T-V2-012",
+    "REPOSITORY_UTILIZATION_MATRIX.json": "T-V2-001 initial; T-V2-003 completed",
+    "REPOSITORY_DEEP_AUDIT.md": "T-V2-003",
+    "TECHNOLOGY_COMPARISON_MATRIX.json": "T-V2-004",
+    "EXISTING_IMPLEMENTATION_GAP_REPORT.md": "T-V2-004",
+    "RESEARCH_SOURCE_GAP_REPORT.md": "T-V2-011",
+    "DEPENDENCY_SECURITY_AUDIT.md": "T-V2-006",
+    "LICENSE_COMPATIBILITY_REPORT.md": "T-V2-005",
+    "RECOMMENDED_TECHNOLOGY_STACK.md": "T-V2-010",
+    "INTEGRATION_ROADMAP_V2.1.md": "T-V2-010",
+    "INDEPENDENT_REVIEW_REPORT.md": "T-V2-014 (Codex-owned)",
+    "V2.0_QUALITY_GATES.json": "T-V2-013",
+    "V2.0_FINAL_REPORT.md": "T-V2-013 (production draft) / T-V2-014 (independent verdict)",
+    "REPOSITORY_UTILIZATION_PLAN.md": "T-V2-004",
+    "REPOSITORY_CONTRIBUTION_REPORT.md": "T-V2-004",
+    "GEOGRAPHIC_REVALIDATION_REPORT.md": "T-V2-007",
+    "MAP_SOURCE_REGISTRY.json": "T-V2-007",
+    "OSM_DATA_CHANGE_REPORT.json": "T-V2-007",
+    "TERRAIN_VALIDATION_REPORT.md": "T-V2-007",
+    "CAMPUS_BOUNDARY_VALIDATION.json": "T-V2-007",
+    "ROAD_CONNECTIVITY_VALIDATION.json": "T-V2-007",
+    "BUILDING_FOOTPRINT_VALIDATION.json": "T-V2-007",
+    "UPSI_VR_TOUR_AUDIT.md": "T-V2-008",
+    "UPSI_VR_SCENE_INVENTORY.json": "T-V2-008",
+    "ARCHITECTURAL_REFERENCE_REGISTRY.json": "T-V2-009",
+    "BUILDING_RECONSTRUCTION_BACKLOG.json": "T-V2-009",
+    "INTERIOR_REFERENCE_REGISTRY.json": "T-V2-008",
+    "VISUAL_COMPARISON_REPORT.md": "T-V2-009"
+  },
+  "part_n_o_process_artifacts": {
+    "maintained_at_checkpoint": [
+      "PROJECT_BRAIN_INDEX.json",
+      "AUTONOMOUS_TASK_GRAPH.json",
+      "EXECUTION_STATE.json",
+      "CHECKPOINT_REGISTRY.json",
+      "RECOVERY_LOG.md",
+      "AUTONOMOUS_DECISION_LOG.md",
+      "STATIC_GAP_PROVENANCE_INVENTORY.json"
+    ],
+    "pending_or_applicable_later": [
+      "QUALITY_BASELINE.json / QUALITY_REGRESSION_HISTORY.json (once baseline evidence re-run is independently verified)",
+      "DEFECT_REGISTRY.json / CORRECTIVE_ACTION_LOG.json (when confirmed defects require corrective tasks)",
+      "EXPERIMENT_REGISTRY.json (only if bounded experiments are authorized)",
+      "REQUIREMENT_TRACEABILITY_MATRIX.json (V2.0 gap inventory seeds it; full matrix belongs to later authorized phases)"
+    ]
+  }
+}

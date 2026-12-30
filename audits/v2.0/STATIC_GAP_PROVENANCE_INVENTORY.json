@@ -1,0 +1,287 @@
+{
+  "schema_version": "v2.0-checkpoint-001",
+  "generated_at": "2026-12-30T05:42:13+00:00",
+  "project": "upsi-open-world",
+  "task_id": "upsi-v2-master",
+  "base_commit": "e4f4c7f3c34bd8bfb01e62093130eadd9572740d",
+  "stage": "V2.0 checkpoint 001 — initial static gap and provenance inventory",
+  "status": "CHECKPOINT_NOT_FINAL",
+  "method": {
+    "performed": [
+      "Read roadmap inputs V2.0, Part M, Part N, Part O",
+      "Read verified task record and collaboration state",
+      "Static inspection of tracked project docs, registries, manifests and lockfile",
+      "Static source import/reference scan across src/, tests/, scripts/, index.html, vite.config.ts",
+      "Static inspection of provenance, attribution, quality gates, reviews and scripts"
+    ],
+    "not_performed": [
+      "No repository cloned or third-party repository code executed",
+      "No build, test suite, browser/WebGL run or network probe executed in checkpoint 001",
+      "No application files modified",
+      "No active probing, exploit work or credential collection"
+    ],
+    "limitations": [
+      "Findings are static and provisional; each requires the mapped audit task for completion.",
+      "Line references refer to base commit e4f4c7f3c34bd8bfb01e62093130eadd9572740d.",
+      "Runtime behavior, licenses and external sources are not independently verified by this checkpoint."
+    ]
+  },
+  "evidence_partition": {
+    "audited": [
+      "Candidate reconciliation: owner context Part F contains 66 repository entries; tracked project audit contains 63; 3 F11 entries are absent from tracked project records; recast-navigation-js has an owner-context URL vs project canonical URL difference.",
+      "Direct static usage traced for three, suncalc, detect-gpu (runtime) and playwright, vitest, axe-core (development/test).",
+      "Lockfile contains transitive dev packages @dimforge/rapier3d-compat, fflate, meshoptimizer and @tweenjs/tween.js via @types/three; no project source import found.",
+      "Initial provenance register and static gap inventory captured with evidence paths."
+    ],
+    "planned": [
+      "Deep source/license/security audit in bounded batches (T-V2-003, T-V2-005, T-V2-006)",
+      "Geographic revalidation from primary sources (T-V2-007)",
+      "Genuine UPSI 360 VR tour reinspection via permitted access (T-V2-008)",
+      "Architecture/interior reference registry and visual comparison plan (T-V2-009)"
+    ],
+    "blocked": [
+      "No V2.0 task is declared blocked in checkpoint 001.",
+      "Independent review and final acceptance verdict are blocked to Hermes by role separation and owned by Codex (T-V2-014/T-V2-015).",
+      "External access (network/WebGL/Vr site) availability is an identified risk, not yet a confirmed blocker."
+    ]
+  },
+  "project_snapshot_static_inventory": {
+    "source_files": "29 tracked files under src/ (including 3 font asset files), 3 unit test files, 3 E2E test scripts, 8 scripts/, 9 datasets/assets entries recorded in DATA_PROVENANCE.json",
+    "tracked_data": [
+      "data/osm/world.osm.json (raw Overpass JSON; header timestamp 2026-12-22T19:58:33Z; ODbL notice present)",
+      "data/world/world.json + public/data/world/world.json (derived local-metre world)",
+      "data/terrain/heightgrid.f32 + heightgrid.json + 12 z14 Terrarium PNG tiles under data/terrain/tiles (public copy has heightgrid only)",
+      "data/overrides/landmarks.json + public/data/overrides/landmarks.json (18 landmark entries claimed in provenance)",
+      "public/detect-gpu/benchmarks/*.json (16 files; provenance not listed in DATA_PROVENANCE.json)",
+      "public/fonts + src/assets/fonts Inter 400/700 + OFL-inter.txt"
+    ],
+    "tests_and_reports": [
+      "tests/unit: astronomy.test.ts, geospatial-weather.test.ts, navigation.test.ts",
+      "tests/e2e: run.mjs, a11y.mjs, live-smoke.mjs",
+      "benchmarks/e2e-report.json, benchmarks/a11y-report.json (existing snapshots; not re-run in checkpoint 001)",
+      "screenshots/* and screenshots/ANALYSIS.txt (existing evidence; not visually re-inspected in checkpoint 001)"
+    ]
+  },
+  "findings": [
+    {
+      "id": "GAP-001",
+      "area": "repository_registry_reconciliation",
+      "priority": "high",
+      "observation": "Owner context Part F lists 66 repositories; tracked project records audit 63. Missing from project records: JuliusBrussee/skills, Vanszs/AntiSlopUI, vanshverma09/Cavemen. Owner-context recast URL isaacmason/recast-navigation-js differs from project canonical isaac-mason/recast-navigation-js.",
+      "evidence": {
+        "audited": [
+          {"path": "roadmap-inputs/MASTER_CONTEXT.md", "locator": "Part F1-F11 (lines 995-1092)"},
+          {"path": "research/repository-audit.json", "locator": "total=63, audited=63"},
+          {"path": "docs/REPOSITORY_AUDIT.md", "locator": "line 5: '63 repositories'"},
+          {"path": "scripts/audit_repos.py", "locator": "REGISTRY list lines 13-77 (63 entries)"}
+        ],
+        "planned": ["T-V2-002 reconcile missing candidates and URL alias in matrix/deep audit"],
+        "blocked": []
+      },
+      "known_limitations": "Static reconciliation against supplied roadmap inputs and tracked records; remote availability not checked."
+    },
+    {
+      "id": "GAP-002",
+      "area": "prior_repository_audit_depth",
+      "priority": "high",
+      "observation": "Prior project repository audit records GitHub API metadata (stars, license, archived, pushed_at) and one-line reasons; it does not record reviewed commit hashes, inspected source files, algorithms, install-script/security review, Windows/mobile/performance implications, or verified meaningful contribution required by Part M1/M2/F12.",
+      "evidence": {
+        "audited": [
+          {"path": "research/repository-audit.json", "locator": "checked_at 2026-12-29T21:37:35+00:00; entries contain API metadata only"},
+          {"path": "docs/REPOSITORY_AUDIT.md", "locator": "table columns repo/section/stars/license/archived/push/decision/reason"},
+          {"path": "roadmap-inputs/PART_M.md", "locator": "M1 lines 18-35; M2 lines 42-65"}
+        ],
+        "planned": ["T-V2-003 bounded deep source audit with reviewed commit/source evidence"],
+        "blocked": []
+      },
+      "known_limitations": "This checkpoint did not fetch repository commits or source; the gap is about missing evidence in prior records."
+    },
+    {
+      "id": "GAP-003",
+      "area": "actual_utilization_vs_claims",
+      "priority": "high",
+      "observation": "Static scan finds direct usage only for three, suncalc, detect-gpu (runtime) and playwright, vitest, axe-core (dev/test). Prior project records classify 6 CORE, 3 OPTIONAL, 36 REJECTED, 18 REFERENCE; reference/methodology claims (e.g., installed superpowers skill, Goldfish review, design checklists) lack file-level evidence in tracked records. docs/REVIEWS.md explicitly says independent review was not available and only adversarial self-review ran.",
+      "evidence": {
+        "audited": [
+          {"path": "audits/v2.0/REPOSITORY_UTILIZATION_MATRIX.json", "locator": "66 entries; current_utilization 6 INTEGRATED / 60 UNVERIFIED"},
+          {"path": "docs/REVIEWS.md", "locator": "lines 3-9"},
+          {"path": "QUALITY_GATES.md", "locator": "G02 line 13; G26 line 39; G28 line 37"},
+          {"path": "research/repository-audit.json", "locator": "reasons for superpowers/elephant-goldfish/ponytail/unslop/anti-slop"}
+        ],
+        "planned": ["T-V2-003 deep audit of reference claims and utilization methods", "T-V2-004 gap/comparison report"],
+        "blocked": []
+      },
+      "known_limitations": "Static grep can miss indirect/behavioral influence; deep audit must verify or reject each claim."
+    },
+    {
+      "id": "GAP-004",
+      "area": "lockfile_false_positive_risk",
+      "priority": "medium",
+      "observation": "@dimforge/rapier3d-compat 0.21.0, fflate 0.8.4, meshoptimizer 1.1.1 and @tweenjs/tween.js 23.1.3 appear in package-lock.json as dev transitive dependencies of @types/three; no project source import found. Presence in lockfile must not be counted as integration.",
+      "evidence": {
+        "audited": [
+          {"path": "package-lock.json", "locator": "lines 25-31 (@dimforge/rapier3d-compat), 1237-1250 (@types/three dependencies), 1564-1569 (fflate), 1883-1888 (meshoptimizer), 1191-1195 (@tweenjs)"},
+          {"path": "audits/v2.0/REPOSITORY_UTILIZATION_MATRIX.json", "locator": "existing_usage_trace.lockfile_only_transitive_not_project_imports"}
+        ],
+        "planned": ["T-V2-006 supply-chain audit; T-V2-004 gap comparison"],
+        "blocked": []
+      },
+      "known_limitations": "No node_modules tree inspection performed; package-lock is authoritative for declared install graph only."
+    },
+    {
+      "id": "GAP-005",
+      "area": "dependency_pinning_and_versions",
+      "priority": "medium",
+      "observation": "package.json uses exact pins for three, typescript, vite, vitest, playwright; uses caret ranges for suncalc, detect-gpu, axe-core and @types packages while package-lock pins exact versions. Python Pillow is recorded as 'system' and unpinned. QUALITY_GATES G25 calls dependencies 'all pinned'.",
+      "evidence": {
+        "audited": [
+          {"path": "package.json", "locator": "lines 18-31"},
+          {"path": "package-lock.json", "locator": "direct entries lines 17-23 and locked package entries"},
+          {"path": "DEPENDENCY_REGISTRY.json", "locator": "lines 1-40"},
+          {"path": "QUALITY_GATES.md", "locator": "line 36 (G25)"}
+        ],
+        "planned": ["T-V2-005 license report", "T-V2-006 security audit"],
+        "blocked": []
+      },
+      "known_limitations": "Version/license metadata not independently confirmed against registry or installed package contents in checkpoint."
+    },
+    {
+      "id": "GAP-006",
+      "area": "geographic_baseline_not_revalidated",
+      "priority": "high",
+      "observation": "OSM baseline is from a third-party Overpass mirror (maps.mail.ru) with timestamp 2026-12-22T19:58:33Z; counts 701 buildings / 1,800 roads / 136 areas / 6 water / 116 POIs / 22 bus stops are recorded but not revalidated from primary sources. Campus reference coordinates are approximate. No OSM change report or boundary/road/footprint validation artifacts exist yet.",
+      "evidence": {
+        "audited": [
+          {"path": "DATA_PROVENANCE.json", "locator": "lines 6-21, 103-108"},
+          {"path": "data/osm/world.osm.json", "locator": "header osm3s.timestamp_osm_base 2026-12-22T19:58:33Z"},
+          {"path": "research/sources.md", "locator": "lines 4-12"},
+          {"path": "scripts/fetch_osm.py", "locator": "lines 11-13 mirror list"}
+        ],
+        "planned": ["T-V2-007 geographic revalidation and validation deliverables"],
+        "blocked": ["Live retrieval availability not yet tested in checkpoint; potential network/API blocker to document if encountered."]
+      },
+      "known_limitations": "No live geographic retrieval performed in checkpoint 001."
+    },
+    {
+      "id": "GAP-007",
+      "area": "provenance_and_license_gaps",
+      "priority": "high",
+      "observation": "Detect-gpu local benchmark JSON files (public/detect-gpu/benchmarks, 16 files) are not listed in DATA_PROVENANCE.json or docs/ATTRIBUTION.md. Terrain provenance states 'public domain / CC-BY 4.0 attribution requested' which needs exact source-license verification. Inter fonts provenance says copied from user's local MyTrackerBus_UPSI project with OFL text. Open-Meteo current terms and ODbL derived-database obligations need verification.",
+      "evidence": {
+        "audited": [
+          {"path": "DATA_PROVENANCE.json", "locator": "lines 23-38 (terrain), 63-72 (weather), 82-91 (fonts)"},
+          {"path": "docs/ATTRIBUTION.md", "locator": "lines 1-10"},
+          {"path": "public/detect-gpu/benchmarks/", "locator": "16 JSON files; no provenance entry found in DATA_PROVENANCE.json"},
+          {"path": "src/engine/engine.ts", "locator": "line 114 benchmarksURL './detect-gpu/benchmarks'"}
+        ],
+        "planned": ["T-V2-005 license compatibility report", "T-V2-004 provenance gap report"],
+        "blocked": []
+      },
+      "known_limitations": "License texts not independently fetched/verified in checkpoint; legal conclusions deferred to T-V2-005 with owner visibility for restrictions."
+    },
+    {
+      "id": "GAP-008",
+      "area": "vr_tour_reinspection_missing",
+      "priority": "high",
+      "observation": "Prior records only show HTTP 200 and ~3 KB client shell for https://360vr.my/upsi/; no WebGL panorama inspection, scene identifiers, architectural observations or scene inventory exist. Part M4/M5 requires active reinspection and complete inventory; claims must distinguish metadata-only from genuine visual inspection.",
+      "evidence": {
+        "audited": [
+          {"path": "DATA_PROVENANCE.json", "locator": "lines 93-100"},
+          {"path": "research/sources.md", "locator": "lines 19-20"},
+          {"path": "QUALITY_GATES.md", "locator": "line 47 limitation 4"},
+          {"path": "README.md", "locator": "line 79"},
+          {"path": "roadmap-inputs/PART_M.md", "locator": "M4 lines 116-154; M5 lines 155-194"}
+        ],
+        "planned": ["T-V2-008 permitted reinspection and UPSI_VR_SCENE_INVENTORY.json"],
+        "blocked": ["WebGL/browser/site access risk; must attempt authorized diagnostic alternatives before recording blocker."]
+      },
+      "known_limitations": "No network request to VR site performed in checkpoint 001."
+    },
+    {
+      "id": "GAP-009",
+      "area": "architectural_and_interior_evidence",
+      "priority": "high",
+      "observation": "Only 18 landmark overrides exist, mostly estimated per-entry confidence; only Perpustakaan Tuanku Bainun has an interior, recorded as schematic with invented room positions/shelf rows/dimensions. Requirement D4 forbids falsely classifying schematic interiors as verified I2/I3; no architectural visual comparison exists.",
+      "evidence": {
+        "audited": [
+          {"path": "DATA_PROVENANCE.json", "locator": "lines 40-61"},
+          {"path": "data/overrides/landmarks.json", "locator": "entries lines 1-80+ (library reference-supported; others estimated)"},
+          {"path": "docs/REVIEWS.md", "locator": "R2 line 16; R4 line 18"},
+          {"path": "QUALITY_GATES.md", "locator": "G07 line 18; G10 line 21"},
+          {"path": "roadmap-inputs/MASTER_CONTEXT.md", "locator": "D2 lines 409-448; D4 lines 490-518"}
+        ],
+        "planned": ["T-V2-008 VR/reference evidence", "T-V2-009 architectural reference registry, backlog and visual comparison plan"],
+        "blocked": []
+      },
+      "known_limitations": "No visual/architectural comparison performed in checkpoint; no fabricated measurements."
+    },
+    {
+      "id": "GAP-010",
+      "area": "prior_quality_gate_evidence_integrity",
+      "priority": "medium",
+      "observation": "Several prior PASS statuses rely on partial behavioral evidence or self-reported snapshots: G14 offline PASS notes reload with network disabled was not automated; G21 save/reload PASS notes full reload click-through not automated; G03 data/license PASS despite provenance gaps; G26 independent review PARTIAL (self-review only); G28 registry audit PASS but shallow API audit. Reports were not re-run in checkpoint 001.",
+      "evidence": {
+        "audited": [
+          {"path": "QUALITY_GATES.md", "locator": "lines 12-40"},
+          {"path": "docs/REVIEWS.md", "locator": "lines 3-31"}
+        ],
+        "planned": ["T-V2-013 evidence-backed gates; independent verification by Codex T-V2-014"],
+        "blocked": []
+      },
+      "known_limitations": "No runtime/build/test re-execution in checkpoint 001; prior reports are recorded as existing artifacts, not verified outputs."
+    },
+    {
+      "id": "GAP-011",
+      "area": "defensive_security_observations",
+      "priority": "medium",
+      "observation": "Static review notes: scripts/deploy_pages.mjs force-pushes an orphan gh-pages branch; scripts/serve.mjs --lan binds 0.0.0.0 for private LAN; scripts/fetch_osm.py tries third-party mirror maps.mail.ru first; UI uses innerHTML with escapeHtml helpers; service worker is same-origin only; index.html has no CSP meta; lockfile includes transitive dev packages. These are risk observations for defensive review, not exploit findings.",
+      "evidence": {
+        "audited": [
+          {"path": "scripts/deploy_pages.mjs", "locator": "lines 20-31 (git push -f)"},
+          {"path": "scripts/serve.mjs", "locator": "lines 86-93 (lan bind)"},
+          {"path": "scripts/fetch_osm.py", "locator": "lines 11-13 (mirror list)"},
+          {"path": "public/sw.js", "locator": "lines 15-39"},
+          {"path": "index.html", "locator": "lines 1-14"},
+          {"path": "src/ui/ui.ts", "locator": "innerHTML usages lines 204-521 with escapeHtml for dynamic values"}
+        ],
+        "planned": ["T-V2-006 defensive dependency/security audit with mitigations"],
+        "blocked": []
+      },
+      "known_limitations": "No penetration testing, active probing, secret scanning or exploit work performed; static observations only."
+    },
+    {
+      "id": "GAP-012",
+      "area": "research_source_limitations",
+      "priority": "medium",
+      "observation": "Recorded research limitations: Overpass mirrors timed out/failed except maps.mail.ru; OpenTopography required API key; live Open-Meteo response not asserted in E2E; no official campus bus routes, measured elevations, floor plans or licensed facade imagery obtained.",
+      "evidence": {
+        "audited": [
+          {"path": "research/sources.md", "locator": "lines 22-26"},
+          {"path": "QUALITY_GATES.md", "locator": "G13 line 24; limitations lines 42-47"},
+          {"path": "TASK_REGISTRY.json", "locator": "blocked_or_deferred lines 22-27"}
+        ],
+        "planned": ["T-V2-007 primary-source revalidation attempts", "T-V2-008 VR reinspection attempts", "T-V2-011 research source gap report"],
+        "blocked": ["External source availability and rights are genuine constraints to document, not to fabricate."]
+      },
+      "known_limitations": "No network probes performed in checkpoint 001."
+    }
+  ],
+  "provenance_register": [
+    {"id": "osm-world", "path": "data/osm/world.osm.json -> data/world/world.json -> public/data/world/world.json", "recorded_source": "OpenStreetMap via Overpass mirror maps.mail.ru; timestamp 2026-12-22T19:58:33Z", "recorded_license": "ODbL 1.0", "status": "RECORDED_NOT_REVALIDATED", "limitations": "Revalidate against primary OSM/Overpass; preserve baseline; check derived database share-alike."},
+    {"id": "terrain-terrarium", "path": "data/terrain/heightgrid.f32 / heightgrid.json / tiles", "recorded_source": "AWS Open Data Terrain Tiles (Terrarium, Mapzen/Amazon) z14", "recorded_license": "public domain / CC-BY 4.0 attribution requested (ambiguous; verify)", "status": "RECORDED_LICENSE_VERIFY", "limitations": "Exact dataset version/license terms and elevation accuracy need validation."},
+    {"id": "landmark-overrides", "path": "data/overrides/landmarks.json -> public/data/overrides/landmarks.json", "recorded_source": "Project-authored parameters informed by official pages/OSM", "recorded_license": "Project-owned", "status": "RECORDED_MIXED_CONFIDENCE", "limitations": "Only library floor count/area official; other geometry/heights estimated."},
+    {"id": "library-interior", "path": "src/world/interior.ts", "recorded_source": "Official library facility list", "recorded_license": "Project-owned", "status": "RECORDED_SCHEMATIC_INTERIOR_REVIEW", "limitations": "Schematic I2; room positions/shelf rows/dimensions invented; D4 classification wording requires review."},
+    {"id": "weather-open-meteo", "path": "runtime fetch", "recorded_source": "Open-Meteo forecast API", "recorded_license": "Open-Meteo terms (verify current)", "status": "RECORDED_TERMS_RECHECK", "limitations": "Model data labelled correctly in UI; live external response not E2E-asserted."},
+    {"id": "procedural-textures", "path": "src/world/textures.ts", "recorded_source": "Project-authored canvas code", "recorded_license": "Project-owned", "status": "RECORDED_PROJECT_OWNED", "limitations": "Not photographic references; visual fidelity gap tracked separately."},
+    {"id": "fonts-inter", "path": "public/fonts/* and src/assets/fonts/*", "recorded_source": "Inter by Rasmus Andersson; copied from local MyTrackerBus_UPSI project", "recorded_license": "SIL OFL 1.1", "status": "RECORDED_OFL_SOURCE_CHAIN_CHECK", "limitations": "Verify OFL inclusion and source chain/provenance."},
+    {"id": "vr-tour-360vr", "path": "not stored", "recorded_source": "https://360vr.my/upsi/", "recorded_license": "Not reused — link-only reference", "status": "RECORDED_AVAILABILITY_ONLY_NOT_INSPECTED", "limitations": "Mandatory reinspection pending T-V2-008; no redistribution without rights."},
+    {"id": "campus-coordinates", "path": "src/geospatial/projection.ts / docs", "recorded_source": "OSM relations/ways + Nominatim", "recorded_license": "ODbL / public reference", "status": "RECORDED_APPROXIMATE", "limitations": "Approximate reference points; revalidate campus boundaries/alignment."},
+    {"id": "detect-gpu-benchmarks", "path": "public/detect-gpu/benchmarks/*.json", "recorded_source": "Not recorded in DATA_PROVENANCE.json or docs/ATTRIBUTION.md", "recorded_license": "Not recorded", "status": "MISSING_FROM_PROVENANCE", "limitations": "Verify origin/version/license from detect-gpu package before redistribution; add provenance record."}
+  ],
+  "known_limitations": [
+    "Checkpoint 001 is static inventory only and is not a V2.0 completion or acceptance report.",
+    "No application files were modified; only audits/v2.0 checkpoint artifacts were created.",
+    "All external source, license, runtime and visual claims await later tasks and Codex independent review."
+  ],
+  "next_incomplete_task": "T-V2-002"
+}

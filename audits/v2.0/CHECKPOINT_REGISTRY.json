@@ -1,0 +1,59 @@
+{
+  "schema_version": "v2.0-checkpoint-001",
+  "generated_at": "2026-12-30T05:42:53+00:00",
+  "project": "upsi-open-world",
+  "task_id": "upsi-v2-master",
+  "base_commit": "e4f4c7f3c34bd8bfb01e62093130eadd9572740d",
+  "checkpoints": [
+    {
+      "id": "CP-V2-001",
+      "stage": "V2.0 checkpoint 001 \u2014 initial inventory/queue/provenance",
+      "generated_at": "2026-12-30T05:42:53+00:00",
+      "status": "CHECKPOINT_NOT_FINAL",
+      "artifacts": [
+        {
+          "path": "audits/v2.0/CHECKPOINT_001_V2.0.md",
+          "bytes": 4916,
+          "sha256": "29567dec38c577ae11532cfcf9dc7731730e686d7a437fd375afdb6438c4301c"
+        },
+        {
+          "path": "audits/v2.0/REPOSITORY_UTILIZATION_MATRIX.json",
+          "bytes": 195805,
+          "sha256": "ca18804de451e6d2b4a2f2c90ac96f078639537705d8b727b30401cf11f996f5"
+        },
+        {
+          "path": "audits/v2.0/AUTONOMOUS_TASK_GRAPH.json",
+          "bytes": 24804,
+          "sha256": "5f98ffb550fe7e97a56572b20c44f5361f473a549cd879ebd3e28a4bf0cde46a"
+        },
+        {
+          "path": "audits/v2.0/STATIC_GAP_PROVENANCE_INVENTORY.json",
+          "bytes": 22016,
+          "sha256": "116499e926993f05fc2094748445b0e8712de572d641d17ac4ab487f0f3ec895"
+        },
+        {
+          "path": "audits/v2.0/PROJECT_BRAIN_INDEX.json",
+          "bytes": 2690,
+          "sha256": "bced8ed0a8fcb05cd96983709ea785003912477b5cda884ce86a37c170f4ab56"
+        },
+        {
+          "path": "audits/v2.0/AUTONOMOUS_DECISION_LOG.md",
+          "bytes": 1490,
+          "sha256": "6daa2f06dfc396579e2ca4191d47a6fab179907abda13fe6f49fa28261c0d9b1"
+        },
+        {
+          "path": "audits/v2.0/RECOVERY_LOG.md",
+          "bytes": 1845,
+          "sha256": "579b0d04e310f0918ddcf65985eb893ae6a4e51864d072d257ade2016d3ce0a0"
+        }
+      ],
+      "self_file": "audits/v2.0/CHECKPOINT_REGISTRY.json (self hash excluded)",
+      "next_incomplete_task": "T-V2-002",
+      "limitations": [
+        "Static inspection only; no runtime/tests/network/an external repo code execution; not a PASS report."
+      ]
+    }
+  ],
+  "current_checkpoint": "CP-V2-001",
+  "next_incomplete_task": "T-V2-002"
+}

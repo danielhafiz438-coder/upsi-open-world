@@ -1,0 +1,45 @@
+{
+  "schema_version": "v2.0-checkpoint-001",
+  "generated_at": "2026-12-30T05:42:13+00:00",
+  "project": "upsi-open-world",
+  "task_id": "upsi-v2-master",
+  "base_commit": "e4f4c7f3c34bd8bfb01e62093130eadd9572740d",
+  "indexed_existing_project_knowledge": [
+    {"path": "MASTER_PLAN.md", "role": "master plan"},
+    {"path": "ARCHITECTURE.md", "role": "architecture contract"},
+    {"path": "DATA_PROVENANCE.json", "role": "dataset/asset provenance baseline"},
+    {"path": "DEPENDENCY_REGISTRY.json", "role": "dependency registry"},
+    {"path": "TASK_REGISTRY.json", "role": "V1 task record"},
+    {"path": "QUALITY_GATES.md", "role": "V1 quality gate evidence log"},
+    {"path": "PROGRESS.md", "role": "progress record"},
+    {"path": "README.md", "role": "product/limitations overview"},
+    {"path": "docs/AGENT_RULES.md", "role": "project rules"},
+    {"path": "docs/ATTRIBUTION.md", "role": "attribution/licences summary"},
+    {"path": "docs/REPOSITORY_AUDIT.md", "role": "prior repository audit table"},
+    {"path": "docs/REVIEWS.md", "role": "internal self-review record"},
+    {"path": "research/repository-audit.json", "role": "prior repository metadata snapshot"},
+    {"path": "research/sources.md", "role": "research source notes"},
+    {"path": "knowledge/LESSONS.md", "role": "lessons"},
+    {"path": "knowledge/MISTAKES.md", "role": "mistakes/root causes"},
+    {"path": "knowledge/SOLUTIONS.md", "role": "solutions"},
+    {"path": "knowledge/OPTIMIZATION.md", "role": "optimization notes"}
+  ],
+  "v2_0_audit_artifacts": {
+    "checkpoint": "audits/v2.0/CHECKPOINT_001_V2.0.md",
+    "candidate_and_utilization_matrix": "audits/v2.0/REPOSITORY_UTILIZATION_MATRIX.json",
+    "task_graph": "audits/v2.0/AUTONOMOUS_TASK_GRAPH.json",
+    "static_gap_provenance": "audits/v2.0/STATIC_GAP_PROVENANCE_INVENTORY.json",
+    "checkpoint_registry": "audits/v2.0/CHECKPOINT_REGISTRY.json",
+    "execution_state": "audits/v2.0/EXECUTION_STATE.json",
+    "recovery_log": "audits/v2.0/RECOVERY_LOG.md",
+    "decision_log": "audits/v2.0/AUTONOMOUS_DECISION_LOG.md"
+  },
+  "external_roadmap_inputs": [
+    {"name": "MASTER_CONTEXT.md", "sha256": "FBEEF08547EA2403DB345C59F86C17F42A08A9E9CFB36D03C3B0873CB9A44F62", "note": "preserved outside Git per collaboration brief"},
+    {"name": "PART_M.md", "sha256": "DC1572D37EE99016C799FFCC3A3FFA9443D1551A03A5033948646A4001F7BBA0"},
+    {"name": "PART_N.md", "sha256": "CDCE369A822D26D1D5F3726839D838725F0049FC095E3CB21298014EF03B77AF"},
+    {"name": "PART_O.md", "sha256": "2E57CE226C7BCBEFA59018D9CE666F4B60C3A7B77FB6D93B08B5EE3F2D1F80E7"}
+  ],
+  "current_phase": "V2.0 authorized audit in progress",
+  "next_incomplete_task": "T-V2-002"
+}

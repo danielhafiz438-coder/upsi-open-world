@@ -1,0 +1,51 @@
+{
+  "bbox": [
+    3.67,
+    101.498,
+    3.736,
+    101.552
+  ],
+  "checked_utc": "2026-12-30T05:36:47.387906+00:00",
+  "baseline_osm_timestamp": "2026-12-22T19:58:33Z",
+  "baseline_count": 2951,
+  "attempts": [
+    {
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "error": "<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>"
+    }
+  ],
+  "status": "PASS",
+  "endpoint": "https://overpass.kumi.systems/api/interpreter",
+  "upstream_osm_timestamp": "2026-12-30T05:36:58Z",
+  "new_count": 2951,
+  "sha256": "504bb0dc977047258f92be24e508c8a496f5a48e2bc934040ca72f167040d6b4",
+  "added": 0,
+  "removed": 0,
+  "modified": 1,
+  "current_types": {
+    "node": 175,
+    "way": 2759,
+    "relation": 17
+  },
+  "modified_elements": [
+    {
+      "type": "way",
+      "id": 28301389,
+      "keys": [
+        "geometry"
+      ],
+      "tag_changes": {},
+      "kind": {
+        "building": null,
+        "highway": "service",
+        "natural": null,
+        "landuse": null,
+        "name": null
+      },
+      "vertices": [
+        16,
+        17
+      ]
+    }
+  ]
+}

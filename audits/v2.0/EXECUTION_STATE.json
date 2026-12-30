@@ -1,0 +1,87 @@
+{
+  "schema_version": "v2.0-checkpoint-001",
+  "generated_at": "2026-12-30T05:42:53+00:00",
+  "project": "upsi-open-world",
+  "task_id": "upsi-v2-master",
+  "task_record_status": "approved",
+  "execution_status": "dispatch-approved",
+  "authorized_version": "V2.0 only",
+  "branch": "codex/hermes-bootstrap",
+  "base_commit": "e4f4c7f3c34bd8bfb01e62093130eadd9572740d",
+  "phase": "v2.0-audit-in-progress",
+  "checkpoint_id": "CP-V2-001",
+  "checkpoint_status": "CHECKPOINT_NOT_FINAL",
+  "checkpoint_artifacts": [
+    "audits/v2.0/CHECKPOINT_001_V2.0.md",
+    "audits/v2.0/REPOSITORY_UTILIZATION_MATRIX.json",
+    "audits/v2.0/AUTONOMOUS_TASK_GRAPH.json",
+    "audits/v2.0/STATIC_GAP_PROVENANCE_INVENTORY.json",
+    "audits/v2.0/CHECKPOINT_REGISTRY.json",
+    "audits/v2.0/EXECUTION_STATE.json",
+    "audits/v2.0/PROJECT_BRAIN_INDEX.json",
+    "audits/v2.0/AUTONOMOUS_DECISION_LOG.md",
+    "audits/v2.0/RECOVERY_LOG.md"
+  ],
+  "next_incomplete_task": "T-V2-002",
+  "completed_tasks": [
+    "T-V2-001"
+  ],
+  "ready_tasks": [
+    "T-V2-002",
+    "T-V2-005",
+    "T-V2-006",
+    "T-V2-012"
+  ],
+  "queued_tasks": [
+    "T-V2-003",
+    "T-V2-004",
+    "T-V2-007",
+    "T-V2-008",
+    "T-V2-009",
+    "T-V2-010",
+    "T-V2-011",
+    "T-V2-013"
+  ],
+  "external_owner_tasks": [
+    "T-V2-014",
+    "T-V2-015"
+  ],
+  "actual_utilization": {
+    "child_agents_spawned": 0,
+    "child_batches_run": [],
+    "main_orchestrator_work": [
+      "static roadmap/task record reading",
+      "static project file/manifest/lockfile inspection",
+      "static source import/reference scan",
+      "checkpoint artifact generation"
+    ],
+    "network_requests": 0,
+    "third_party_repositories_executed": 0,
+    "application_files_changed": 0,
+    "builds_or_tests_run": 0,
+    "commits_or_pushes": 0
+  },
+  "planned_utilization": {
+    "max_concurrent_children": 3,
+    "nesting_depth": 1,
+    "bounded_batches": "use only where useful for deep repository audit / geographic / VR tasks; record receipts",
+    "note": "Plans are separate from actual utilization above."
+  },
+  "blockers": [
+    {
+      "task": "T-V2-014",
+      "condition": "Independent Codex review/verdict role separation",
+      "status": "external_blocked_to_hermes"
+    },
+    {
+      "task": "T-V2-015",
+      "condition": "Codex-authorized synchronization; Hermes must not push",
+      "status": "external_blocked_to_hermes"
+    }
+  ],
+  "resource_notes": {
+    "disk": "checkpoint files under audits/v2.0 only",
+    "credentials": "none read or recorded",
+    "limitations": "No live network/WebGL access attempted in checkpoint 001"
+  }
+}

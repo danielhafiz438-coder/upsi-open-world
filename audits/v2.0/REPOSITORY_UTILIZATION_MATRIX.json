@@ -1,0 +1,4089 @@
+{
+  "schema_version": "v2.0-checkpoint-001",
+  "generated_at": "2026-12-30T05:39:56+00:00",
+  "project": "upsi-open-world",
+  "task_id": "upsi-v2-master",
+  "base_commit": "e4f4c7f3c34bd8bfb01e62093130eadd9572740d",
+  "stage": "V2.0 checkpoint 001 — initial candidate inventory + static source trace",
+  "status": "CHECKPOINT_NOT_FINAL",
+  "scope_note": "Initial bounded checkpoint only. No repository cloned, no third-party code executed, no runtime/tests executed. Prior project decisions are historical records, not independent V2.0 verdicts.",
+  "source_inputs": [
+    {
+      "path": "roadmap-inputs/MASTER_CONTEXT.md",
+      "role": "owner context Part F1-F11 candidate list (66 entries)",
+      "sha256": "FBEEF08547EA2403DB345C59F86C17F42A08A9E9CFB36D03C3B0873CB9A44F62"
+    },
+    {
+      "path": "research/repository-audit.json",
+      "role": "tracked project repository metadata audit (63 entries, GitHub API snapshot 2026-12-29T21:37:35+00:00)"
+    },
+    {
+      "path": "docs/REPOSITORY_AUDIT.md",
+      "role": "tracked project repository audit table"
+    },
+    {
+      "path": "scripts/audit_repos.py",
+      "role": "tracked project audit generator (63 repository registry)"
+    },
+    {
+      "path": "DEPENDENCY_REGISTRY.json",
+      "role": "tracked project dependency registry"
+    },
+    {
+      "path": "package.json / package-lock.json",
+      "role": "tracked dependency manifests and lockfile"
+    },
+    {
+      "path": "docs/ATTRIBUTION.md / DATA_PROVENANCE.json / research/sources.md",
+      "role": "provenance and attribution context"
+    }
+  ],
+  "reconciliation": {
+    "owner_context_candidate_count": 66,
+    "project_record_candidate_count": 63,
+    "union_candidate_count": 66,
+    "project_only_candidates": [],
+    "owner_only_candidates": [
+      "JuliusBrussee/skills",
+      "Vanszs/AntiSlopUI",
+      "vanshverma09/Cavemen"
+    ],
+    "owner_only_count": 3,
+    "url_alias_candidates": [
+      {
+        "owner_context_url": "https://github.com/isaacmason/recast-navigation-js",
+        "resolved_project_url": "https://github.com/isaac-mason/recast-navigation-js",
+        "note": "Tracked project audit records directive URL 404 and live repo renamed; verify current canonical URL in deep audit."
+      }
+    ],
+    "prior_decision_counts": {
+      "CORE": 6,
+      "OPTIONAL": 3,
+      "REJECTED": 36,
+      "REFERENCE": 18
+    },
+    "current_static_classification_counts": {
+      "INTEGRATED": 6,
+      "UNVERIFIED": 60
+    }
+  },
+  "existing_usage_trace": {
+    "runtime_dependencies": [
+      {
+        "package": "three",
+        "version_pinned": "0.188.0",
+        "lock_file": "package-lock.json:2162-2166",
+        "declared": "package.json:21",
+        "usage": "src/**/*.ts (14 import sites + 2 three/addons imports)",
+        "status": "INTEGRATED",
+        "limitation": "runtime not re-exercised in checkpoint"
+      },
+      {
+        "package": "suncalc",
+        "version_pinned": "2.1.4",
+        "lock_file": "package-lock.json:2157-2160",
+        "declared": "package.json:20",
+        "usage": "src/environment/astronomy.ts:10,19,25,51-52",
+        "status": "INTEGRATED",
+        "limitation": "runtime/test not re-run in checkpoint"
+      },
+      {
+        "package": "detect-gpu",
+        "version_pinned": "5.0.70",
+        "lock_file": "package-lock.json:1458-1461",
+        "declared": "package.json:19",
+        "usage": "src/engine/engine.ts:2,108-127; public/detect-gpu/benchmarks/*.json (16 files)",
+        "status": "INTEGRATED",
+        "limitation": "benchmark asset provenance missing from DATA_PROVENANCE; runtime not re-run in checkpoint"
+      }
+    ],
+    "development_test_dependencies": [
+      {
+        "package": "playwright",
+        "version_pinned": "1.55.0",
+        "lock_file": "package-lock.json:1971-1975",
+        "declared": "package.json:27",
+        "usage": "tests/e2e/run.mjs:5; tests/e2e/a11y.mjs:4; tests/e2e/live-smoke.mjs:3",
+        "status": "INTEGRATED"
+      },
+      {
+        "package": "vitest",
+        "version_pinned": "3.2.4",
+        "lock_file": "package-lock.json:2450-2454",
+        "declared": "package.json:30",
+        "usage": "tests/unit/*.test.ts:1; vite.config.ts:12-15",
+        "status": "INTEGRATED"
+      },
+      {
+        "package": "axe-core",
+        "version_pinned": "4.14.1",
+        "lock_file": "package-lock.json:1383-1387",
+        "declared": "package.json:26",
+        "usage": "tests/e2e/a11y.mjs:1,10,32,36,49",
+        "status": "INTEGRATED"
+      },
+      {
+        "package": "typescript",
+        "version_pinned": "5.9.3",
+        "lock_file": "package-lock.json:2229-2233",
+        "declared": "package.json:28",
+        "usage": "tsconfig.json; package.json:9 build script (tsc --noEmit)",
+        "status": "TOOLING_CONFIGURED"
+      },
+      {
+        "package": "vite",
+        "version_pinned": "8.4.6",
+        "lock_file": "package-lock.json:2243-2247",
+        "declared": "package.json:29",
+        "usage": "vite.config.ts:1; package.json:8-16 scripts",
+        "status": "TOOLING_CONFIGURED"
+      }
+    ],
+    "python_preprocessing": [
+      {
+        "package": "Pillow (PIL)",
+        "version": "system (not locked)",
+        "declared": "DEPENDENCY_REGISTRY.json:39",
+        "usage": "scripts/analyze_screenshots.py:3,7; scripts/fetch_dem.py:12,69",
+        "status": "INTEGRATED",
+        "limitation": "version and license not verified in checkpoint"
+      },
+      {
+        "package": "urllib/json/pathlib (stdlib)",
+        "version": "Python stdlib",
+        "declared": "DEPENDENCY_REGISTRY.json:40",
+        "usage": "scripts/fetch_osm.py; scripts/fetch_dem.py; scripts/build_world.py; scripts/build_landmarks.py",
+        "status": "INTEGRATED"
+      }
+    ],
+    "lockfile_only_transitive_not_project_imports": [
+      {
+        "package": "@dimforge/rapier3d-compat",
+        "version": "0.21.0",
+        "lock_file": "package-lock.json:25-31",
+        "reason": "transitive dev dependency of @types/three (package-lock.json:1237-1250)",
+        "note": "Not imported in tracked project source; do not count as Rapier utilization."
+      },
+      {
+        "package": "fflate",
+        "version": "0.8.4",
+        "lock_file": "package-lock.json:1564-1569",
+        "reason": "transitive dev dependency of @types/three",
+        "note": "Not imported in tracked project source."
+      },
+      {
+        "package": "meshoptimizer",
+        "version": "1.1.1",
+        "lock_file": "package-lock.json:1883-1888",
+        "reason": "transitive dev dependency of @types/three",
+        "note": "Not imported in tracked project source."
+      },
+      {
+        "package": "@tweenjs/tween.js",
+        "version": "23.1.3",
+        "lock_file": "package-lock.json:1191-1195",
+        "reason": "transitive dev dependency of @types/three",
+        "note": "Not imported in tracked project source."
+      }
+    ],
+    "other_referenced_external_projects": [
+      {
+        "name": "danielhafiz438-coder/upsi-open-world",
+        "role": "project source repository and GitHub Pages deployment",
+        "records": [
+          "README.md:3-4",
+          "PROGRESS.md:14-16"
+        ]
+      },
+      {
+        "name": "rsms/inter",
+        "role": "font source referenced in public/fonts/OFL-inter.txt",
+        "records": [
+          "public/fonts/OFL-inter.txt:1",
+          "src/assets/fonts/OFL-inter.txt:1"
+        ],
+        "note": "Font provenance says copied from user's local MyTrackerBus_UPSI project; verify license chain."
+      },
+      {
+        "name": "https://360vr.my/upsi/",
+        "role": "mandatory VR reference site (not a GitHub repository)",
+        "records": [
+          "DATA_PROVENANCE.json:93-100",
+          "research/sources.md:19-20"
+        ]
+      }
+    ]
+  },
+  "entries": [
+    {
+      "candidate_id": "REPO-001",
+      "repo": "whidrubeld/three-map-terrain",
+      "url": "https://github.com/whidrubeld/three-map-terrain",
+      "owner_context_section": "F1 Geospatial and World Generation",
+      "owner_context_repo": "whidrubeld/three-map-terrain",
+      "owner_context_url": "https://github.com/whidrubeld/three-map-terrain",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Single heightmap plane; our world is DEM mesh tiles with 3-level LOD from real Terrarium data.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 34,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-08T19:50:57Z",
+          "language": "TypeScript",
+          "description": "Real-world 3D terrain for three.js from any map tiles: elevation, imagery, OpenStreetMap buildings, roads and bridges, water and trees, a fr"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-002",
+      "repo": "tordanik/OSM2World",
+      "url": "https://github.com/tordanik/OSM2World",
+      "owner_context_section": "F1 Geospatial and World Generation",
+      "owner_context_repo": "tordanik/OSM2World",
+      "owner_context_url": "https://github.com/tordanik/OSM2World",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Java desktop OSM->3D reference for roof/facade rules; our pipeline is browser/TS and offline Python.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 916,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-23T14:53:03Z",
+          "language": "Java",
+          "description": "converter that creates three-dimensional models of the world from OpenStreetMap data"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-003",
+      "repo": "YusufEminoglu/osm_3d_model",
+      "url": "https://github.com/YusufEminoglu/osm_3d_model",
+      "owner_context_section": "F1 Geospatial and World Generation",
+      "owner_context_repo": "YusufEminoglu/osm_3d_model",
+      "owner_context_url": "https://github.com/YusufEminoglu/osm_3d_model",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Small Python demo; scripts/build_world.py covers extrusion, roofs, areas, roads with ODbL data.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 13,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-11-15T21:12:05Z",
+          "language": "JavaScript",
+          "description": "One click from OpenStreetMap to a living 3D city in your browser - procedural buildings, roads, traffic, trees, water and colour themes."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-004",
+      "repo": "StrandedKitty/streets-gl",
+      "url": "https://github.com/StrandedKitty/streets-gl",
+      "owner_context_section": "F1 Geospatial and World Generation",
+      "owner_context_repo": "StrandedKitty/streets-gl",
+      "owner_context_url": "https://github.com/StrandedKitty/streets-gl",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Browser OSM vector-tile renderer reference; requires external tile servers (offline conflicts).",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 1147,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2025-08-21T19:43:43Z",
+          "language": "TypeScript",
+          "description": "🗺 OpenStreetMap 3D renderer powered by WebGL2"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-005",
+      "repo": "tentone/geo-three",
+      "url": "https://github.com/tentone/geo-three",
+      "owner_context_section": "F1 Geospatial and World Generation",
+      "owner_context_repo": "tentone/geo-three",
+      "owner_context_url": "https://github.com/tentone/geo-three",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Quadtree map tiles need online tile servers; our world is a fixed 6x7.3 km local dataset.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 967,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-04-05T09:36:24Z",
+          "language": "TypeScript",
+          "description": "Tile based geographic world map visualization library for threejs"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-006",
+      "repo": "NASA-AMMOS/3DTilesRendererJS",
+      "url": "https://github.com/NASA-AMMOS/3DTilesRendererJS",
+      "owner_context_section": "F1 Geospatial and World Generation",
+      "owner_context_repo": "NASA-AMMOS/3DTilesRendererJS",
+      "owner_context_url": "https://github.com/NASA-AMMOS/3DTilesRendererJS",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "No 3D Tiles dataset available; not applicable to vector OSM + DEM.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 2603,
+          "license": "Apache-2.0",
+          "archived": false,
+          "pushed_at": "2026-12-15T03:06:17Z",
+          "language": "JavaScript",
+          "description": "Renderer for 3D Tiles in Javascript using three.js, Babylon.js, and r3f"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-007",
+      "repo": "mapbox/martini",
+      "url": "https://github.com/mapbox/martini",
+      "owner_context_section": "F1 Geospatial and World Generation",
+      "owner_context_repo": "mapbox/martini",
+      "owner_context_url": "https://github.com/mapbox/martini",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "RTIN heightmap mesh encoder; we build DEM tiles server-side in Python and ship binary grid.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 665,
+          "license": "ISC",
+          "archived": false,
+          "pushed_at": "2026-06-24T10:21:40Z",
+          "language": "JavaScript",
+          "description": "A JavaScript library for real-time RTIN terrain mesh generation"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-008",
+      "repo": "geotiffjs/geotiff.js",
+      "url": "https://github.com/geotiffjs/geotiff.js",
+      "owner_context_section": "F1 Geospatial and World Generation",
+      "owner_context_repo": "geotiffjs/geotiff.js",
+      "owner_context_url": "https://github.com/geotiffjs/geotiff.js",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Terrarium PNG tiles are decoded offline to a float grid; no GeoTIFF in pipeline.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 1065,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-22T16:21:58Z",
+          "language": "JavaScript",
+          "description": "geotiff.js is a small library to parse TIFF files for visualization or analysis. It is written in pure JavaScript, and is usable in both the"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-009",
+      "repo": "tyrasd/osmtogeojson",
+      "url": "https://github.com/tyrasd/osmtogeojson",
+      "owner_context_section": "F1 Geospatial and World Generation",
+      "owner_context_repo": "tyrasd/osmtogeojson",
+      "owner_context_url": "https://github.com/tyrasd/osmtogeojson",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Python build_world.py already converts Overpass JSON to local-metre GeoJSON-like structures.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 750,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-04-23T02:49:39Z",
+          "language": "JavaScript",
+          "description": "convert osm to geojson"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-010",
+      "repo": "proj4js/proj4js",
+      "url": "https://github.com/proj4js/proj4js",
+      "owner_context_section": "F1 Geospatial and World Generation",
+      "owner_context_repo": "proj4js/proj4js",
+      "owner_context_url": "https://github.com/proj4js/proj4js",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Single local equirectangular projection (lat0 3.670, lon0 101.498) round-trip tested; no datum transforms.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 2250,
+          "license": "NOASSERTION",
+          "archived": false,
+          "pushed_at": "2026-12-26T10:45:51Z",
+          "language": "JavaScript",
+          "description": "JavaScript library to transform coordinates from one coordinate system to another, including datum transformations"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-011",
+      "repo": "Turfjs/turf",
+      "url": "https://github.com/Turfjs/turf",
+      "owner_context_section": "F1 Geospatial and World Generation",
+      "owner_context_repo": "Turfjs/turf",
+      "owner_context_url": "https://github.com/Turfjs/turf",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Area/centroid/point-in-polygon/bookkeeping done by src/geospatial/geom.ts (~120 lines) with unit tests.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 10600,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-28T21:51:40Z",
+          "language": "TypeScript",
+          "description": "A modular geospatial engine written in JavaScript and TypeScript"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-012",
+      "repo": "mapbox/earcut",
+      "url": "https://github.com/mapbox/earcut",
+      "owner_context_section": "F1 Geospatial and World Generation",
+      "owner_context_repo": "mapbox/earcut",
+      "owner_context_url": "https://github.com/mapbox/earcut",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "three.js ShapeUtils.triangulateShape already used for every footprint; duplicate responsibility.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 2654,
+          "license": "ISC",
+          "archived": false,
+          "pushed_at": "2026-12-22T12:27:53Z",
+          "language": "JavaScript",
+          "description": "The fastest and smallest JavaScript polygon triangulation library for your WebGL apps"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-013",
+      "repo": "gkjohnson/three-geojson",
+      "url": "https://github.com/gkjohnson/three-geojson",
+      "owner_context_section": "F1 Geospatial and World Generation",
+      "owner_context_repo": "gkjohnson/three-geojson",
+      "owner_context_url": "https://github.com/gkjohnson/three-geojson",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Runtime OSM/GeoJSON loader not needed; world.json is pre-processed.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 241,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-09-30T13:27:35Z",
+          "language": "JavaScript",
+          "description": "Three.js shape loaders for GeoJSON and WKT formats"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-014",
+      "repo": "mourner/flatbush",
+      "url": "https://github.com/mourner/flatbush",
+      "owner_context_section": "F1 Geospatial and World Generation",
+      "owner_context_repo": "mourner/flatbush",
+      "owner_context_url": "https://github.com/mourner/flatbush",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Coarse 96 m hash grid is enough for 701 footprints; no measured hot spot needing a faster index.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 1633,
+          "license": "ISC",
+          "archived": false,
+          "pushed_at": "2026-12-28T15:14:57Z",
+          "language": "JavaScript",
+          "description": "A very fast static spatial index for 2D points and rectangles in JavaScript 🌱"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-015",
+      "repo": "charmlinn/blueprint3d-modern",
+      "url": "https://github.com/charmlinn/blueprint3d-modern",
+      "owner_context_section": "F2 Architecture and Interiors",
+      "owner_context_repo": "charmlinn/blueprint3d-modern",
+      "owner_context_url": "https://github.com/charmlinn/blueprint3d-modern",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "JS floorplan editor concepts for I2 interior; our interior is generated in three from a facility list.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 166,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-05-22T13:31:09Z",
+          "language": "TypeScript",
+          "description": "A modern TypeScript-based rewrite of blueprint3d — faster, cleaner, and actively maintained."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-016",
+      "repo": "jttdev/open3dFloorplan",
+      "url": "https://github.com/jttdev/open3dFloorplan",
+      "owner_context_section": "F2 Architecture and Interiors",
+      "owner_context_repo": "jttdev/open3dFloorplan",
+      "owner_context_url": "https://github.com/jttdev/open3dFloorplan",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Floorplan-from-image reference; no licensed floorplan imagery available.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 1,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-07-20T19:19:18Z",
+          "language": null,
+          "description": "Open source 2D/3D floor plan editor built with SvelteKit and Three.js"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-017",
+      "repo": "gkjohnson/three-bvh-csg",
+      "url": "https://github.com/gkjohnson/three-bvh-csg",
+      "owner_context_section": "F2 Architecture and Interiors",
+      "owner_context_repo": "gkjohnson/three-bvh-csg",
+      "owner_context_url": "https://github.com/gkjohnson/three-bvh-csg",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "No CSG operations needed; interior shapes are boxes/planes.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 974,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-11-24T06:46:02Z",
+          "language": "JavaScript",
+          "description": "A flexible, memory compact, fast and dynamic CSG implementation on top of three-mesh-bvh"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-018",
+      "repo": "mistic100/Photo-Sphere-Viewer",
+      "url": "https://github.com/mistic100/Photo-Sphere-Viewer",
+      "owner_context_section": "F2 Architecture and Interiors",
+      "owner_context_repo": "mistic100/Photo-Sphere-Viewer",
+      "owner_context_url": "https://github.com/mistic100/Photo-Sphere-Viewer",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "No lawful panorama imagery available (360vr.my is a client shell).",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 2432,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-26T10:46:16Z",
+          "language": "TypeScript",
+          "description": "A JavaScript library to display 360° sphere panoramas."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-019",
+      "repo": "mrdoob/three.js",
+      "url": "https://github.com/mrdoob/three.js",
+      "owner_context_section": "F3 Physics and Navigation",
+      "owner_context_repo": "mrdoob/three.js",
+      "owner_context_url": "https://github.com/mrdoob/three.js",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "CORE",
+        "reason": "Primary WebGL engine (three 0.188.0) for terrain, buildings, sky, all modes.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 123358,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-29T21:22:23Z",
+          "language": "JavaScript",
+          "description": "JavaScript 3D Library."
+        }
+      },
+      "current_utilization": "INTEGRATED",
+      "static_trace_status": "DIRECT_USAGE_TRACED",
+      "provisional": true,
+      "known_limitations": [
+        "Static source/manifest trace only; runtime execution/tests were not re-run in checkpoint 001.",
+        "License and security verification of the installed package contents is pending task T-V2-005/T-V2-006."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_SOURCE_TRACED",
+          "items": [
+            {
+              "claim": "Direct import and use traced in tracked project source (static inspection).",
+              "method": "source inspection: read package manifests and grep imports/references across src/, tests/, scripts/, index.html, vite.config.ts",
+              "evidence": [
+                "package.json:21 pinned 0.188.0; package-lock.json:2162-2166",
+                "src/engine/engine.ts:1",
+                "src/environment/environment.ts:1-2 (THREE + three/addons/objects/Sky.js)",
+                "src/geospatial/terrain.ts:1",
+                "src/main.ts:2",
+                "src/modes/controller.ts:1",
+                "src/traffic/traffic.ts:1",
+                "src/world/buildings.ts:1",
+                "src/world/ground.ts:1",
+                "src/world/interior.ts:1",
+                "src/world/roads.ts:1",
+                "src/world/streetlights.ts:1",
+                "src/world/textures.ts:1",
+                "src/world/vegetation.ts:1-2 (THREE + three/addons/utils/BufferGeometryUtils.js mergeGeometries)",
+                "src/world/world.ts:1"
+              ],
+              "scope": "runtime renderer / world geometry / terrain / UI scene"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-020",
+      "repo": "dimforge/rapier",
+      "url": "https://github.com/dimforge/rapier",
+      "owner_context_section": "F3 Physics and Navigation",
+      "owner_context_repo": "dimforge/rapier",
+      "owner_context_url": "https://github.com/dimforge/rapier",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "OPTIONAL",
+        "reason": "Not adopted: analytical terrain + polygon collision + kinematic vehicle cover requirements; WASM size ~1 MB. Toggle in Settings; revisit if ragdolls/rigid bodies are needed.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 6630,
+          "license": "Apache-2.0",
+          "archived": false,
+          "pushed_at": "2026-11-01T21:48:29Z",
+          "language": "Rust",
+          "description": "2D and 3D physics engines focused on performance."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-021",
+      "repo": "gkjohnson/three-mesh-bvh",
+      "url": "https://github.com/gkjohnson/three-mesh-bvh",
+      "owner_context_section": "F3 Physics and Navigation",
+      "owner_context_repo": "gkjohnson/three-mesh-bvh",
+      "owner_context_url": "https://github.com/gkjohnson/three-mesh-bvh",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Building picking uses footprint polygon tests; no mesh raycast hot spot.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 3689,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-16T23:22:56Z",
+          "language": "JavaScript",
+          "description": "A BVH implementation to speed up raycasting and enable spatial queries against three.js meshes."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-022",
+      "repo": "yomotsu/camera-controls",
+      "url": "https://github.com/yomotsu/camera-controls",
+      "owner_context_section": "F3 Physics and Navigation",
+      "owner_context_repo": "yomotsu/camera-controls",
+      "owner_context_url": "https://github.com/yomotsu/camera-controls",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Earth orbit is ~60 lines of damped spherical coordinates in the controller; camera-controls would duplicate it.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 2490,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-10-21T03:58:01Z",
+          "language": "TypeScript",
+          "description": "A camera control for three.js, similar to THREE.OrbitControls yet supports smooth transitions and more features."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-023",
+      "repo": "isaac-mason/recast-navigation-js",
+      "url": "https://github.com/isaac-mason/recast-navigation-js",
+      "owner_context_section": "F3 Physics and Navigation",
+      "owner_context_repo": "isaacmason/recast-navigation-js",
+      "owner_context_url": "https://github.com/isaacmason/recast-navigation-js",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Directive URL 404s; repo now isaac-mason/recast-navigation-js (MIT). Vehicles follow the OSM road graph; no navmesh needed.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 469,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-10-30T06:19:46Z",
+          "language": "TypeScript",
+          "description": "WebAssembly port of Recast Navigation, a navigation mesh construction, path-finding, and spatial reasoning toolkit. "
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-024",
+      "repo": "swift502/Sketchbook",
+      "url": "https://github.com/swift502/Sketchbook",
+      "owner_context_section": "F3 Physics and Navigation",
+      "owner_context_repo": "swift502/Sketchbook",
+      "owner_context_url": "https://github.com/swift502/Sketchbook",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "WebGL open-world reference (driving controls, third-person camera ideas); TS/three stack differs.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 1759,
+          "license": "MIT",
+          "archived": true,
+          "pushed_at": "2024-10-10T18:31:21Z",
+          "language": "TypeScript",
+          "description": "3D playground built on three.js and cannon.js."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-025",
+      "repo": "anvaka/ngraph.path",
+      "url": "https://github.com/anvaka/ngraph.path",
+      "owner_context_section": "F3 Physics and Navigation",
+      "owner_context_repo": "anvaka/ngraph.path",
+      "owner_context_url": "https://github.com/anvaka/ngraph.path",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "src/navigation/graph.ts implements A* with a binary heap and a 10k-node unit-tested graph.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 3135,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-07-27T05:08:44Z",
+          "language": "JavaScript",
+          "description": "Path finding in a graph"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-026",
+      "repo": "Project-OSRM/osrm-backend",
+      "url": "https://github.com/Project-OSRM/osrm-backend",
+      "owner_context_section": "F3 Physics and Navigation",
+      "owner_context_repo": "Project-OSRM/osrm-backend",
+      "owner_context_url": "https://github.com/Project-OSRM/osrm-backend",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "C++ server; overkill for a 6 km local graph routed in the browser.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 8332,
+          "license": "BSD-2-Clause",
+          "archived": false,
+          "pushed_at": "2026-12-25T09:56:30Z",
+          "language": "C++",
+          "description": "Open Source Routing Machine - C++ backend"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-027",
+      "repo": "eclipse-sumo/sumo",
+      "url": "https://github.com/eclipse-sumo/sumo",
+      "owner_context_section": "F4 Traffic and Simulation",
+      "owner_context_repo": "eclipse-sumo/sumo",
+      "owner_context_url": "https://github.com/eclipse-sumo/sumo",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Directive: prefer lightweight internal traffic simulation; spawn schedule/flow ideas only.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 4357,
+          "license": "EPL-2.0",
+          "archived": false,
+          "pushed_at": "2026-12-28T21:15:46Z",
+          "language": "Python",
+          "description": "Eclipse SUMO is an open source, highly portable, microscopic and continuous traffic simulation package designed to handle large networks. It"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-028",
+      "repo": "iwaszm/Traffic-Scenario-Builder",
+      "url": "https://github.com/iwaszm/Traffic-Scenario-Builder",
+      "owner_context_section": "F4 Traffic and Simulation",
+      "owner_context_repo": "iwaszm/Traffic-Scenario-Builder",
+      "owner_context_url": "https://github.com/iwaszm/Traffic-Scenario-Builder",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "UNITY tool; not usable in browser.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 0,
+          "license": null,
+          "archived": false,
+          "pushed_at": "2026-02-08T21:25:16Z",
+          "language": "HTML",
+          "description": "Traffic Scenario Builder"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-029",
+      "repo": "webtrackerxy/3d-city-million-cars",
+      "url": "https://github.com/webtrackerxy/3d-city-million-cars",
+      "owner_context_section": "F4 Traffic and Simulation",
+      "owner_context_repo": "webtrackerxy/3d-city-million-cars",
+      "owner_context_url": "https://github.com/webtrackerxy/3d-city-million-cars",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Instanced traffic scaling ideas; our pooled agents use 14 cars + 26 pedestrians on real OSM lanes.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 5,
+          "license": null,
+          "archived": false,
+          "pushed_at": "2026-09-21T13:53:45Z",
+          "language": "TypeScript",
+          "description": "Web-based 3D city with 100,000 GPU-instanced moving vehicles: MapLibre + Three.js custom layer, runtime LOD, OGC 3D Tiles"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-030",
+      "repo": "dgreenheck/ez-tree",
+      "url": "https://github.com/dgreenheck/ez-tree",
+      "owner_context_section": "F5 Environment and Rendering",
+      "owner_context_repo": "dgreenheck/ez-tree",
+      "owner_context_url": "https://github.com/dgreenheck/ez-tree",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "OPTIONAL",
+        "reason": "Not adopted: procedural tree meshes are heavy per instance; current instanced low-poly canopy is far cheaper. Revisit for hero trees.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 1909,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-07-16T19:53:01Z",
+          "language": "JavaScript",
+          "description": "Procedural tree generator written with JavaScript and Three.js"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-031",
+      "repo": "yomotsu/vegetation",
+      "url": "https://github.com/yomotsu/vegetation",
+      "owner_context_section": "F5 Environment and Rendering",
+      "owner_context_repo": "yomotsu/vegetation",
+      "owner_context_url": "https://github.com/yomotsu/vegetation",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "WebGL2 instancing wrapper duplicates our own InstancedMesh code.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 1,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-01T14:02:21Z",
+          "language": "TypeScript",
+          "description": ""
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-032",
+      "repo": "takram-design-engineering/three-geospatial",
+      "url": "https://github.com/takram-design-engineering/three-geospatial",
+      "owner_context_section": "F5 Environment and Rendering",
+      "owner_context_repo": "takram-design-engineering/three-geospatial",
+      "owner_context_url": "https://github.com/takram-design-engineering/three-geospatial",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Atmospheric scattering reference; three Sky + mie/rayleigh tuning already implemented.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 1882,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-05-27T06:40:25Z",
+          "language": "TypeScript",
+          "description": "Geospatial Rendering in Three.js"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-033",
+      "repo": "open-meteo/open-meteo",
+      "url": "https://github.com/open-meteo/open-meteo",
+      "owner_context_section": "F5 Environment and Rendering",
+      "owner_context_repo": "open-meteo/open-meteo",
+      "owner_context_url": "https://github.com/open-meteo/open-meteo",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Self-hosting the API needs Docker+model data; we call the public API (Terms: free, attribution).",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 6901,
+          "license": "AGPL-3.0",
+          "archived": false,
+          "pushed_at": "2026-12-28T16:50:14Z",
+          "language": "Swift",
+          "description": "Free Weather Forecast API for non-commercial use"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-034",
+      "repo": "mourner/suncalc",
+      "url": "https://github.com/mourner/suncalc",
+      "owner_context_section": "F5 Environment and Rendering",
+      "owner_context_repo": "mourner/suncalc",
+      "owner_context_url": "https://github.com/mourner/suncalc",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "CORE",
+        "reason": "ADOPTED runtime v2.1.4 in src/environment/astronomy.ts (sun/moon position, rise/set, phase); 8 unit tests pass.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 3533,
+          "license": "BSD-2-Clause",
+          "archived": false,
+          "pushed_at": "2026-12-29T10:50:49Z",
+          "language": "JavaScript",
+          "description": "A tiny JavaScript library for calculating sun/moon positions and phases."
+        }
+      },
+      "current_utilization": "INTEGRATED",
+      "static_trace_status": "DIRECT_USAGE_TRACED",
+      "provisional": true,
+      "known_limitations": [
+        "Static source/manifest trace only; runtime execution/tests were not re-run in checkpoint 001.",
+        "License and security verification of the installed package contents is pending task T-V2-005/T-V2-006."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_SOURCE_TRACED",
+          "items": [
+            {
+              "claim": "Direct import and use traced in tracked project source (static inspection).",
+              "method": "source inspection: read package manifests and grep imports/references across src/, tests/, scripts/, index.html, vite.config.ts",
+              "evidence": [
+                "package.json:20; package-lock.json:2157-2160 (2.1.4)",
+                "src/environment/astronomy.ts:10 import, :19 getPosition, :25 getTimes, :51-52 getMoonPosition/getMoonIllumination",
+                "tests/unit/astronomy.test.ts:1-2 exercises wrapper (not re-run in this checkpoint)"
+              ],
+              "scope": "runtime astronomy algorithm"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-035",
+      "repo": "pmndrs/postprocessing",
+      "url": "https://github.com/pmndrs/postprocessing",
+      "owner_context_section": "F5 Environment and Rendering",
+      "owner_context_repo": "pmndrs/postprocessing",
+      "owner_context_url": "https://github.com/pmndrs/postprocessing",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "npm install ERESOLVE: latest 6.39.6 peers three >=0.168.0 <0.188.0 vs pinned three 0.188.0; incompatible, not forced.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 3243,
+          "license": "Zlib",
+          "archived": false,
+          "pushed_at": "2026-12-29T01:14:23Z",
+          "language": "JavaScript",
+          "description": "A post processing library for three.js."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-036",
+      "repo": "zeux/meshoptimizer",
+      "url": "https://github.com/zeux/meshoptimizer",
+      "owner_context_section": "F6 Optimization",
+      "owner_context_repo": "zeux/meshoptimizer",
+      "owner_context_url": "https://github.com/zeux/meshoptimizer",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Geometry is procedural and merged to ~9 draw calls; no imported high-poly assets to compress.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 9768,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-29T15:39:02Z",
+          "language": "C++",
+          "description": "Mesh optimization library that makes meshes smaller and faster to render"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-037",
+      "repo": "donmccurdy/glTF-Transform",
+      "url": "https://github.com/donmccurdy/glTF-Transform",
+      "owner_context_section": "F6 Optimization",
+      "owner_context_repo": "donmccurdy/glTF-Transform",
+      "owner_context_url": "https://github.com/donmccurdy/glTF-Transform",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "No glTF assets in project.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 2254,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-29T19:17:23Z",
+          "language": "TypeScript",
+          "description": "glTF 2.0 SDK for JavaScript and TypeScript, on Web and Node.js."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-038",
+      "repo": "pmndrs/detect-gpu",
+      "url": "https://github.com/pmndrs/detect-gpu",
+      "owner_context_section": "F6 Optimization",
+      "owner_context_repo": "pmndrs/detect-gpu",
+      "owner_context_url": "https://github.com/pmndrs/detect-gpu",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "CORE",
+        "reason": "ADOPTED runtime v5.0.70 in src/engine/engine.ts; benchmarks served locally under public/detect-gpu/benchmarks.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 1235,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-27T04:02:56Z",
+          "language": "TypeScript",
+          "description": "Classifies GPUs based on their 3D rendering benchmark score allowing the developer to provide sensible default settings for graphically inte"
+        }
+      },
+      "current_utilization": "INTEGRATED",
+      "static_trace_status": "DIRECT_USAGE_TRACED",
+      "provisional": true,
+      "known_limitations": [
+        "Static source/manifest trace only; runtime execution/tests were not re-run in checkpoint 001.",
+        "License and security verification of the installed package contents is pending task T-V2-005/T-V2-006."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_SOURCE_TRACED",
+          "items": [
+            {
+              "claim": "Direct import and use traced in tracked project source (static inspection).",
+              "method": "source inspection: read package manifests and grep imports/references across src/, tests/, scripts/, index.html, vite.config.ts",
+              "evidence": [
+                "package.json:19; package-lock.json:1458-1461 (5.0.70)",
+                "src/engine/engine.ts:2 import, :108-127 detectGpuTier() call to getGPUTier with local benchmarksURL",
+                "public/detect-gpu/benchmarks/*.json (16 local benchmark files served offline; provenance not recorded in DATA_PROVENANCE.json)"
+              ],
+              "scope": "runtime auto graphics preset refinement"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-039",
+      "repo": "RenaudRohlinger/stats-gl",
+      "url": "https://github.com/RenaudRohlinger/stats-gl",
+      "owner_context_section": "F6 Optimization",
+      "owner_context_repo": "RenaudRohlinger/stats-gl",
+      "owner_context_url": "https://github.com/RenaudRohlinger/stats-gl",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Diagnostics overlay already reports FPS/frame p95/draw calls/triangles/heap/GPU.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 292,
+          "license": null,
+          "archived": false,
+          "pushed_at": "2026-07-10T10:54:52Z",
+          "language": "HTML",
+          "description": ""
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-040",
+      "repo": "BinomialLLC/basis_universal",
+      "url": "https://github.com/BinomialLLC/basis_universal",
+      "owner_context_section": "F6 Optimization",
+      "owner_context_repo": "BinomialLLC/basis_universal",
+      "owner_context_url": "https://github.com/BinomialLLC/basis_universal",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Procedural canvas textures; no KTX2 pipeline.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 3187,
+          "license": "Apache-2.0",
+          "archived": false,
+          "pushed_at": "2026-12-24T17:58:30Z",
+          "language": "C++",
+          "description": "Basis Universal GPU Texture Codec"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-041",
+      "repo": "GoogleChromeLabs/comlink",
+      "url": "https://github.com/GoogleChromeLabs/comlink",
+      "owner_context_section": "F6 Optimization",
+      "owner_context_repo": "GoogleChromeLabs/comlink",
+      "owner_context_url": "https://github.com/GoogleChromeLabs/comlink",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "No web-worker heavy computation currently; world build is offline.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 12824,
+          "license": "Apache-2.0",
+          "archived": false,
+          "pushed_at": "2026-12-12T23:10:11Z",
+          "language": "TypeScript",
+          "description": "Comlink makes WebWorkers enjoyable."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-042",
+      "repo": "chrislaupama/threejs-game-studio",
+      "url": "https://github.com/chrislaupama/threejs-game-studio",
+      "owner_context_section": "F7 Open-World References",
+      "owner_context_repo": "chrislaupama/threejs-game-studio",
+      "owner_context_url": "https://github.com/chrislaupama/threejs-game-studio",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Open-world structure ideas (mode manager, terrain loop); not copied.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 9,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-07-17T22:18:59Z",
+          "language": "JavaScript",
+          "description": "Local-first Three.js game development skill for complete browser games"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-043",
+      "repo": "nicksonthc/ghibli-threejs",
+      "url": "https://github.com/nicksonthc/ghibli-threejs",
+      "owner_context_section": "F7 Open-World References",
+      "owner_context_repo": "nicksonthc/ghibli-threejs",
+      "owner_context_url": "https://github.com/nicksonthc/ghibli-threejs",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Atmosphere/toon reference only; art direction not imitated.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 10,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-06T12:18:34Z",
+          "language": "JavaScript",
+          "description": "Agent skills for building a hand-painted, Ghibli-style 3D world in three.js / WebGL — water, toon foliage, sky, night, weather, creatures, i"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-044",
+      "repo": "yoannmoinet/nipplejs",
+      "url": "https://github.com/yoannmoinet/nipplejs",
+      "owner_context_section": "F8 Mobile and Input",
+      "owner_context_repo": "yoannmoinet/nipplejs",
+      "owner_context_url": "https://github.com/yoannmoinet/nipplejs",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Custom joystick (~60 lines) handles pointerdown/move/up + touch capture; tested in E2E.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 1954,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-05-26T19:34:05Z",
+          "language": "TypeScript",
+          "description": ":video_game: A virtual joystick for touch capable interfaces."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-045",
+      "repo": "pmndrs/use-gesture",
+      "url": "https://github.com/pmndrs/use-gesture",
+      "owner_context_section": "F8 Mobile and Input",
+      "owner_context_repo": "pmndrs/use-gesture",
+      "owner_context_url": "https://github.com/pmndrs/use-gesture",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "React-oriented; UI is vanilla TS DOM.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 9638,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2024-07-15T14:21:52Z",
+          "language": "TypeScript",
+          "description": "👇Bread n butter utility for component-tied mouse/touch gestures in React and Vanilla Javascript."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-046",
+      "repo": "ThFrAng/Three.js-PointerLockControls-mobile",
+      "url": "https://github.com/ThFrAng/Three.js-PointerLockControls-mobile",
+      "owner_context_section": "F8 Mobile and Input",
+      "owner_context_repo": "ThFrAng/Three.js-PointerLockControls-mobile",
+      "owner_context_url": "https://github.com/ThFrAng/Three.js-PointerLockControls-mobile",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Pointer lock + drag look already in src/input/input.ts for desktop and touch.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 2,
+          "license": null,
+          "archived": false,
+          "pushed_at": "2026-06-02T12:53:58Z",
+          "language": "JavaScript",
+          "description": "Three.js PointerLockControls for mobile / touch devices"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-047",
+      "repo": "sparkjsdev/spark",
+      "url": "https://github.com/sparkjsdev/spark",
+      "owner_context_section": "F8 Mobile and Input",
+      "owner_context_repo": "sparkjsdev/spark",
+      "owner_context_url": "https://github.com/sparkjsdev/spark",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Gaussian splat renderer not needed; no splat data.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 4242,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-25T18:41:50Z",
+          "language": "TypeScript",
+          "description": ":sparkles:  An advanced 3D Gaussian Splatting renderer for THREE.js"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-048",
+      "repo": "vite-pwa/vite-plugin-pwa",
+      "url": "https://github.com/vite-pwa/vite-plugin-pwa",
+      "owner_context_section": "F9 Offline and Persistence",
+      "owner_context_repo": "vite-pwa/vite-plugin-pwa",
+      "owner_context_url": "https://github.com/vite-pwa/vite-plugin-pwa",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Hand-written sw.js (1.8 kB) verified in E2E: shell precache, offline pack, same-origin only.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 4337,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-12T18:51:27Z",
+          "language": "TypeScript",
+          "description": "Zero-config PWA for Vite"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-049",
+      "repo": "GoogleChrome/workbox",
+      "url": "https://github.com/GoogleChrome/workbox",
+      "owner_context_section": "F9 Offline and Persistence",
+      "owner_context_repo": "GoogleChrome/workbox",
+      "owner_context_url": "https://github.com/GoogleChrome/workbox",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Workbox runtime not needed for the small shell; avoids extra runtime dependency.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 13096,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-24T14:57:05Z",
+          "language": "JavaScript",
+          "description": "📦 Workbox: JavaScript libraries for Progressive Web Apps"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-050",
+      "repo": "dexie/Dexie.js",
+      "url": "https://github.com/dexie/Dexie.js",
+      "owner_context_section": "F9 Offline and Persistence",
+      "owner_context_repo": "dexie/Dexie.js",
+      "owner_context_url": "https://github.com/dexie/Dexie.js",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "IndexedDB wrapper in src/storage/storage.ts (~60 lines) covers saves/list/delete/estimate.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 14729,
+          "license": "Apache-2.0",
+          "archived": false,
+          "pushed_at": "2026-12-25T10:33:39Z",
+          "language": "TypeScript",
+          "description": "A Minimalistic Wrapper for IndexedDB"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-051",
+      "repo": "jakearchibald/idb",
+      "url": "https://github.com/jakearchibald/idb",
+      "owner_context_section": "F9 Offline and Persistence",
+      "owner_context_repo": "jakearchibald/idb",
+      "owner_context_url": "https://github.com/jakearchibald/idb",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "Same as Dexie: no need for a wrapper at this size.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 7460,
+          "license": "ISC",
+          "archived": false,
+          "pushed_at": "2026-10-06T08:17:37Z",
+          "language": "TypeScript",
+          "description": "IndexedDB, but with promises"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-052",
+      "repo": "101arrowz/fflate",
+      "url": "https://github.com/101arrowz/fflate",
+      "owner_context_section": "F9 Offline and Persistence",
+      "owner_context_repo": "101arrowz/fflate",
+      "owner_context_url": "https://github.com/101arrowz/fflate",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REJECTED",
+        "reason": "No compression needed; saves are small JSON.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 3159,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-07T06:58:21Z",
+          "language": "TypeScript",
+          "description": "High performance (de)compression in an 8kB package"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-053",
+      "repo": "microsoft/playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "owner_context_section": "F10 Testing",
+      "owner_context_repo": "microsoft/playwright",
+      "owner_context_url": "https://github.com/microsoft/playwright",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "CORE",
+        "reason": "E2E verification of 23 checks across 5 viewports (dev dependency).",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 103820,
+          "license": "Apache-2.0",
+          "archived": false,
+          "pushed_at": "2026-12-29T21:06:20Z",
+          "language": "TypeScript",
+          "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. "
+        }
+      },
+      "current_utilization": "INTEGRATED",
+      "static_trace_status": "DIRECT_USAGE_TRACED",
+      "provisional": true,
+      "known_limitations": [
+        "Static source/manifest trace only; runtime execution/tests were not re-run in checkpoint 001.",
+        "License and security verification of the installed package contents is pending task T-V2-005/T-V2-006."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_SOURCE_TRACED",
+          "items": [
+            {
+              "claim": "Direct import and use traced in tracked project source (static inspection).",
+              "method": "source inspection: read package manifests and grep imports/references across src/, tests/, scripts/, index.html, vite.config.ts",
+              "evidence": [
+                "package.json:27; package-lock.json:1971-1975 (1.55.0)",
+                "tests/e2e/run.mjs:5",
+                "tests/e2e/a11y.mjs:4",
+                "tests/e2e/live-smoke.mjs:3"
+              ],
+              "scope": "development/test browser automation"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-054",
+      "repo": "vitest-dev/vitest",
+      "url": "https://github.com/vitest-dev/vitest",
+      "owner_context_section": "F10 Testing",
+      "owner_context_repo": "vitest-dev/vitest",
+      "owner_context_url": "https://github.com/vitest-dev/vitest",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "CORE",
+        "reason": "Unit tests for astronomy, navigation, projection, weather (dev dependency).",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 17693,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-29T20:36:41Z",
+          "language": "TypeScript",
+          "description": "Next generation testing framework powered by Vite."
+        }
+      },
+      "current_utilization": "INTEGRATED",
+      "static_trace_status": "DIRECT_USAGE_TRACED",
+      "provisional": true,
+      "known_limitations": [
+        "Static source/manifest trace only; runtime execution/tests were not re-run in checkpoint 001.",
+        "License and security verification of the installed package contents is pending task T-V2-005/T-V2-006."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_SOURCE_TRACED",
+          "items": [
+            {
+              "claim": "Direct import and use traced in tracked project source (static inspection).",
+              "method": "source inspection: read package manifests and grep imports/references across src/, tests/, scripts/, index.html, vite.config.ts",
+              "evidence": [
+                "package.json:30; package-lock.json:2450-2454 (3.2.4)",
+                "tests/unit/astronomy.test.ts:1",
+                "tests/unit/geospatial-weather.test.ts:1",
+                "tests/unit/navigation.test.ts:1",
+                "vite.config.ts:12-15 test include"
+              ],
+              "scope": "development/unit test runner"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-055",
+      "repo": "dequelabs/axe-core",
+      "url": "https://github.com/dequelabs/axe-core",
+      "owner_context_section": "F10 Testing",
+      "owner_context_repo": "dequelabs/axe-core",
+      "owner_context_url": "https://github.com/dequelabs/axe-core",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "CORE",
+        "reason": "ADOPTED dev v4.14.1 in tests/e2e/a11y.mjs; 0 WCAG 2.1 AA + best-practice violations in main and settings views.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 8099,
+          "license": "MPL-2.0",
+          "archived": false,
+          "pushed_at": "2026-12-24T14:08:20Z",
+          "language": "HTML",
+          "description": "Accessibility engine for automated Web UI testing"
+        }
+      },
+      "current_utilization": "INTEGRATED",
+      "static_trace_status": "DIRECT_USAGE_TRACED",
+      "provisional": true,
+      "known_limitations": [
+        "Static source/manifest trace only; runtime execution/tests were not re-run in checkpoint 001.",
+        "License and security verification of the installed package contents is pending task T-V2-005/T-V2-006."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_SOURCE_TRACED",
+          "items": [
+            {
+              "claim": "Direct import and use traced in tracked project source (static inspection).",
+              "method": "source inspection: read package manifests and grep imports/references across src/, tests/, scripts/, index.html, vite.config.ts",
+              "evidence": [
+                "package.json:26; package-lock.json:1383-1387 (4.14.1)",
+                "tests/e2e/a11y.mjs:1,10,32,36,49",
+                "benchmarks/a11y-report.json exists (not re-run in this checkpoint)"
+              ],
+              "scope": "development/accessibility audit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-056",
+      "repo": "GoogleChrome/lighthouse",
+      "url": "https://github.com/GoogleChrome/lighthouse",
+      "owner_context_section": "F10 Testing",
+      "owner_context_repo": "GoogleChrome/lighthouse",
+      "owner_context_url": "https://github.com/GoogleChrome/lighthouse",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "OPTIONAL",
+        "reason": "Not adopted: needs a full Chrome trace run per build; Playwright perf timings + diagnostics cover our loop. Revisit before public release.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 31459,
+          "license": "Apache-2.0",
+          "archived": false,
+          "pushed_at": "2026-12-29T21:12:27Z",
+          "language": "JavaScript",
+          "description": "Automated auditing, performance metrics, and best practices for the web."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-057",
+      "repo": "google/elephant-goldfish-model",
+      "url": "https://github.com/google/elephant-goldfish-model",
+      "owner_context_section": "F11 Engineering Methodologies and Skills",
+      "owner_context_repo": "google/elephant-goldfish-model",
+      "owner_context_url": "https://github.com/google/elephant-goldfish-model",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Goldfish independent-review checklist applied in docs/REVIEWS.md (run as self-review; fresh-context worker unavailable).",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 28662,
+          "license": "Apache-2.0",
+          "archived": false,
+          "pushed_at": "2026-12-29T02:26:46Z",
+          "language": "Python",
+          "description": "Open-source plugin for designing and reviewing software with agents"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-058",
+      "repo": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "owner_context_section": "F11 Engineering Methodologies and Skills",
+      "owner_context_repo": "obra/superpowers",
+      "owner_context_url": "https://github.com/obra/superpowers",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Workflow applied via the installed skill: spec, task graph, TDD, verification.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 345552,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-25T21:18:50Z",
+          "language": "Shell",
+          "description": "An agentic skills framework & software development methodology that works."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-059",
+      "repo": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "owner_context_section": "F11 Engineering Methodologies and Skills",
+      "owner_context_repo": "DietrichGebert/ponytail",
+      "owner_context_url": "https://github.com/DietrichGebert/ponytail",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Lazy-senior rule applied; this registry records every rejection reason.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 221811,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-14T17:44:57Z",
+          "language": "JavaScript",
+          "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-060",
+      "repo": "JuliusBrussee/caveman",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "owner_context_section": "F11 Engineering Methodologies and Skills",
+      "owner_context_repo": "JuliusBrussee/caveman",
+      "owner_context_url": "https://github.com/JuliusBrussee/caveman",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Terse status reporting; evidence preserved.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 129439,
+          "license": "Apache-2.0",
+          "archived": false,
+          "pushed_at": "2026-12-28T16:39:55Z",
+          "language": "Go",
+          "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original reco"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-061",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "owner_context_section": "F11 Engineering Methodologies and Skills",
+      "owner_context_repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "owner_context_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Design-system tokens/contrast/responsive layout checklist applied in styles.css.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 175717,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-29T04:06:52Z",
+          "language": "Python",
+          "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-062",
+      "repo": "heydamir/unslop",
+      "url": "https://github.com/heydamir/unslop",
+      "owner_context_section": "F11 Engineering Methodologies and Skills",
+      "owner_context_repo": "heydamir/unslop",
+      "owner_context_url": "https://github.com/heydamir/unslop",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "Visual quality checklist applied in review.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 35197,
+          "license": "CC-BY-4.0",
+          "archived": false,
+          "pushed_at": "2026-12-26T17:09:55Z",
+          "language": "JavaScript",
+          "description": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface"
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-063",
+      "repo": "miqdadbadjuber/anti-slop",
+      "url": "https://github.com/miqdadbadjuber/anti-slop",
+      "owner_context_section": "F11 Engineering Methodologies and Skills",
+      "owner_context_repo": "miqdadbadjuber/anti-slop",
+      "owner_context_url": "https://github.com/miqdadbadjuber/anti-slop",
+      "in_owner_context": true,
+      "in_project_records": true,
+      "project_record": {
+        "decision": "REFERENCE",
+        "reason": "UI/copy/code anti-slop gates listed in QUALITY_GATES.md G18.",
+        "snapshot": {
+          "source": "research/repository-audit.json (GitHub REST API via gh CLI)",
+          "checked_at": "2026-12-29T21:37:35+00:00",
+          "stars": 12058,
+          "license": "MIT",
+          "archived": false,
+          "pushed_at": "2026-12-28T01:49:23Z",
+          "language": "Python",
+          "description": "Rules for an AI coding agent to filter out generic AI-generated UI designs, text, and code."
+        }
+      },
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-064",
+      "repo": "JuliusBrussee/skills",
+      "url": "https://github.com/JuliusBrussee/skills",
+      "owner_context_section": "F11 Engineering Methodologies and Skills",
+      "owner_context_repo": "JuliusBrussee/skills",
+      "owner_context_url": "https://github.com/JuliusBrussee/skills",
+      "in_owner_context": true,
+      "in_project_records": false,
+      "project_record": null,
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-065",
+      "repo": "Vanszs/AntiSlopUI",
+      "url": "https://github.com/Vanszs/AntiSlopUI",
+      "owner_context_section": "F11 Engineering Methodologies and Skills",
+      "owner_context_repo": "Vanszs/AntiSlopUI",
+      "owner_context_url": "https://github.com/Vanszs/AntiSlopUI",
+      "in_owner_context": true,
+      "in_project_records": false,
+      "project_record": null,
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    },
+    {
+      "candidate_id": "REPO-066",
+      "repo": "vanshverma09/Cavemen",
+      "url": "https://github.com/vanshverma09/Cavemen",
+      "owner_context_section": "F11 Engineering Methodologies and Skills",
+      "owner_context_repo": "vanshverma09/Cavemen",
+      "owner_context_url": "https://github.com/vanshverma09/Cavemen",
+      "in_owner_context": true,
+      "in_project_records": false,
+      "project_record": null,
+      "current_utilization": "UNVERIFIED",
+      "static_trace_status": "NO_DIRECT_CODE_REFERENCE_FOUND",
+      "provisional": true,
+      "known_limitations": [
+        "Initial checkpoint only: repository source was not fetched, cloned or inspected; no reviewed commit recorded.",
+        "Prior project record decision/reason is a V1 API-metadata audit, not a V2.0 meaningful-utilization finding.",
+        "Reference/methodology or adaptation claims in project docs require file-level evidence in deep audit."
+      ],
+      "review_status": "PENDING_CODEX",
+      "evidence": {
+        "audited": {
+          "status": "STATIC_ONLY",
+          "items": [
+            {
+              "claim": "No direct import or reference to this repository/package identified by static keyword scan of tracked application, test and script files.",
+              "method": "static grep of src/, tests/, scripts/, index.html, vite.config.ts and package.json for repository name/package identifiers; project records search",
+              "evidence": [
+                "no import/package/reference match in tracked project source scan (checkpoint 001)",
+                "research/repository-audit.json records prior GitHub API metadata only"
+              ],
+              "scope": "tracked local repository snapshot at base commit"
+            }
+          ]
+        },
+        "planned": {
+          "status": "NOT_YET_PLANNED",
+          "items": [],
+          "note": "V2.0 utilization plan and V2.1 adoption decisions are pending deep source/license/security audit; project_record.decision is recorded only as historical project context."
+        },
+        "blocked": {
+          "is_blocked": false,
+          "items": [],
+          "note": "No genuine blocker independently verified in checkpoint 001."
+        }
+      }
+    }
+  ]
+}

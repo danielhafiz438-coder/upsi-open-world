@@ -1,0 +1,1473 @@
+{
+  "status": "INVENTORY_ONLY",
+  "pinned_roots": 66,
+  "entries": [
+    {
+      "id": "mrdoob/three.js",
+      "upstream": "https://github.com/mrdoob/three.js",
+      "commit": "33f7dedd58bd75e16e468e7c84cd7fa6a70ee888",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "build",
+        "devtools",
+        "docs",
+        "editor",
+        "examples",
+        "files",
+        "manual",
+        "src",
+        "test",
+        "tsl",
+        "utils"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "whidrubeld/three-map-terrain",
+      "upstream": "https://github.com/whidrubeld/three-map-terrain",
+      "commit": "95d1a178056f0bba00e02badea86e0c316c68ddd",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".agents",
+        ".github",
+        ".zed",
+        "docs",
+        "e2e",
+        "examples",
+        "playground",
+        "scripts",
+        "skills",
+        "src",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "tordanik/OSM2World",
+      "upstream": "https://github.com/tordanik/OSM2World",
+      "commit": "ac4473ce0c107c4ab42385bff8fb23fc0169445c",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE.txt",
+        "README.md",
+        "pom.xml"
+      ],
+      "top_level_directories": [
+        ".github",
+        "build-adds",
+        "core-jvm",
+        "core-web",
+        "core",
+        "desktop",
+        "doc",
+        "opengl",
+        "resources"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "YusufEminoglu/osm_3d_model",
+      "upstream": "https://github.com/YusufEminoglu/osm_3d_model",
+      "commit": "8e37270988e5976ee5e83152319b902b5d64f0dc",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "docs",
+        "icons",
+        "net",
+        "tests",
+        "web"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "StrandedKitty/streets-gl",
+      "upstream": "https://github.com/StrandedKitty/streets-gl",
+      "commit": "2412c8ea85ea221356f0fe103e7a412743224120",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "docs",
+        "src"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "tentone/geo-three",
+      "upstream": "https://github.com/tentone/geo-three",
+      "commit": "0ae6f86c634b62bc3aa5c946bca94fa05466065c",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "build",
+        "docs",
+        "examples",
+        "readme",
+        "source"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "NASA-AMMOS/3DTilesRendererJS",
+      "upstream": "https://github.com/NASA-AMMOS/3DTilesRendererJS",
+      "commit": "11d084ce0038a0a79fc86db747dd36e4086ed5ae",
+      "license": "Apache-2.0",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "example",
+        "images",
+        "scripts",
+        "src",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "mapbox/martini",
+      "upstream": "https://github.com/mapbox/martini",
+      "commit": "f9a7a96b583affff6f9196b9f816a7ee980c5751",
+      "license": "ISC",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "geotiffjs/geotiff.js",
+      "upstream": "https://github.com/geotiffjs/geotiff.js",
+      "commit": "ff1a19cf22946b75d8936ce81d9c9a5f22dc8d23",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "src",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "tyrasd/osmtogeojson",
+      "upstream": "https://github.com/tyrasd/osmtogeojson",
+      "commit": "c97381a0c86c0a021641dd47d7bea01fb5514716",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        "test-cli",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "proj4js/proj4js",
+      "upstream": "https://github.com/proj4js/proj4js",
+      "commit": "1c909a4d187f8e39f58214806500bfc60fbf2f1f",
+      "license": "NOASSERTION",
+      "root_files_of_interest": [
+        "LICENSE.md",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "dist",
+        "lib",
+        "scripts",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "Turfjs/turf",
+      "upstream": "https://github.com/Turfjs/turf",
+      "commit": "8ca25b34d6464b26169a62f054e2afbb95ac723e",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        ".husky",
+        "docs",
+        "examples",
+        "packages",
+        "releases",
+        "scripts",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "mapbox/earcut",
+      "upstream": "https://github.com/mapbox/earcut",
+      "commit": "90f0e763296627bc61213999a7595b5ee0492144",
+      "license": "ISC",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "bench",
+        "src",
+        "test",
+        "viz"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "gkjohnson/three-geojson",
+      "upstream": "https://github.com/gkjohnson/three-geojson",
+      "commit": "4efb2d4b8ee6e889cf4c6737df22aff44bac8abd",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "docs",
+        "example",
+        "src",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "mourner/flatbush",
+      "upstream": "https://github.com/mourner/flatbush",
+      "commit": "6fe1b26ce0582c65947ceed2dea59dbaa92bdc25",
+      "license": "ISC",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "charmlinn/blueprint3d-modern",
+      "upstream": "https://github.com/charmlinn/blueprint3d-modern",
+      "commit": "f56f0b2a4a6e177181aefbf535d2945b937b5c02",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        "app",
+        "docs",
+        "src"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "jttdev/open3dFloorplan",
+      "upstream": "https://github.com/jttdev/open3dFloorplan",
+      "commit": "10f5967d90600050ce78efdbb5ccd82bf3d28213",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        "src",
+        "static"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "gkjohnson/three-bvh-csg",
+      "upstream": "https://github.com/gkjohnson/three-bvh-csg",
+      "commit": "7d33b1885fce105694196af65ed9e9ba814b882a",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "benchmark",
+        "docs",
+        "examples",
+        "src",
+        "tests"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "mistic100/Photo-Sphere-Viewer",
+      "upstream": "https://github.com/mistic100/Photo-Sphere-Viewer",
+      "commit": "be4c5bbe23788e6b26ce1fa8ee96314a67ab7e67",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "build",
+        "cypress",
+        "docs",
+        "examples",
+        "packages"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "dimforge/rapier",
+      "upstream": "https://github.com/dimforge/rapier",
+      "commit": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+      "license": "Apache-2.0",
+      "root_files_of_interest": [
+        "Cargo.toml",
+        "LICENSE",
+        "README.md"
+      ],
+      "top_level_directories": [
+        ".cargo",
+        ".github",
+        ".run",
+        "assets",
+        "bindings",
+        "crates",
+        "examples2d",
+        "examples3d-f64",
+        "examples3d",
+        "src",
+        "src_testbed",
+        "website"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "gkjohnson/three-mesh-bvh",
+      "upstream": "https://github.com/gkjohnson/three-mesh-bvh",
+      "commit": "37ea8d772c9260e73df9f9731a4935d6b015836d",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "benchmark",
+        "docs",
+        "example",
+        "src",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "yomotsu/camera-controls",
+      "upstream": "https://github.com/yomotsu/camera-controls",
+      "commit": "c51601107e266097edf6a9caa57bfa9eaa77427c",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "package.json",
+        "readme.md"
+      ],
+      "top_level_directories": [
+        ".devcontainer",
+        ".github",
+        ".husky",
+        "examples",
+        "src"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "isaac-mason/recast-navigation-js",
+      "upstream": "https://github.com/isaac-mason/recast-navigation-js",
+      "commit": "8a2ece9f8b4947fcb328e17c7ac76c41744021b3",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "apps",
+        "ci",
+        "docs",
+        "examples-integrations",
+        "examples-node",
+        "examples",
+        "packages",
+        "scripts",
+        "website"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "swift502/Sketchbook",
+      "upstream": "https://github.com/swift502/Sketchbook",
+      "commit": "62f4b7986fd1ce1e4f91daba89ef032c20a6ce55",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        "build",
+        "src",
+        "tools"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "anvaka/ngraph.path",
+      "upstream": "https://github.com/anvaka/ngraph.path",
+      "commit": "3dba5d04ace3317b487bee1f6e0e614ae57cd4f5",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "a-star",
+        "dist",
+        "docs",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "Project-OSRM/osrm-backend",
+      "upstream": "https://github.com/Project-OSRM/osrm-backend",
+      "commit": "979726b4a3e5f0edb10750a1a166da13f98674b5",
+      "license": "BSD-2-Clause",
+      "root_files_of_interest": [
+        "CMakeLists.txt",
+        "LICENSE.TXT",
+        "README.md",
+        "package.json",
+        "pyproject.toml"
+      ],
+      "top_level_directories": [
+        ".github",
+        ".husky",
+        "cmake",
+        "data",
+        "docker",
+        "docs",
+        "example",
+        "features",
+        "fuzz",
+        "include",
+        "lib",
+        "profiles",
+        "scripts",
+        "src",
+        "test",
+        "unit_tests",
+        "vcpkg-overlay-ports",
+        "vendor"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "eclipse-sumo/sumo",
+      "upstream": "https://github.com/eclipse-sumo/sumo",
+      "commit": "e210c52af716a3f8e95dab500184eaa0610d7dbd",
+      "license": "EPL-2.0",
+      "root_files_of_interest": [
+        "CMakeLists.txt",
+        "LICENSE",
+        "NOTICE.md",
+        "README.md"
+      ],
+      "top_level_directories": [
+        ".github",
+        ".jenkins",
+        "bin",
+        "build_config",
+        "data",
+        "docs",
+        "pysrc",
+        "src",
+        "tests",
+        "tools",
+        "unittest"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "iwaszm/Traffic-Scenario-Builder",
+      "upstream": "https://github.com/iwaszm/Traffic-Scenario-Builder",
+      "commit": "4da6ec1d80aca83c50bb5017f34a239ab60ddf2c",
+      "license": null,
+      "root_files_of_interest": [
+        "README.md"
+      ],
+      "top_level_directories": [],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "webtrackerxy/3d-city-million-cars",
+      "upstream": "https://github.com/webtrackerxy/3d-city-million-cars",
+      "commit": "310e9ec6e8f71cabd04e45eb8761a097f26acb60",
+      "license": null,
+      "root_files_of_interest": [
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        "assets",
+        "docs",
+        "public",
+        "scripts",
+        "server",
+        "src",
+        "tooling"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "dgreenheck/ez-tree",
+      "upstream": "https://github.com/dgreenheck/ez-tree",
+      "commit": "dcf309bd86bd521083d9c70f01f2de45fdc7c457",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        ".vscode",
+        "assets",
+        "src"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "yomotsu/vegetation",
+      "upstream": "https://github.com/yomotsu/vegetation",
+      "commit": "aade61cb2eec00aa8297df683ebe2cd10d085504",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        "demo",
+        "docs",
+        "scripts",
+        "src",
+        "tests"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "takram-design-engineering/three-geospatial",
+      "upstream": "https://github.com/takram-design-engineering/three-geospatial",
+      "commit": "b012ad06d858fc035d88aacfd73f092f93c994e4",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        ".verdaccio",
+        ".vscode",
+        "apps",
+        "examples",
+        "packages",
+        "storybook-webgpu",
+        "storybook",
+        "types"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "pmndrs/postprocessing",
+      "upstream": "https://github.com/pmndrs/postprocessing",
+      "commit": "a1f103559d15cf56cbcbb15d4373711b09418f3f",
+      "license": "Zlib",
+      "root_files_of_interest": [
+        "LICENSE.md",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "demo",
+        "manual",
+        "src",
+        "test",
+        "types"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "open-meteo/open-meteo",
+      "upstream": "https://github.com/open-meteo/open-meteo",
+      "commit": "cb8253f6b00bbf22edcbca460421ab85a434cae3",
+      "license": "AGPL-3.0",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md"
+      ],
+      "top_level_directories": [
+        ".github",
+        "Benchmarks",
+        "Plugins",
+        "Public",
+        "Sources",
+        "Tests",
+        "Tools",
+        "build",
+        "docs",
+        "openapi",
+        "scripts"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "mourner/suncalc",
+      "upstream": "https://github.com/mourner/suncalc",
+      "commit": "8f5a67e0e10582600b5342034a18fd7570465589",
+      "license": "BSD-2-Clause",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "zeux/meshoptimizer",
+      "upstream": "https://github.com/zeux/meshoptimizer",
+      "commit": "f2b5da2c1fbc763a63f273c0f26fcf7e99e974ce",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "CMakeLists.txt",
+        "LICENSE.md",
+        "README.md"
+      ],
+      "top_level_directories": [
+        ".github",
+        "demo",
+        "extern",
+        "gltf",
+        "js",
+        "src",
+        "tools"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "donmccurdy/glTF-Transform",
+      "upstream": "https://github.com/donmccurdy/glTF-Transform",
+      "commit": "18cd42c548ffce8b7697fada34bd334816a86c33",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE.md",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        ".zed",
+        "benchmarks",
+        "packages",
+        "scripts"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "BinomialLLC/basis_universal",
+      "upstream": "https://github.com/BinomialLLC/basis_universal",
+      "commit": "eb4e84c867cfb72076a3b094eb66433d7089d33e",
+      "license": "Apache-2.0",
+      "root_files_of_interest": [
+        "CMakeLists.txt",
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "readme_wasi.md"
+      ],
+      "top_level_directories": [
+        ".github",
+        ".reuse",
+        "3rdparty",
+        "LICENSES",
+        "OpenCL",
+        "api_test",
+        "bin",
+        "cmake",
+        "cmd_help",
+        "contrib",
+        "csharp",
+        "encoder",
+        "encoder_lib",
+        "example",
+        "example_capi",
+        "example_transcoding",
+        "python",
+        "rust",
+        "shader_deblocking_d3d11",
+        "shader_deblocking_glfw",
+        "test_files",
+        "transcoder",
+        "webgl",
+        "zstd"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "pmndrs/detect-gpu",
+      "upstream": "https://github.com/pmndrs/detect-gpu",
+      "commit": "89031ee3941d3362f59cc2f9adb23a90bdca349c",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "benchmarks",
+        "scripts",
+        "src",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "RenaudRohlinger/stats-gl",
+      "upstream": "https://github.com/RenaudRohlinger/stats-gl",
+      "commit": "dae82f5a4a14d19a3ec21bc47b28a491a668a036",
+      "license": null,
+      "root_files_of_interest": [
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        "addons",
+        "demo",
+        "dist-demo",
+        "lib",
+        "public",
+        "scripts"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "GoogleChromeLabs/comlink",
+      "upstream": "https://github.com/GoogleChromeLabs/comlink",
+      "commit": "114a4a6448a855a613f1cb9a7c89290606c003cf",
+      "license": "Apache-2.0",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".husky",
+        "docs",
+        "src",
+        "tests"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "yoannmoinet/nipplejs",
+      "upstream": "https://github.com/yoannmoinet/nipplejs",
+      "commit": "ea425b3e81deaed14e384a2edcfbbd6a9a50f45b",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        ".vscode",
+        ".yarn",
+        "assets",
+        "docs",
+        "packages"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "pmndrs/use-gesture",
+      "upstream": "https://github.com/pmndrs/use-gesture",
+      "commit": "c779631aa05959638dee81b9a25fb1299a7467f6",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".changeset",
+        ".codesandbox",
+        ".github",
+        ".husky",
+        ".vscode",
+        "demo",
+        "documentation",
+        "packages",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "ThFrAng/Three.js-PointerLockControls-mobile",
+      "upstream": "https://github.com/ThFrAng/Three.js-PointerLockControls-mobile",
+      "commit": "6f69ab642c3a363529759d060f28e28a02c7f5ee",
+      "license": null,
+      "root_files_of_interest": [
+        "README.md"
+      ],
+      "top_level_directories": [],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "sparkjsdev/spark",
+      "upstream": "https://github.com/sparkjsdev/spark",
+      "commit": "6af54f082c6d11a39418e6ca50a17bccb45170c6",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "dist",
+        "docs",
+        "examples",
+        "rust",
+        "scripts",
+        "src",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "vite-pwa/vite-plugin-pwa",
+      "upstream": "https://github.com/vite-pwa/vite-plugin-pwa",
+      "commit": "e23e1a52d70d94274b5456ed85ac2e122c750377",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        ".vscode",
+        "docs",
+        "examples",
+        "scripts",
+        "src",
+        "types"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "GoogleChrome/workbox",
+      "upstream": "https://github.com/GoogleChrome/workbox",
+      "commit": "4ea3138a120fd2c87389b54130e25f47e0fd7089",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        ".husky",
+        "demos",
+        "gulp-tasks",
+        "infra",
+        "packages",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "dexie/Dexie.js",
+      "upstream": "https://github.com/dexie/Dexie.js",
+      "commit": "c293506814563ee55b5b2f5075370f271c7af87e",
+      "license": "Apache-2.0",
+      "root_files_of_interest": [
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        ".vscode",
+        "addons",
+        "dist",
+        "libs",
+        "samples",
+        "src",
+        "test",
+        "tools"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "jakearchibald/idb",
+      "upstream": "https://github.com/jakearchibald/idb",
+      "commit": "654c746bef13f9fe7f5871e03ac58015cebace5a",
+      "license": "ISC",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "lib",
+        "size-tests",
+        "src",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "101arrowz/fflate",
+      "upstream": "https://github.com/101arrowz/fflate",
+      "commit": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "demo",
+        "docs",
+        "scripts",
+        "src",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "microsoft/playwright",
+      "upstream": "https://github.com/microsoft/playwright",
+      "commit": "0b42939eb4c6c2a6920eebefa130c29e52f411a2",
+      "license": "Apache-2.0",
+      "root_files_of_interest": [
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".azure-pipelines",
+        ".claude",
+        ".github",
+        "browser_patches",
+        "docs",
+        "examples",
+        "packages",
+        "tests",
+        "utils"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "vitest-dev/vitest",
+      "upstream": "https://github.com/vitest-dev/vitest",
+      "commit": "872d4b586a3860f78e43c592ec7dcf7702c42cae",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".claude",
+        ".github",
+        ".vscode",
+        "docs",
+        "examples",
+        "packages",
+        "patches",
+        "scripts",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "dequelabs/axe-core",
+      "upstream": "https://github.com/dequelabs/axe-core",
+      "commit": "a2d21d2becd4d3c6fe391b5b54f48b71119e744d",
+      "license": "MPL-2.0",
+      "root_files_of_interest": [
+        "LICENSE",
+        "LICENSE-3RD-PARTY.txt",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        ".husky",
+        ".vscode",
+        "build",
+        "doc",
+        "lib",
+        "locales",
+        "patches",
+        "perf",
+        "test",
+        "typings"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "GoogleChrome/lighthouse",
+      "upstream": "https://github.com/GoogleChrome/lighthouse",
+      "commit": "2eccdba47ae39bd37a572e573de67dd99cb6d915",
+      "license": "Apache-2.0",
+      "root_files_of_interest": [
+        "LICENSE",
+        "package.json",
+        "readme.md"
+      ],
+      "top_level_directories": [
+        ".agents",
+        ".github",
+        "assets",
+        "build",
+        "cli",
+        "clients",
+        "core",
+        "docs",
+        "flow-report",
+        "proto",
+        "report",
+        "shared",
+        "third-party",
+        "treemap",
+        "types",
+        "viewer"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "chrislaupama/threejs-game-studio",
+      "upstream": "https://github.com/chrislaupama/threejs-game-studio",
+      "commit": "b62d237b5da5e57b2ab0e75f801ccbfd0bbdff50",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "NOTICE.md",
+        "README.md",
+        "SKILL.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        "agents",
+        "assets",
+        "evals",
+        "references",
+        "scripts"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "nicksonthc/ghibli-threejs",
+      "upstream": "https://github.com/nicksonthc/ghibli-threejs",
+      "commit": "7bf1a5858914d70f9e308df55dc91aa09f608322",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md"
+      ],
+      "top_level_directories": [
+        ".claude-plugin",
+        "media",
+        "scripts",
+        "skills"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "google/elephant-goldfish-model",
+      "upstream": "https://github.com/google/elephant-goldfish-model",
+      "commit": "b3f67f34b64fa86fee6fb5998915a2f1fb5cb496",
+      "license": "Apache-2.0",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "pyproject.toml"
+      ],
+      "top_level_directories": [
+        ".agents",
+        ".claude-plugin",
+        ".codex-plugin",
+        ".cursor-plugin",
+        ".gemini",
+        ".github",
+        ".plugin",
+        ".vscode",
+        ".windsurf",
+        "adapters",
+        "agents",
+        "assets",
+        "com.github.copilot",
+        "docs",
+        "openai",
+        "requirements",
+        "resources",
+        "scripts",
+        "site",
+        "skills",
+        "tests",
+        "tools"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "obra/superpowers",
+      "upstream": "https://github.com/obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".agents",
+        ".antigravity-plugin",
+        ".claude-plugin",
+        ".codex-plugin",
+        ".cursor-plugin",
+        ".devin-plugin",
+        ".github",
+        ".hermes-plugin",
+        ".kimi-plugin",
+        ".muse-plugin",
+        ".opencode",
+        ".pi",
+        "assets",
+        "docs",
+        "hooks",
+        "scripts",
+        "skills",
+        "tests"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "DietrichGebert/ponytail",
+      "upstream": "https://github.com/DietrichGebert/ponytail",
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".agents",
+        ".claude-plugin",
+        ".clinerules",
+        ".codex-plugin",
+        ".cursor",
+        ".devin-plugin",
+        ".github",
+        ".grok-plugin",
+        ".kimi-plugin",
+        ".kiro",
+        ".openclaw",
+        ".opencode",
+        ".qoder-plugin",
+        ".qoder",
+        ".windsurf",
+        "assets",
+        "benchmarks",
+        "commands",
+        "docs",
+        "examples",
+        "hooks",
+        "i18n",
+        "pi-extension",
+        "scripts",
+        "skills",
+        "tests"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "JuliusBrussee/caveman",
+      "upstream": "https://github.com/JuliusBrussee/caveman",
+      "commit": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
+      "license": "Apache-2.0",
+      "root_files_of_interest": [
+        "LICENSE",
+        "LICENSE-MIT",
+        "NOTICE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".blocks",
+        ".claude-plugin",
+        ".codex-plugin",
+        ".codex",
+        ".cursor-plugin",
+        ".github",
+        "agents",
+        "benchmarks",
+        "browse",
+        "commands",
+        "deploy",
+        "dist",
+        "docs",
+        "engine",
+        "evals",
+        "extension",
+        "hooks",
+        "installer",
+        "integrations",
+        "mcp",
+        "mem",
+        "packages",
+        "plugins",
+        "proxy",
+        "scripts",
+        "shared",
+        "shrink",
+        "skills",
+        "src",
+        "supabase",
+        "tests"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "upstream": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.ar.md",
+        "README.az.md",
+        "README.fa.md",
+        "README.fr.md",
+        "README.id.md",
+        "README.ja.md",
+        "README.ko.md",
+        "README.md",
+        "README.tr.md",
+        "README.uk.md",
+        "README.vi.md",
+        "README.zh-Hant.md",
+        "README.zh.md"
+      ],
+      "top_level_directories": [
+        ".agents",
+        ".claude-plugin",
+        ".claude",
+        ".github",
+        "cli",
+        "docs",
+        "gallery",
+        "preview",
+        "projects",
+        "screenshots",
+        "scripts",
+        "src",
+        "stack"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "heydamir/unslop",
+      "upstream": "https://github.com/heydamir/unslop",
+      "commit": "86c7e48a902b3ebab404a79489efdf16ae068773",
+      "license": "CC-BY-4.0",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md"
+      ],
+      "top_level_directories": [
+        ".claude-plugin",
+        "examples",
+        "skills",
+        "test"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "miqdadbadjuber/anti-slop",
+      "upstream": "https://github.com/miqdadbadjuber/anti-slop",
+      "commit": "52d3fb00f8a7b66d34e0fdafd381920914e59c41",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".agents",
+        ".antigravity-plugin",
+        ".claude-plugin",
+        ".cline-plugin",
+        ".codex-plugin",
+        ".cursor-plugin",
+        ".github",
+        ".kimi-plugin",
+        ".omp-plugin",
+        ".qoder-plugin",
+        "assets",
+        "cli",
+        "rules",
+        "scripts",
+        "skills"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "JuliusBrussee/skills",
+      "upstream": "https://github.com/JuliusBrussee/skills",
+      "commit": "eb6acabd06c3e532944ed14c9733167d78921c1d",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".github",
+        "assets",
+        "docs",
+        "scripts",
+        "skills"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "Vanszs/AntiSlopUI",
+      "upstream": "https://github.com/Vanszs/AntiSlopUI",
+      "commit": "3972e178b4d1a1b7c7da0dd35dee5d19250fd7c5",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "SKILL.md"
+      ],
+      "top_level_directories": [
+        ".github",
+        "references",
+        "scripts",
+        "tests",
+        "ui-ux-pro-max"
+      ],
+      "status": "ROOT_TREE_READ"
+    },
+    {
+      "id": "vanshverma09/Cavemen",
+      "upstream": "https://github.com/vanshverma09/Cavemen",
+      "commit": "7a97bad2b779316e9845d64feaa3c5b4794d6a06",
+      "license": "MIT",
+      "root_files_of_interest": [
+        "LICENSE",
+        "README.md",
+        "package.json"
+      ],
+      "top_level_directories": [
+        ".claude-plugin",
+        ".codex",
+        ".github",
+        "agents",
+        "benchmarks",
+        "bin",
+        "commands",
+        "dist",
+        "docs",
+        "evals",
+        "plugins",
+        "skills",
+        "src",
+        "tests"
+      ],
+      "status": "ROOT_TREE_READ"
+    }
+  ],
+  "checked_utc": "2026-12-30T05:40:09.383797+00:00"
+}

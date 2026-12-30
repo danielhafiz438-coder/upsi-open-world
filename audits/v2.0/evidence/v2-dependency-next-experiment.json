@@ -1,0 +1,17 @@
+{
+  "status": "LOCKFILE_EXPERIMENT_ONLY",
+  "note": "Major Vitest candidate. Needs regression and Node/Vite compatibility checks during implementation.",
+  "audit_counts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "pins": {
+    "playwright": "1.55.1",
+    "tinypool": null,
+    "vitest": "5.1.2"
+  }
+}
