@@ -1,6 +1,6 @@
 # MASTER_PLAN — UPSI Open World
 
-1. Preflight & workspace isolation (local-only) — done.
+1. Preflight & workspace isolation (local-first) — done.
 2. Research: OSM extraction, DEM, campus coordinates, VR tour availability, landmark references — done (`research/`).
 3. Architecture, projection, data schema, provenance — done (`ARCHITECTURE.md`, `DATA_PROVENANCE.json`).
 4. Engine foundation: renderer, loop, input abstraction, adaptive quality, diagnostics — done.

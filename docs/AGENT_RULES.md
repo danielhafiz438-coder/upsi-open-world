@@ -2,7 +2,7 @@
 
 > `AGENTS.md` is a protected instruction file and was not created without owner approval; the same rules live here.
 
-1. **Local-only.** Never create a remote, push, publish, deploy or sync this project (§39 override). Public repos may be read for research only.
+1. **Local-first development and mandatory GitHub synchronization.** Develop in local branches or worktrees. At each verified milestone and completed version, review changes, run relevant tests, check secrets and licensing, commit only reviewed files, push to the authorized origin (danielhafiz438-coder/upsi-open-world), and verify the remote commit. Preserve visibility. Never force-push or upload credentials, private configuration, or unauthorized assets. Deployment and changes to Pages require separate authorization.
 2. **Provider/model.** Hermes with OpenCode Go (`opencode-go`), model `deepseek-v4.1-flash` only. No fallbacks, no other AI providers. Verify `config.yaml` before claiming a model id; do not invent suffixes.
 3. **No invented geography.** Buildings come from `data/osm/world.osm.json` → `data/world/world.json`. Unknown facts (heights, opening hours, room plans, bus routes) stay unknown or explicitly `estimated` in `data/overrides/landmarks.json`.
 4. **Coordinates.** Local metres from `src/geospatial/projection.ts` (lat0 3.670, lon0 101.498). Never hard-code world geometry in UI/controller code.
