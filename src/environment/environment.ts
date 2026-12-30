@@ -47,7 +47,6 @@ export class Environment {
   sky!: Sky;
   stars: THREE.Points;
   moonMesh: THREE.Mesh;
-  cloudMat!: THREE.ShaderMaterial;
   rainLines: THREE.LineSegments;
   rainCount = 3200;
   rainPos!: Float32Array;
@@ -65,6 +64,9 @@ export class Environment {
   private wetMaterials: THREE.MeshStandardMaterial[];
   private starsMat: THREE.PointsMaterial;
   private moonLightDir = new THREE.Vector3();
+  private shadowExtent = 150;
+  private _look = new THREE.Vector3();
+  private _dir = new THREE.Vector3();
 
   constructor(scene: THREE.Scene, opts: EnvOptions = {}) {
     this.scene = scene;
@@ -112,8 +114,9 @@ export class Environment {
     this.sun.shadow.camera.far = 1600;
     this.sun.shadow.camera.left = -150; this.sun.shadow.camera.right = 150;
     this.sun.shadow.camera.top = 150; this.sun.shadow.camera.bottom = -150;
-    this.sun.shadow.bias = -0.0006;
-    this.sun.shadow.normalBias = 0.6;
+    this.sun.shadow.camera.updateProjectionMatrix();
+    this.sun.shadow.bias = -0.0005;
+    this.sun.shadow.normalBias = 0.25;
     scene.add(this.sun, this.sun.target);
 
     this.moon = new THREE.DirectionalLight(0x8fa8d8, 0);
@@ -123,32 +126,6 @@ export class Environment {
     scene.add(this.hemi);
     this.ambient = new THREE.AmbientLight(0xffffff, 0.12);
     scene.add(this.ambient);
-
-    // clouds: high dome shell with drifting fbm
-    this.cloudMat = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, side: THREE.BackSide, fog: false,
-      uniforms: { uTime: { value: 0 }, uCover: { value: 0.4 }, uOpacity: { value: 0.5 }, uColor: { value: new THREE.Color(1, 1, 1) }, uDark: { value: new THREE.Color(0.35, 0.38, 0.42) }, uWind: { value: new THREE.Vector2(0.004, 0.001) } },
-      vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-      fragmentShader: `
-        varying vec3 vDir; uniform float uTime, uCover, uOpacity; uniform vec3 uColor, uDark; uniform vec2 uWind;
-        float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-        float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
-          return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
-        float fbm(vec2 p){ float a = 0.5, s = 0.0; for(int i=0;i<5;i++){ s += a*noise(p); p *= 2.03; a *= 0.5; } return s; }
-        void main(){
-          vec2 uv = vDir.xz / max(0.08, vDir.y) * 1.6 + uWind * uTime;
-          float f = fbm(uv * 1.4);
-          float cover = mix(0.78, 0.32, clamp(uCover, 0.0, 1.0));
-          float c = smoothstep(cover, 1.0, f);
-          vec3 col = mix(uColor, uDark, clamp((f - cover) * 1.6, 0.0, 1.0));
-          gl_FragColor = vec4(col, c * uOpacity * smoothstep(0.0, 0.12, vDir.y));
-        }`,
-    });
-    const cloudGeo = new THREE.SphereGeometry(9000, 32, 16);
-    const clouds = new THREE.Mesh(cloudGeo, this.cloudMat);
-    clouds.frustumCulled = false;
-    clouds.renderOrder = 1;
-    scene.add(clouds);
 
     // rain streaks
     this.rainPos = new Float32Array(this.rainCount * 6);
@@ -221,7 +198,7 @@ export class Environment {
     const w = this.weather;
 
     // incident sun coming through clouds is dimmed
-    const cloudDim = 1 - 0.72 * THREE.MathUtils.clamp(w.cloud, 0, 1);
+    const cloudDim = 1 - 0.6 * THREE.MathUtils.clamp(w.cloud, 0, 1);
     const sunI = Math.max(0, Math.sin(THREE.MathUtils.degToRad(Math.max(el, 0))));
     const day = this.dayFactor;
 
@@ -243,12 +220,35 @@ export class Environment {
       (this.moonMesh.material as THREE.MeshBasicMaterial).opacity = 0;
     }
 
-    const focus = new THREE.Vector3(camera.position.x, 0, camera.position.z);
+    const camH = Math.max(0, camera.position.y);
+    // keep depth precision usable at both eye level and aerial altitude
+    const nearTarget = THREE.MathUtils.clamp(camH * 0.01, 0.1, 8);
+    if (Math.abs(camera.near - nearTarget) > 0.05) {
+      camera.near = nearTarget;
+      camera.updateProjectionMatrix();
+    }
+    // shadow frustum is centred where the camera is looking, not where it sits
+    const look = this._look.copy(camera.position);
+    camera.getWorldDirection(this._dir);
+    if (this._dir.y < -0.05) {
+      const t = Math.min(4000, camH / -this._dir.y);
+      look.addScaledVector(this._dir, t);
+    }
+    const focus = new THREE.Vector3(look.x, 0, look.z);
     const groundY = 0;
     this.sun.position.set(focus.x + sunDir.x * 600, groundY + Math.max(60, sunDir.y * 600), focus.z + sunDir.z * 600);
     this.sun.target.position.set(focus.x, groundY, focus.z);
     this.sun.target.updateMatrixWorld();
-    this.sun.intensity = 3.1 * Math.max(0, Math.sin(THREE.MathUtils.degToRad(Math.max(el, 0)))) * cloudDim + 0.0;
+    // grow the shadow frustum with camera height so aerial views still get cast shadows
+    const ext = THREE.MathUtils.clamp(90 + camH * 0.35, 120, 700);
+    if (Math.abs(ext - this.shadowExtent) > 18) {
+      this.shadowExtent = ext;
+      const sc = this.sun.shadow.camera;
+      sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext;
+      sc.far = 900 + ext * 4;
+      sc.updateProjectionMatrix();
+    }
+    this.sun.intensity = 3.5 * Math.max(0, Math.sin(THREE.MathUtils.degToRad(Math.max(el, 0)))) * cloudDim;
     this.sun.color.setRGB(1, THREE.MathUtils.lerp(0.82, 0.96, THREE.MathUtils.smoothstep(el, 0, 25)), THREE.MathUtils.lerp(0.62, 0.9, THREE.MathUtils.smoothstep(el, 0, 25)));
     this.sun.visible = this.sun.intensity > 0.02;
     this.sun.castShadow = this.quality.shadows && this.sun.visible;
@@ -259,32 +259,30 @@ export class Environment {
     this.moon.target.updateMatrixWorld();
     this.moon.intensity = this.nightFactor * 0.35 * (0.3 + 0.7 * mp.fraction) * (1 - 0.6 * w.cloud);
 
-    this.hemi.intensity = THREE.MathUtils.lerp(0.22, 0.75, day) * (1 - 0.25 * w.cloud);
+    this.hemi.intensity = THREE.MathUtils.lerp(0.2, 0.58, day) * (1 - 0.25 * w.cloud);
     this.hemi.color.setHex(day > 0.4 ? 0xbcd6ff : 0x22304a);
     this.hemi.groundColor.setHex(0x4b4536);
-    this.ambient.intensity = THREE.MathUtils.lerp(0.06, 0.14, day);
+    this.ambient.intensity = THREE.MathUtils.lerp(0.05, 0.1, day);
 
     // sky appearance
     const u = this.sky.material.uniforms;
     u.sunPosition.value.copy(sunDir);
     // three r188 deprecated `turbidity`: fold the haze factor into mieCoefficient instead
     const haze = 3.5 + w.cloud * 7 + w.fog * 6;
-    u.rayleigh.value = 1.4 + (el < 12 ? (12 - Math.max(el, 0)) * 0.12 : 0);
-    u.mieCoefficient.value = (0.003 + w.fog * 0.012 + w.cloud * 0.003) * (haze / 2);
+    u.rayleigh.value = 0.62 + (el < 14 ? (14 - Math.max(el, 0)) * 0.22 : 0);
+    u.mieCoefficient.value = (0.003 + w.fog * 0.012 + w.cloud * 0.003) * (haze / 3.4);
     u.mieDirectionalG.value = 0.82;
     this.sky.visible = day > 0.01 || el > -3;
 
-    // clouds
-    this.cloudMat.uniforms.uTime.value += dt;
-    this.cloudMat.uniforms.uCover.value = w.cloud;
-    this.cloudMat.uniforms.uOpacity.value = 0.15 + 0.75 * THREE.MathUtils.smoothstep(w.cloud, 0.05, 0.85);
-    const cloudDay = new THREE.Color().setRGB(1, 0.98, 0.95).multiplyScalar(0.25 + 0.75 * day);
-    const cloudNight = new THREE.Color(0.06, 0.08, 0.11);
-    this.cloudMat.uniforms.uColor.value.copy(cloudNight).lerp(cloudDay, Math.max(0.08, day));
-    this.cloudMat.uniforms.uDark.value.setRGB(0.32, 0.35, 0.4).multiplyScalar(0.2 + 0.8 * day);
-    const windRad = THREE.MathUtils.degToRad(w.windDir + 180);
-    const ws = 0.0015 + w.windSpeed * 0.00012;
-    this.cloudMat.uniforms.uWind.value.set(Math.sin(windRad) * ws, Math.cos(windRad) * ws);
+    // clouds — driven by the built-in raymarched clouds in three's Sky shader (r188)
+    u.turbidity.value = 2.0;
+    u.cloudCoverage.value = THREE.MathUtils.clamp(w.cloud * 0.95, 0, 0.95);
+    u.cloudDensity.value = 0.28 + 0.34 * w.cloud + 0.14 * w.rain;
+    u.cloudElevation.value = 0.38 + 0.22 * w.cloud;
+    u.cloudScale.value = 0.00024;
+    u.cloudSpeed.value = 0.000018 * (0.6 + w.windSpeed / 18);
+    u.time.value += dt;
+    u.showSunDisc.value = w.cloud < 0.75 && this.nightFactor < 0.05 ? 1 : 0;
 
     // fog by weather + night
     const fogDensity = 0.00009 + w.fog * 0.0055 + w.rain * 0.0012 + (1 - day) * 0.00004;
@@ -303,6 +301,7 @@ export class Environment {
       geo.setDrawRange(0, active * 2);
       const p = this.rainPos;
       const fall = (22 + w.rain * 16) * dt;
+      const windRad = THREE.MathUtils.degToRad(w.windDir + 180);
       const wx = Math.sin(windRad) * w.windSpeed * 0.18 * dt, wz = Math.cos(windRad) * w.windSpeed * 0.18 * dt;
       const cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
       for (let i = 0; i < active; i++) {

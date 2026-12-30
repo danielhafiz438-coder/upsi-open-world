@@ -45,3 +45,18 @@ Done and verified:
 - Measure on a real integrated-GPU laptop and a Redmi Note 12-class phone; tune presets from those numbers.
 - Add more interiors from lawful public floor plans.
 - Add campus bus route data if an official dataset becomes available (do not invent).
+
+## 2026-12-30 — Visual quality pass (owner feedback: "burok odo")
+
+Trigger: owner said the result looked bad and asked why the §25 repos were not used. The pass stayed dependency-free (postprocessing still blocked by its three peer range; ez-tree not adopted) and fixed the actual visual defects found by rendering and sampling frames headlessly.
+
+- Ground: 4096 px ground map (`src/world/ground.ts`) with refreshed land-use palette, road and building-pad baking; base `#56803a`; outer terrain skirt (9 km, 30 m drop) so aerial views no longer end in a void.
+- Sky: three r188 `Sky` renders white at `rayleigh` 3.0 and ships its own raymarched clouds — `rayleigh` is now 0.62 (+ low-sun boost), `turbidity` 2.0, and `cloudCoverage`/`cloudDensity`/`cloudElevation`/`cloudSpeed`/`time` follow the weather and wind. Measured sky pixels: `(245,250,253)` white → `(180,212,241)` blue. The old hand-written cloud dome was removed as a duplicate.
+- Ground normal-map tiling removed: the 256 px detail normal at 3100×3650 repeat produced a visible scalloped pattern; the terrain material is map-only again.
+- Lighting: sun 3.5 × sin(el) × cloudDim (0.6 factor), hemi 0.2→0.58, ambient 0.05→0.1, shadow bias −0.0005 / normalBias 0.25. Cast shadows verified with ambient killed (tree and building shadows present on the ground).
+- Shadow frustum: centred on the camera's ground look-point (camera height clamped 120–700 m, map 2048) instead of under the camera.
+- Camera depth: `camera.near` now scales with altitude (`clamp(camH × 0.01, 0.1, 8)`) which removes road-ribbon z-fighting in aerial views.
+- Roads: centre-line bug fixed (`marking` was never true), solid edge lines for every paved road, concrete kerb/verge strips, asphalt anisotropy 8.
+- Vegetation: 4-lobe merged canopy geometry, thicker trunks, lower crown, `MAX_TREES` 4200.
+- Minimap palette lightened; UI contrast.
+- Verification: `tsc` clean, `vitest` 24/24, `tests/e2e/run.mjs` 23/23, `tests/e2e/a11y.mjs` 0 violations, frame loop 11–13 fps on SwiftShader.
