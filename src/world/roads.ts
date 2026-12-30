@@ -14,9 +14,10 @@ export function roadIsFoot(cls: string): boolean { return FOOT.has(cls); }
 export function buildRoads(roads: RoadData[], terrain: Terrain, asphalt: THREE.Texture): RoadMeshResult {
   const pos: number[] = [], nor: number[] = [], uv: number[] = [], col: number[] = [], idx: number[] = [];
   const mpos: number[] = [], mnor: number[] = [], muv: number[] = [], mcol: number[] = [], midx: number[] = [];
+  const ppos: number[] = [], pnor: number[] = [], pcol: number[] = [], pidx: number[] = [];
   let tris = 0, segs = 0;
 
-  const pushRoad = (r: RoadData, yLift: number, marking: boolean) => {
+  const pushRoad = (r: RoadData, yLift: number, marking: boolean, pave = false) => {
     const pts = r.pts;
     if (pts.length < 2) return;
     const half = Math.max(1.0, r.width / 2);
@@ -55,6 +56,53 @@ export function buildRoads(roads: RoadData[], terrain: Terrain, asphalt: THREE.T
       idx.push(a, b, d, b, e, d);
       tris += 2;
     }
+    if (pave) {
+      // concrete kerb / verge strips either side of the carriageway
+      const W = 1.5, lift = yLift - 0.025, pb = ppos.length / 3;
+      for (let i = 0; i < pts.length; i++) {
+        const x0 = pts[i][0], z0 = pts[i][1];
+        const L = ptsL[i], R = ptsR[i];
+        const exL = L[0] + (L[0] - x0) * (W / Math.max(1.0, r.width / 2));
+        const ezL = L[2] + (L[2] - z0) * (W / Math.max(1.0, r.width / 2));
+        const exR = R[0] + (R[0] - x0) * (W / Math.max(1.0, r.width / 2));
+        const ezR = R[2] + (R[2] - z0) * (W / Math.max(1.0, r.width / 2));
+        const yL = Math.max(terrain.sample(exL, ezL), terrain.sample(L[0], L[2])) + lift;
+        const yR = Math.max(terrain.sample(exR, ezR), terrain.sample(R[0], R[2])) + lift;
+        ppos.push(exL, yL, ezL, L[0], yL, L[2], R[0], yR, R[2], exR, yR, ezR);
+        pnor.push(0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0);
+        pcol.push(0.78, 0.76, 0.71, 0.78, 0.76, 0.71, 0.78, 0.76, 0.71, 0.78, 0.76, 0.71);
+      }
+      for (let i = 0; i < pts.length - 1; i++) {
+        for (let side = 0; side < 2; side++) {
+          const a = pb + i * 4 + side * 2, b = a + 1, d = a + 4, e = a + 5;
+          pidx.push(a, b, d, b, e, d);
+          tris += 2;
+        }
+      }
+    }
+    if (pave && pts.length >= 2) {
+      // solid white edge lines just inside the carriageway edge
+      const off = half - 0.35, w = 0.07;
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i], p1 = pts[i + 1];
+          const segL = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+          if (segL < 0.05) continue;
+          const dx = (p1[0] - p0[0]) / segL, dz = (p1[1] - p0[1]) / segL;
+          const nx = dz * side, nz = -dx * side;
+          const ax = p0[0] + nx * off, az = p0[1] + nz * off;
+          const bx = p1[0] + nx * off, bz = p1[1] + nz * off;
+          const ya = terrain.sample(ax, az) + yLift + 0.022, yb = terrain.sample(bx, bz) + yLift + 0.022;
+          const vb = mpos.length / 3;
+          mpos.push(ax + dz * w, ya, az - dx * w, ax - dz * w, ya, az + dx * w, bx + dz * w, yb, bz - dx * w, bx - dz * w, yb, bz + dx * w);
+          mnor.push(0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0);
+          muv.push(0, 0, 1, 0, 0, 1, 1, 1);
+          mcol.push(0.9, 0.9, 0.86, 0.9, 0.9, 0.86, 0.9, 0.9, 0.86, 0.9, 0.9, 0.86);
+          midx.push(vb, vb + 1, vb + 2, vb + 1, vb + 3, vb + 2);
+          tris += 2;
+        }
+      }
+    }
     segs++;
     if (!marking) return;
     // dashed centre line for main roads
@@ -89,7 +137,10 @@ export function buildRoads(roads: RoadData[], terrain: Terrain, asphalt: THREE.T
   };
 
   for (const r of roads) {
-    if (DRIVABLE.has(r.cls)) pushRoad(r, 0.12, MARKED.has(r.cls) && !r.bridge ? false : false);
+    if (DRIVABLE.has(r.cls)) {
+      const pave = MARKED.has(r.cls) || r.cls === 'residential' || r.cls === 'unclassified' || r.cls === 'living_street';
+      pushRoad(r, 0.12, MARKED.has(r.cls) && !r.bridge, pave);
+    }
     else if (FOOT.has(r.cls)) {
       // footpaths drawn narrower with lighter colour
       pushRoad({ ...r, width: Math.min(r.width, 2.4) }, 0.1, false);
@@ -112,6 +163,20 @@ export function buildRoads(roads: RoadData[], terrain: Terrain, asphalt: THREE.T
   const group = new THREE.Group();
   group.name = 'roads';
   group.add(roadMesh);
+
+  if (pidx.length) {
+    const pg = new THREE.BufferGeometry();
+    pg.setAttribute('position', new THREE.Float32BufferAttribute(ppos, 3));
+    pg.setAttribute('normal', new THREE.Float32BufferAttribute(pnor, 3));
+    pg.setAttribute('color', new THREE.Float32BufferAttribute(pcol, 3));
+    pg.setIndex(pidx);
+    pg.computeBoundingSphere();
+    const pm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+    const pavement = new THREE.Mesh(pg, pm);
+    pavement.name = 'road-pavement';
+    pavement.receiveShadow = true;
+    group.add(pavement);
+  }
 
   if (midx.length) {
     const mg = new THREE.BufferGeometry();

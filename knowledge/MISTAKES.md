@@ -55,3 +55,9 @@
 - Evidence: Vite base is `./` for the sub-path; CSS `url('/fonts/…')` stays absolute.
 - Correction: fonts moved to `src/assets/fonts` and imported with `?url` in `main.ts`, injecting `@font-face` with hashed URLs. Live smoke test shows Inter 400+700 loaded.
 - Prevention: for any deploy under a sub-path, prefer imported asset URLs over public-dir absolute paths.
+
+## M9 — three r188 Sky defaults render a white sky
+- Problem: sky was blown-out white `(245,250,253)` at 10:00 despite clear weather, and partly-cloudy looked like haze.
+- Evidence: probe of `sky.material.uniforms` showed `rayleigh` 3.0 (old Preetham default) and `cloudCoverage` 0.4 with built-in raymarched clouds enabled by default in r188 (`Sky.js` is a BoxGeometry with `cloudCoverage`, `cloudDensity`, `cloudElevation`, `cloudScale`, `cloudSpeed`, `time` uniforms).
+- Correction: `rayleigh` 0.62 (+ low-sun boost), `turbidity` 2.0, drive the built-in cloud uniforms from weather/wind; removed the project's own cloud shell (duplicate). Measured sky pixel after: `(180,212,241)`.
+- Prevention: measure rendered pixels when tuning sky/lighting instead of judging by eye; check the shader's uniform defaults after a major library upgrade.

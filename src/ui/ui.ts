@@ -549,7 +549,7 @@ export class UI {
     const W = 6204.5, D = 7297.9;
     const px = (wx: number) => (wx / W) * S;
     const py = (wz: number) => ((wz + D) / D) * S;
-    x.fillStyle = '#1a2320';
+    x.fillStyle = '#27352f';
     x.fillRect(0, 0, S, S);
     for (const a of this.world.areas) {
       if (a.pts.length < 3) continue;
@@ -557,7 +557,7 @@ export class UI {
       x.moveTo(px(a.pts[0][0]), py(a.pts[0][1]));
       for (let i = 1; i < a.pts.length; i++) x.lineTo(px(a.pts[i][0]), py(a.pts[i][1]));
       x.closePath();
-      x.fillStyle = a.kind === 'education' ? '#24302b' : a.kind === 'forest' ? '#1b2a1e' : a.kind === 'grass' || a.kind === 'park' ? '#1e2c24' : '#20272a';
+      x.fillStyle = a.kind === 'education' ? '#3d5245' : a.kind === 'forest' ? '#2c4830' : a.kind === 'grass' || a.kind === 'park' ? '#36553c' : '#3a4649';
       x.fill();
     }
     for (const w of this.world.water) {
@@ -565,7 +565,7 @@ export class UI {
       x.moveTo(px(w.pts[0][0]), py(w.pts[0][1]));
       for (let i = 1; i < w.pts.length; i++) x.lineTo(px(w.pts[i][0]), py(w.pts[i][1]));
       x.closePath();
-      x.fillStyle = '#18313a';
+      x.fillStyle = '#2b5a68';
       x.fill();
     }
     for (const b of this.world.buildings) {
@@ -574,7 +574,7 @@ export class UI {
       x.moveTo(px(b.footprint[0][0]), py(b.footprint[0][1]));
       for (let i = 1; i < b.footprint.length; i++) x.lineTo(px(b.footprint[i][0]), py(b.footprint[i][1]));
       x.closePath();
-      x.fillStyle = b.name ? '#7d8b90' : '#4c5a5e';
+      x.fillStyle = b.name ? '#d7e2e6' : '#8fa0a5';
       x.fill();
     }
     const main = new Set(['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'primary_link', 'secondary_link']);
@@ -583,9 +583,9 @@ export class UI {
       for (const r of this.world.roads) {
         const isMain = main.has(r.cls), isMinor = minor.has(r.cls);
         if (pass === 0 && isMain) {
-          x.strokeStyle = '#6f7f84'; x.lineWidth = 1.6 + r.width * 0.06;
+          x.strokeStyle = '#c9d6da'; x.lineWidth = 1.8 + r.width * 0.08;
         } else if (pass === 1 && isMinor) {
-          x.strokeStyle = '#394548'; x.lineWidth = 1.1;
+          x.strokeStyle = '#7c8d92'; x.lineWidth = 1.2;
         } else continue;
         x.beginPath();
         x.moveTo(px(r.pts[0][0]), py(r.pts[0][1]));

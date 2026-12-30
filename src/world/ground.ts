@@ -3,58 +3,75 @@ import { WORLD } from '../geospatial/projection';
 import type { WorldData } from './types';
 
 const AREA_COLORS: Record<string, string> = {
-  forest: '#475f38', scrub: '#5f7444', grass: '#73854b', park: '#6e8a4a', pitch: '#7c8f55',
-  farmland: '#8a9455', residential: '#9c9782', commercial: '#9b968c', industrial: '#8c8c88',
-  education: '#8d9273', religious: '#8a927a', cemetery: '#6f7f5a', bare: '#9a927c',
+  forest: '#3c6630', scrub: '#567f3c', grass: '#6c9a42', park: '#69983f', pitch: '#7ea84c',
+  farmland: '#9bab4d', residential: '#b8ac97', commercial: '#b6b1a6', industrial: '#a09f98',
+  education: '#9aa27a', religious: '#98a382', cemetery: '#6b8a52', bare: '#c4b897',
 };
 
-/** Paint a world-scale ground map (landuse, water, roads, building pads) used as the terrain texture. */
-export function buildGroundTexture(world: WorldData, size = 2048): THREE.CanvasTexture {
+/** Paint a world-scale ground map (landuse, water, roads, building pads) used as the terrain texture.
+ *  Landuse is painted at 1/4 resolution and upscaled so polygon edges are soft; roads and pads are drawn
+ *  at full resolution so they stay crisp on a 4096 map. */
+export function buildGroundTexture(world: WorldData, size = 4096): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const x = c.getContext('2d')!;
   const sx = size / WORLD.width, sz = size / WORLD.depth;
   const px = (wx: number) => (wx - WORLD.minX) * sx;
   const py = (wz: number) => (wz - WORLD.minZ) * sz;
-  const poly = (pts: [number, number][], fill: string) => {
-    x.beginPath();
-    x.moveTo(px(pts[0][0]), py(pts[0][1]));
-    for (let i = 1; i < pts.length; i++) x.lineTo(px(pts[i][0]), py(pts[i][1]));
-    x.closePath();
-    x.fillStyle = fill;
-    x.fill();
-  };
 
   // base tropical vegetation cover with soft mottling
-  x.fillStyle = '#62783f';
+  x.fillStyle = '#56803a';
   x.fillRect(0, 0, size, size);
   let seed = 12345;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  for (let i = 0; i < 900; i++) {
-    const r = 10 + rnd() * 60;
-    x.globalAlpha = 0.07 + rnd() * 0.08;
-    x.fillStyle = rnd() < 0.5 ? '#51693a' : '#74884a';
+  for (let i = 0; i < 700; i++) {
+    const r = (0.003 + rnd() * 0.016) * size;
+    x.globalAlpha = 0.035 + rnd() * 0.055;
+    x.fillStyle = rnd() < 0.5 ? '#47682f' : '#74964b';
     x.beginPath(); x.arc(rnd() * size, rnd() * size, r, 0, Math.PI * 2); x.fill();
   }
   x.globalAlpha = 1;
 
+  // landuse painted at low resolution, upscaled with smoothing → organic soft edges
+  const LOW = 1024;
+  const off = document.createElement('canvas');
+  off.width = off.height = LOW;
+  const ox = off.getContext('2d')!;
+  const lx = (wx: number) => ((wx - WORLD.minX) / WORLD.width) * LOW;
+  const ly = (wz: number) => ((wz - WORLD.minZ) / WORLD.depth) * LOW;
+  const lowPoly = (ctx: CanvasRenderingContext2D, pts: [number, number][], fill: string, fx: (n: number) => number, fy: (n: number) => number) => {
+    if (pts.length < 3) return;
+    ctx.beginPath();
+    ctx.moveTo(fx(pts[0][0]), fy(pts[0][1]));
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(fx(pts[i][0]), fy(pts[i][1]));
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+  };
+  off.width = off.height = LOW;
+  ox.clearRect(0, 0, LOW, LOW);
   const order = ['education', 'residential', 'commercial', 'industrial', 'farmland', 'cemetery', 'religious', 'grass', 'park', 'pitch', 'scrub', 'forest', 'bare'];
   for (const kind of order) {
     for (const a of world.areas) {
-      if (a.kind !== kind || a.pts.length < 3) continue;
-      poly(a.pts, AREA_COLORS[kind] ?? '#6f7f52');
+      if (a.kind !== kind) continue;
+      lowPoly(ox, a.pts, AREA_COLORS[kind] ?? '#6f8a52', lx, ly);
     }
   }
-  for (const w of world.water) poly(w.pts, '#3f6d78');
-  for (const s of world.busStops) void s;
+  for (const w of world.water) lowPoly(ox, w.pts, '#35606e', lx, ly);
+  x.imageSmoothingEnabled = true;
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(off, 0, 0, size, size);
 
-  // building pads
-  for (const b of world.buildings) {
-    if (b.footprint.length < 3) continue;
-    poly(b.footprint, '#b3ae9f');
-  }
+  // building pads (soft)
+  const pad = document.createElement('canvas');
+  pad.width = pad.height = LOW;
+  const pd = pad.getContext('2d')!;
+  for (const b of world.buildings) lowPoly(pd, b.footprint, '#bdb6a4', lx, ly);
+  x.globalAlpha = 0.9;
+  x.drawImage(pad, 0, 0, size, size);
+  x.globalAlpha = 1;
 
-  // roads: casing then fill
+  // roads: casing then fill (full resolution, crisp)
   const line = (r: WorldData['roads'][number], wPx: number, color: string) => {
     x.strokeStyle = color;
     x.lineWidth = wPx;
@@ -68,16 +85,22 @@ export function buildGroundTexture(world: WorldData, size = 2048): THREE.CanvasT
   const foot = new Set(['footway', 'path', 'pedestrian', 'steps', 'cycleway', 'bridleway']);
   for (const r of world.roads) {
     if (!drivable.has(r.cls)) continue;
-    line(r, Math.max(1.2, r.width * sx) + 1.1, '#4b4d4f');
+    line(r, Math.max(1.6, r.width * sx) + 1.4, '#3a3c3f');
   }
   for (const r of world.roads) {
     if (!drivable.has(r.cls)) continue;
-    const col = r.cls === 'service' || r.cls === 'track' ? '#6c6d6e' : r.cls === 'residential' ? '#75767a' : '#7c7d82';
-    line(r, Math.max(1.0, r.width * sx), col);
+    const col = r.cls === 'service' || r.cls === 'track' ? '#64666a' : r.cls === 'residential' ? '#72757a' : '#7b7e84';
+    line(r, Math.max(1.4, r.width * sx), col);
   }
   for (const r of world.roads) {
     if (!foot.has(r.cls)) continue;
-    line(r, 1.0, '#a89e8b');
+    line(r, 1.3, '#c2b49a');
+  }
+  // faint speckle so flat colour areas do not read as plastic
+  for (let i = 0; i < 26000; i++) {
+    const g = rnd() < 0.5 ? 0 : 255;
+    x.fillStyle = `rgba(${g},${g},${g},${0.025 + rnd() * 0.035})`;
+    x.fillRect(rnd() * size, rnd() * size, 1 + rnd() * 2.5, 1 + rnd() * 2.5);
   }
 
   const tex = new THREE.CanvasTexture(c);

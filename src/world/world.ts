@@ -65,7 +65,7 @@ export function createWorld(data: WorldData, terrain: Terrain, overrides: Landma
   const terrainGroup = new THREE.Group();
   terrainGroup.name = 'terrain';
   const groundTex = buildGroundTexture(data);
-  const terrainMat = new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.96, metalness: 0 });
+  const terrainMat = new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.95, metalness: 0 });
   terrainMat.name = 'terrain';
   const CH = 512;
   const cols = Math.ceil(WORLD.width / CH), rows = Math.ceil(WORLD.depth / CH);
@@ -86,6 +86,11 @@ export function createWorld(data: WorldData, terrain: Terrain, overrides: Landma
       tiles.push({ mesh, hi, mid, lo, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, cur: 2, hiSeg, midSeg, loSeg, x0, z0, x1, z1 });
     }
   }
+
+  // --- outer skirt: extends vegetation-covered ground to the horizon so the terrain never ends in a void
+  const skirtMat = new THREE.MeshStandardMaterial({ color: 0x56803a, roughness: 1, metalness: 0 });
+  const skirt = buildOuterSkirt(terrain, skirtMat);
+  terrainGroup.add(skirt);
 
   // --- ground cover, roads, buildings, vegetation
   const facades: Record<string, FacadeSet> = {};
@@ -182,6 +187,41 @@ export function createWorld(data: WorldData, terrain: Terrain, overrides: Landma
   };
   group.traverse((o) => { if ((o as THREE.Mesh).isMesh) runtime.stats.drawCalls++; });
   return runtime;
+}
+
+/** Ring of ground outside the DEM bounds, stitched to the terrain edge heights. */
+function buildOuterSkirt(terrain: Terrain, mat: THREE.Material): THREE.Mesh {
+  const W = WORLD.width, D = WORLD.depth, zNorth = WORLD.minZ, zSouth = 0;
+  const step = 160;
+  const perim: [number, number][] = [];
+  const nx = Math.max(2, Math.round(W / step)), nz = Math.max(2, Math.round(D / step));
+  for (let i = 0; i < nx; i++) perim.push([(W * i) / nx, zNorth]);
+  for (let j = 0; j < nz; j++) perim.push([W, zNorth + (D * j) / nz]);
+  for (let i = nx; i > 0; i--) perim.push([(W * i) / nx, zSouth]);
+  for (let j = nz; j > 0; j--) perim.push([0, zNorth + (D * j) / nz]);
+  const pos: number[] = [], idx: number[] = [];
+  const cx = W / 2, cz = (zNorth + zSouth) / 2, OUT = 9000;
+  for (let i = 0; i < perim.length; i++) {
+    const [x, z] = perim[i];
+    const yIn = terrain.sample(x, z);
+    let ox = x - cx, oz = z - cz;
+    const l = Math.hypot(ox, oz) || 1;
+    ox /= l; oz /= l;
+    pos.push(x, yIn, z, x + ox * OUT, yIn - 30, z + oz * OUT);
+  }
+  for (let i = 0; i < perim.length; i++) {
+    const a = i * 2, b = a + 1, c = ((i + 1) % perim.length) * 2, d = c + 1;
+    idx.push(a, c, b, b, c, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  const mesh = new THREE.Mesh(g, mat);
+  mesh.name = 'terrain-skirt';
+  mesh.receiveShadow = true;
+  mesh.matrixAutoUpdate = false;
+  return mesh;
 }
 
 function pointIn(x: number, z: number, ring: [number, number][]): boolean {

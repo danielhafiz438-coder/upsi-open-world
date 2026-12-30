@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-29T21:35:32.563Z",
+  "startedAt": "2026-12-30T05:26:18.894Z",
   "url": "http://127.0.0.1:4183/",
   "steps": [
     {
@@ -17,7 +17,7 @@
     {
       "name": "all buildings built with colliders",
       "ok": true,
-      "detail": "701 colliders, 44784 tris"
+      "detail": "701 colliders, 115454 tris"
     },
     {
       "name": "terrain is real elevation (not flat)",
@@ -46,22 +46,22 @@
     {
       "name": "frame loop running",
       "ok": true,
-      "detail": "13,12,12,11,11,11"
+      "detail": "13,12,12,12,11,11"
     },
     {
       "name": "walk mode moves with WASD",
       "ok": true,
-      "detail": "moved 0.86 m"
+      "detail": "moved 0.52 m"
     },
     {
       "name": "walking stays on terrain",
       "ok": true,
-      "detail": "y=50.52 ground=50.52"
+      "detail": "y=50.53 ground=50.53"
     },
     {
       "name": "drive mode accelerates",
       "ok": true,
-      "detail": "speed 2.34 m/s"
+      "detail": "speed 1.90 m/s"
     },
     {
       "name": "free flight ascends",
@@ -117,7 +117,7 @@
       "ok": true,
       "detail": {
         "keys": 2,
-        "json": 595
+        "json": 665
       }
     },
     {
@@ -166,7 +166,7 @@
     {
       "name": "mobile joystick moves the player",
       "ok": true,
-      "detail": "moved 2.38 m"
+      "detail": "moved 1.76 m"
     },
     {
       "name": "mobile landscape keeps mode and layout",
@@ -191,8 +191,8 @@
       "busStops": 22
     },
     "buildingsRendered": 701,
-    "buildingTriangles": 44784,
-    "trees": 3404,
+    "buildingTriangles": 115454,
+    "trees": 4244,
     "graphNodes": 10209,
     "graphEdges": 11217,
     "colliders": 701,
@@ -215,17 +215,17 @@
       13,
       12,
       12,
-      11,
+      12,
       11,
       11
     ],
     "diag": {
       "fps": 11,
-      "frameMs": 92.2,
+      "frameMs": 90.9,
       "p95Ms": 100,
-      "drawCalls": 137,
-      "triangles": 763754,
-      "memoryMb": 68,
+      "drawCalls": 121,
+      "triangles": 987980,
+      "memoryMb": 66,
       "pixelRatio": 0.55,
       "adaptiveScale": 0.55,
       "contextLost": false,
@@ -243,7 +243,7 @@
       "n": 19
     }
   },
-  "finishedAt": "2026-12-29T21:37:00.825Z",
+  "finishedAt": "2026-12-30T05:28:06.065Z",
   "summary": {
     "total": 23,
     "passed": 23,

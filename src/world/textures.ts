@@ -125,10 +125,21 @@ export function makeRoofTexture(kind: 'tile' | 'metal' | 'flat'): THREE.CanvasTe
 
 /** Fine speckled asphalt / concrete detail repeated over road ribbons. */
 export function makeAsphaltTexture(): THREE.CanvasTexture {
-  const [c, x] = canvas(128, 128);
-  x.fillStyle = '#6f7073'; x.fillRect(0, 0, 128, 128);
-  noise(x, 128, 128, 0.5, 11);
-  return tex(c);
+  const [c, x] = canvas(256, 256);
+  x.fillStyle = '#5f6165'; x.fillRect(0, 0, 256, 256);
+  let s = 31;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 5200; i++) {
+    const g = 70 + Math.floor(rnd() * 90);
+    x.fillStyle = `rgba(${g},${g},${g + 3},${0.25 + rnd() * 0.4})`;
+    x.fillRect(rnd() * 256, rnd() * 256, 1 + rnd() * 2, 1 + rnd() * 2);
+  }
+  // faint tyre-wear bands along the carriageway direction (texture v axis)
+  x.fillStyle = 'rgba(255,255,255,0.04)';
+  x.fillRect(52, 0, 34, 256); x.fillRect(170, 0, 34, 256);
+  const t = tex(c);
+  t.anisotropy = 8;
+  return t;
 }
 
 export function makeGrassDetail(): THREE.CanvasTexture {
