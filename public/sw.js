@@ -1,5 +1,5 @@
 /* UPSI Open World service worker — offline-first app shell + world data. */
-const SHELL = 'upsi-shell-v1';
+const SHELL = 'upsi-shell-v2';
 const SHELL_URLS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './fonts/Inter-400.woff2', './fonts/Inter-700.woff2'];
 
 self.addEventListener('install', (event) => {
