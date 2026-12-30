@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1013" />
+    <meta name="description" content="Browser-based open-world simulation of Universiti Pendidikan Sultan Idris, Tanjong Malim." />
+    <title>UPSI Open World</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <style>html,body{background:#0d1013;height:100%;margin:0}</style>
+    <script type="module" crossorigin src="./assets/index-Cv3yvFsU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CnplyZeb.css">
+  </head>
+  <body>
+   <main id="stage">
+    <canvas id="view" aria-label="3D world view"></canvas>
+
+    <div id="loading" class="loading">
+      <div class="loading-box">
+        <div class="loading-title" data-i18n="loading.title"></div>
+        <div class="loading-bar"><div id="loading-fill"></div></div>
+        <div class="loading-step" id="loading-step">—</div>
+        <div class="loading-note">Local build · data © OpenStreetMap contributors (ODbL) · terrain: AWS Open Data Terrarium</div>
+      </div>
+    </div>
+
+    <div id="error-box" class="fatal" hidden>
+      <div class="fatal-box">
+        <div class="fatal-title">UPSI Open World</div>
+        <div id="error-text"></div>
+        <button id="error-reload" class="btn" data-i18n="common.reset"></button>
+      </div>
+    </div>
+
+    <div id="ctx-lost" class="overlay" hidden><div class="overlay-box" data-i18n="ctx.lost"></div></div>
+
+    <div id="status" class="status-card" hidden>
+      <div class="status-line strong" id="st-coords">—</div>
+      <div class="status-line"><span id="st-alt"></span><span class="dot">·</span><span id="st-time"></span><span class="dot">·</span><span id="st-weather"></span></div>
+    </div>
+
+    <div class="map-stack" hidden>
+      <div class="compass" aria-hidden="true"><span class="compass-n">N</span><div class="compass-needle" id="compass-needle"></div></div>
+      <canvas id="minimap" width="220" height="220" aria-label="Minimap"></canvas>
+      <div class="map-label" id="map-label">Kampus Sultan Abdul Jalil Shah</div>
+    </div>
+
+    <div id="prompt" class="prompt" hidden></div>
+    </main>
+
+    <div id="ui" hidden>
+      <header id="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div class="brand-text">
+            <span class="brand-title" data-i18n="app.title"></span>
+            <span class="brand-sub" data-i18n="app.sub"></span>
+          </div>
+        </div>
+
+        <nav id="modes" class="segmented" role="tablist" aria-label="Exploration mode">
+          <button data-mode="earth" role="tab"><span data-i18n="mode.earth"></span></button>
+          <button data-mode="walk" role="tab"><span data-i18n="mode.walk"></span></button>
+          <button data-mode="drive" role="tab"><span data-i18n="mode.drive"></span></button>
+          <button data-mode="fly" role="tab"><span data-i18n="mode.fly"></span></button>
+          <button data-mode="drone" role="tab"><span data-i18n="mode.drone"></span></button>
+          <button data-mode="cinematic" role="tab"><span data-i18n="mode.cinematic"></span></button>
+        </nav>
+
+        <div class="top-right">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+            <input id="search" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="search.placeholder" aria-label="Search" />
+            <div id="search-results" class="results" hidden></div>
+          </div>
+          <button id="btn-settings" class="icon-btn" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z" /><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a1.9 1.9 0 11-2.7 2.7l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a1.9 1.9 0 11-3.8 0v-.2a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a1.9 1.9 0 11-2.7-2.7l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a1.9 1.9 0 110-3.8h.2a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a1.9 1.9 0 112.7-2.7l.1.1a1.6 1.6 0 001.8.3h.1a1.6 1.6 0 001-1.5V3a1.9 1.9 0 113.8 0v.2a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a1.9 1.9 0 112.7 2.7l-.1.1a1.6 1.6 0 00-.3 1.8v.1a1.6 1.6 0 001.5 1h.2a1.9 1.9 0 110 3.8h-.2a1.6 1.6 0 00-1.5 1z" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <aside id="info" class="panel info" hidden aria-live="polite">
+        <button class="panel-close" data-close="info" aria-label="Close">×</button>
+        <div class="info-kind" id="info-kind">—</div>
+        <h2 id="info-name">—</h2>
+        <dl class="info-grid" id="info-grid"></dl>
+        <div class="info-actions">
+          <button class="btn primary" id="info-directions" data-i18n="info.directions"></button>
+          <button class="btn" id="info-teleport" data-i18n="info.teleport"></button>
+          <button class="btn" id="info-enter" data-i18n="info.enter" hidden></button>
+        </div>
+        <div class="info-source" id="info-source"></div>
+      </aside>
+
+      <aside id="creator" class="panel creator" hidden>
+        <div class="panel-head">
+          <h3 data-i18n="creator.title"></h3>
+          <button class="panel-close" data-close="creator" aria-label="Close">×</button>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="cr-add" data-i18n="creator.add"></button>
+          <button class="btn" id="cr-play" data-i18n="creator.play"></button>
+          <button class="btn" id="cr-clear" data-i18n="creator.clear"></button>
+        </div>
+        <div class="field"><label data-i18n="creator.duration"></label><input id="cr-duration" type="number" min="2" max="120" step="1" value="12" /></div>
+        <div class="field"><label><span data-i18n="creator.fov"></span> <output id="cr-fov-out">55°</output></label><input id="cr-fov" type="range" min="28" max="85" value="55" /></div>
+        <div class="field"><label><span data-i18n="creator.roll"></span> <output id="cr-roll-out">0°</output></label><input id="cr-roll" type="range" min="-25" max="25" value="0" /></div>
+        <div class="field"><label data-i18n="creator.aspect"></label>
+          <select id="cr-aspect"><option value="none">—</option><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="21:9">21:9</option></select>
+        </div>
+        <div class="row">
+          <button class="btn" id="cr-shot" data-i18n="creator.shot"></button>
+          <button class="btn" id="cr-export" data-i18n="creator.export"></button>
+          <button class="btn" id="cr-record" data-i18n="creator.record"></button>
+        </div>
+        <div class="muted small" id="cr-keys">0 keyframes</div>
+      </aside>
+
+      <aside id="settings" class="panel drawer" hidden>
+        <div class="panel-head">
+          <h3 data-i18n="settings.title"></h3>
+          <button class="panel-close" data-close="settings" aria-label="Close">×</button>
+        </div>
+        <div class="tabs" id="settings-tabs" role="tablist"></div>
+        <div class="panes" id="settings-panes"></div>
+      </aside>
+
+      <div id="diag" class="diag" hidden></div>
+      <div id="toast" class="toast" hidden></div>
+      <div id="guides" class="guides" hidden><div id="guides-frame"></div></div>
+
+      <div id="touch" class="touch" hidden>
+        <div id="joy" class="joy"><div id="joy-knob" class="joy-knob"></div></div>
+        <div class="touch-buttons">
+          <button class="tbtn" data-code="ShiftLeft" data-i18n="controls.sprint"></button>
+          <button class="tbtn tall" data-code="Space" id="tbtn-jump" data-i18n="controls.jump"></button>
+          <button class="tbtn tall" data-code="KeyE" data-i18n="controls.interact"></button>
+        </div>
+        <div class="zoom-btns"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button></div>
+      </div>
+    </div>
+
+  </body>
+</html>
